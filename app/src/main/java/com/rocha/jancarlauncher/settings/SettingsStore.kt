@@ -56,6 +56,21 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     }
     private val tripEthanolKey = doublePreferencesKey("trip_ethanol_liters")
 
+    private val obdAdapterAddressKey = stringPreferencesKey("obd_adapter_address")
+    private val obdAdapterNameKey = stringPreferencesKey("obd_adapter_name")
+
+    /** Adaptador OBD escolhido na tela OBD Cliente: (endereço, nome); `null` = sem escolha (vale o nome do aparelho). */
+    val obdAdapter: Flow<Pair<String, String?>?> = ds.data.map { p ->
+        p[obdAdapterAddressKey]?.let { it to p[obdAdapterNameKey] }
+    }
+    suspend fun setObdAdapter(address: String, name: String?) {
+        ds.edit {
+            it[obdAdapterAddressKey] = address
+            if (name != null) it[obdAdapterNameKey] = name else it.remove(obdAdapterNameKey)
+        }
+    }
+    suspend fun clearObdAdapter() { ds.edit { it.remove(obdAdapterAddressKey); it.remove(obdAdapterNameKey) } }
+
     /** Preço do litro (centavos) para o custo da viagem; null = nunca definido (o custo não aparece). */
     val gasPriceCents: Flow<Int?> = ds.data.map { it[gasPriceKey] }
     val ethanolPriceCents: Flow<Int?> = ds.data.map { it[ethanolPriceKey] }

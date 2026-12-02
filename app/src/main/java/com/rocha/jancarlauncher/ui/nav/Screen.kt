@@ -7,4 +7,4 @@ package com.rocha.jancarlauncher.ui.nav
  * [Obd] = diagnóstico pelo OBD (viagens e falhas), aberta pelo Painel.
  * [Settings] = Ajustes do launcher (relatório de erros, atualização...), aberta pelo painel de brilho.
  */
-enum class Screen { Welcome, Home, Drawer, Off, Dash, Car, Settings, Obd }
+enum class Screen { Welcome, Home, Drawer, Off, Dash, Car, Settings, Obd, ObdClient }

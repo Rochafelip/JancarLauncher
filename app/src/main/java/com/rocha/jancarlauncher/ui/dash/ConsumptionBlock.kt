@@ -54,7 +54,7 @@ object ConsumptionText {
     fun status(live: ObdClient.Live): String? = when (live.status) {
         ObdClient.Status.Connected -> null
         ObdClient.Status.Off -> "OBD desligado"
-        ObdClient.Status.NoAdapter -> "Adaptador OBD não pareado"
+        ObdClient.Status.NoAdapter -> live.problem?.text() ?: "Adaptador OBD não pareado"
         ObdClient.Status.Connecting -> "Conectando ao OBD…"
         ObdClient.Status.NoFuelData -> "O carro não informa o ar do motor"
     }
@@ -77,6 +77,8 @@ fun ConsumptionBlock(
     /** Custo da viagem ("R$ 12,40" ou "R$ — definir preço"); toque abre o painel de preços. */
     cost: String? = null,
     onOpenPrices: () -> Unit = {},
+    /** Toque na linha de status (adaptador não pareado, conectando…) abre a tela OBD Cliente. */
+    onOpenConnection: () -> Unit = {},
 ) {
     val c = JTheme.colors
     val digits = JancarType.clockLarge.copy(fontWeight = FontWeight.W500, letterSpacing = 0.sp, fontFeatureSettings = "tnum")
@@ -116,7 +118,14 @@ fun ConsumptionBlock(
         }
         ConsumptionText.status(live)?.let {
             Spacer(Modifier.height(8.dp))
-            BasicText(it, style = JancarType.appTag.copy(color = c.faint, textAlign = TextAlign.Center))
+            BasicText(
+                it,
+                style = JancarType.appTag.copy(color = c.faint, textAlign = TextAlign.Center),
+                modifier = Modifier
+                    .clip(RoundedCornerShape(Dimens.RadiusButton))
+                    .clickable(onClickLabel = "Conexão do OBD", role = Role.Button, onClick = onOpenConnection)
+                    .padding(horizontal = 12.dp, vertical = 12.dp),
+            )
         }
     }
 }

@@ -108,6 +108,16 @@ Todo `startActivity` dos botões precisa de `try { } catch (e: ActivityNotFoundE
   - **Cor do Fox** (`ui/car3d/CarPaint`, `PaintPicker`; só por diversão): toque na foto da tela Fox → fileira de 10 cores no fim da tela (some em 6 s). Máscara `assets/car/body_mask.png` gerada por `tools/car-photo/mascara.ps1` (regenerar se a foto mudar); tingimento por `ColorMatrix` sobre a camada da lataria. Prévia: `CarPreviewActivity --es paint Vermelho`.
   - Prévias de debug novas: `ObdPreviewActivity [--es tab Viagens] [--ez moving true]`; `DashPreviewActivity --ez hot true --es battery NotCharging|HighVoltage|Weak` (o limite de velocidade da prévia é o real e o alarme ouve a velocidade da prévia).
 
+## OBD Cliente (2026-12-02)
+
+Pedido do dono: "uma tela nova para OBD Cliente, para conectar, trazer se está trazendo todos os sensores, erros" e "só o checklist do que o app usa, por enquanto". Spec `docs/superpowers/specs/2026-12-02-obd-cliente-design.md`, plano `docs/superpowers/plans/2026-12-02-obd-cliente-plan.md`.
+
+- **Tela** `Screen.ObdClient` (`ui/obdclient/ObdClientScreen.kt`): aberta pelo botão **CONEXÃO** da tela OBD e tocando a linha de status do consumo no Painel ("Adaptador OBD não pareado"...). Voltar → tela OBD. Blocos: **Conexão** (estado + motivo, tensão, Reconectar, Trocar adaptador, Configurações de Bluetooth, aparelhos pareados, Procurar adaptadores), **Sensores** (✓/✗/— do que o app usa) e **Erros** ("Ler falhas do carro" abre a aba Falhas; últimas linhas `obd` do registro).
+- **Lógica pura** (testada na JVM): `obd/ObdProblem` (motivo da falha), `SensorChecklist`, `ObdLogLines`, `AdapterChoice` (escolha por endereço; sem escolha vale o nome; escolhido que sumiu dos pareados = `NotPaired`, sem cair em outro; ordenação; `canSearch` = só com o carro parado ou velocidade desconhecida), `Nudge` (espera acordável).
+- **`ObdClient`**: `Live.supported` (PIDs que o carro disse suportar) e `Live.problem`; adaptador escolhido salvo em `SettingsStore.obdAdapter` (MAC + nome); `choose()`, `forget()`, `reconnectNow()`. Continua **somente leitura** e com uma conexão só. `AdapterFinder` faz busca (12 s) e pareamento (`createBond`).
+- **Prévia (só debug)**: `adb shell am start -f 0x10008000 -n com.rocha.jancarlauncher/.ObdClientPreviewActivity [--es state connected|connecting|notpaired|btoff|noperm] [--ez found true] [--ez light true]`.
+- **No carro (pendente, Bluetooth não roda no emulador):** a busca acha o adaptador (precisa de `ACCESS_FINE_LOCATION`, `docs/INSTALL.md` §5.1); o pareamento com PIN (1234/0000) funciona na central; escolher e conectar; o checklist confere com o que o Painel mostra; Reconectar; o motivo certo com o carro desligado e com o Bluetooth desligado.
+
 ## Pendências bloqueantes
 
 Nenhuma — Música, Vídeo, Galeria, Arquivos, Música BT, EQ, Veículo, Scrcpy e OBD-II todos confirmados via `dumpsys` na central e configurados em `AppTargets.kt`/`DrawerCatalog.kt` (ver commit "fix: configura pacotes faltantes...").
