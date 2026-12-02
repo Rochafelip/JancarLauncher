@@ -30,6 +30,12 @@
             android:exported="true"
             android:taskAffinity="com.rocha.jancarlauncher.obdpreview"
             android:screenOrientation="landscape" />
+        <!-- Prévia da tela OBD Cliente com estados falsos: só no build debug (ver ObdClientPreviewActivity). -->
+        <activity
+            android:name=".ObdClientPreviewActivity"
+            android:exported="true"
+            android:taskAffinity="com.rocha.jancarlauncher.obdclientpreview"
+            android:screenOrientation="landscape" />
         <!-- Prévia da Home com mídia falsa (player nos 12 temas): só no build debug (ver HomePreviewActivity). -->
         <activity
             android:name=".HomePreviewActivity"
