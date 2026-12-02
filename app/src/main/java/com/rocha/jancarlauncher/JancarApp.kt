@@ -44,7 +44,7 @@ class JancarApp : Application() {
     val canBus: CanBusClient by lazy { CanBusClient(this, log) }
 
     // Via principal (servico ICar da Jancar, somente leitura); instancia unica, ver can/CarStateCard.kt.
-    val carService: JancarCarClient by lazy { JancarCarClient(this) }
+    val carService: JancarCarClient by lazy { JancarCarClient(this, log) }
 
     // Serviço de mídia da Jancar (faixa do app Música); instância única, conectada pelo AppRoot.
     val media: JancarMediaClient by lazy { JancarMediaClient(this, log) }

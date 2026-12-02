@@ -178,7 +178,7 @@ private fun CarScreenContent(
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 val atShift = DashModel.shiftStage(r.rpm, mode) == DashModel.ShiftStage.Shift
                 AnalogGauge(
-                    GaugeKind.Tach, r.rpm, FoxCluster.coolantFraction(obdLive), lamp = r.headlightOn ?: false,
+                    GaugeKind.Tach, r.rpm, FoxCluster.coolantFraction(obdLive), lamp = r.anyHeadlight, lampHigh = r.highBeamOn == true,
                     size = GAUGE, modifier = Modifier.align(Alignment.CenterStart),
                     shiftMode = mode,
                     shiftBlink = if (atShift) shiftBlink() else null,
@@ -199,7 +199,8 @@ private fun CarScreenContent(
                         when (val ph = photo) {
                             is PhotoLoad.Ready -> CarPhotoView(
                                 ph.image, CarPhoto.SPEC,
-                                headlights = r.headlightOn == true,
+                                headlights = r.anyHeadlight,
+                                highBeam = r.highBeamOn == true,
                                 turnLeftLit = left && lit,
                                 turnRightLit = right && lit,
                                 doors = r.doors,

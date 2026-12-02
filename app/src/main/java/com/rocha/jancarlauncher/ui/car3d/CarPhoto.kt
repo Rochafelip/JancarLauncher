@@ -147,7 +147,7 @@ object CarPhoto {
     data class Intensity(val size: Float, val power: Float)
 
     /** Ajuste das luzes da foto. Para mudar: troque os números aqui (testar com a prévia, ver CarPreviewActivity). */
-    data class Tuning(val head: Intensity, val fog: Intensity)
+    data class Tuning(val head: Intensity, val fog: Intensity, val high: Intensity = Intensity(size = 1.9f, power = 1.2f))
 
     val TUNING = Tuning(
         head = Intensity(size = 1.3f, power = 1.5f),
@@ -207,6 +207,8 @@ private fun bodyLayer(photo: android.graphics.Bitmap, mask: android.graphics.Bit
 }.getOrNull()
 
 private val HeadGlow = Color(0xFFDCE9FF)
+/** Farol alto: branco-azulado mais frio, para se distinguir do baixo. */
+private val HighGlow = Color(0xFF9CC4FF)
 /** Lâmpada halógena do farol de milha: branco mais quente que o farol. */
 private val FogGlow = Color(0xFFFFEBB8)
 private val TurnGlow = Color(0xFFFFA22E)
@@ -226,6 +228,8 @@ fun CarPhotoView(
     doors: DashModel.Doors,
     modifier: Modifier = Modifier,
     fogLights: Boolean = false,
+    /** Farol alto: por cima do baixo, um halo maior e mais frio nas mesmas lâmpadas. */
+    highBeam: Boolean = false,
     tuning: CarPhoto.Tuning = CarPhoto.TUNING,
     /** Só a lataria ([PhotoLoad.Ready.body]); com [paint] diferente de Original, é desenhada tingida por cima. */
     body: ImageBitmap? = null,
@@ -234,6 +238,7 @@ fun CarPhotoView(
     val paintFilter = remember(paint) { paint.matrix()?.let { ColorFilter.colorMatrix(ColorMatrix(it)) } }
     val head by animateFloatAsState(if (headlights) 1f else 0f, tween(if (headlights) 90 else 220), label = "head")
     val fog by animateFloatAsState(if (fogLights) 1f else 0f, tween(if (fogLights) 90 else 220), label = "fog")
+    val high by animateFloatAsState(if (highBeam) 1f else 0f, tween(if (highBeam) 90 else 220), label = "high")
     val left by animateFloatAsState(if (turnLeftLit) 1f else 0f, tween(if (turnLeftLit) 60 else 140), label = "turnL")
     val right by animateFloatAsState(if (turnRightLit) 1f else 0f, tween(if (turnRightLit) 60 else 140), label = "turnR")
     val open = CarPhoto.openDoors(doors)
@@ -269,6 +274,7 @@ fun CarPhotoView(
             )
         }
         glows(spec.head, head, HeadGlow, origin, size, 2.4f, tuning.head)
+        glows(spec.head, high, HighGlow, origin, size, 2.4f, tuning.high)
         glows(spec.fog, fog, FogGlow, origin, size, 2.4f, tuning.fog)
         glows(spec.turnLeft, left, TurnGlow, origin, size, 2.2f)
         glows(spec.turnRight, right, TurnGlow, origin, size, 2.2f)

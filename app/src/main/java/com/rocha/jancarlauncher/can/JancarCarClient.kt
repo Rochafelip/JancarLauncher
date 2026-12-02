@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import com.rocha.jancarlauncher.ui.dash.DashModel
 
 /**
  * Cliente SOMENTE LEITURA do servico de carro da Jancar:
@@ -52,7 +53,7 @@ data class CarState(
     fun isLightOn(index: Int): Boolean? = lightMask?.let { (it shr index) and 1 == 1 }
 }
 
-class JancarCarClient(context: Context) {
+class JancarCarClient(context: Context, private val log: com.rocha.jancarlauncher.system.RingLog? = null) {
 
     private val appContext = context.applicationContext
     private val worker = HandlerThread("JancarCarClient").apply { start() }
@@ -215,8 +216,13 @@ class JancarCarClient(context: Context) {
                 headlightOn = head?.let { it != 0 },
                 reverseOn = ccd?.let { if (it < 0) null else it == CCD_ON || it == CCD_ALREADY_ON },
             )
-            val changed = next != _state.value
+            val previous = _state.value
+            val changed = next != previous
             _state.value = next
+            // Registro visível no app (Ajustes › Relatório de erros): mostra no carro quais bits de luz a MCU preenche.
+            if (next.lightMask != previous.lightMask || next.headlightOn != previous.headlightOn) {
+                log?.add("luzes", DashModel.lightsText(next.lightMask, next.headlightOn))
+            }
             // A conexão fica aberta o tempo todo (farol -> modo noturno): só loga quando algo muda.
             if (DEBUG && changed) {
                 // Valores crus junto, pra calibrar escala/unidade (ex.: temp externa, mascaras).

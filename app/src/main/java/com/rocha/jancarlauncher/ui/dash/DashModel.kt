@@ -120,7 +120,17 @@ object DashModel {
          * nesta central ainda **não foi testado** (teste no carro marcado para 2026-11-16). Sem dado = `null`.
          */
         val fogOn: Boolean? = null,
-    )
+        /**
+         * Farol baixo e alto: bits LOW_BEAM (7) e HIGH_BEAM (6) da máscara de luzes do ICar. Mesma situação do milha:
+         * o app CAN lê esses bits da caixa mas não os repassa, então só chegam se a MCU os preencher (**não testado**;
+         * o registro "luzes:" mostra no carro se algum bit muda). Sem dado = `null`.
+         */
+        val lowBeamOn: Boolean? = null,
+        val highBeamOn: Boolean? = null,
+    ) {
+        /** Algum sinal de farol aceso: o fio do chicote ou um dos bits baixo/alto. */
+        val anyHeadlight: Boolean get() = headlightOn == true || lowBeamOn == true || highBeamOn == true
+    }
 
     /**
      * Na central do Fox (testado em 2026-11-07) o ICar vem vazio e o CAN bus tem os dados, então o CAN
@@ -170,8 +180,31 @@ object DashModel {
             turnRight = turn(lights?.rightDirectionIndicator, lights?.emergencyFlasher)
                 ?: turn(car.isLightOn(LIGHT_TURN_RIGHT), car.isLightOn(LIGHT_EMERGENCY)),
             // Máscara negativa = sem dado (todos os bits em 1 acenderiam o farol de milha à toa).
-            fogOn = car.lightMask?.takeIf { it >= 0 }?.let { (it shr LIGHT_FRONT_FOG) and 1 == 1 },
+            fogOn = lightBit(car.lightMask, LIGHT_FRONT_FOG),
+            lowBeamOn = lightBit(car.lightMask, LIGHT_LOW_BEAM),
+            highBeamOn = lightBit(car.lightMask, LIGHT_HIGH_BEAM),
         )
+    }
+
+    /** Bit [index] da máscara de luzes do ICar; máscara ausente ou negativa (tudo em 1) = sem dado. */
+    private fun lightBit(mask: Int?, index: Int): Boolean? =
+        mask?.takeIf { it >= 0 }?.let { (it shr index) and 1 == 1 }
+
+    /**
+     * Texto para o registro do app ("luzes: ..."): quais luzes a máscara do ICar e o fio do farol dizem acesas. Serve
+     * para descobrir no carro se a MCU preenche os bits de milha, baixo e alto (ligar uma luz de cada vez).
+     */
+    fun lightsText(mask: Int?, headWire: Boolean?): String {
+        val names = listOf(
+            LIGHT_TURN_LEFT to "seta esq.", LIGHT_TURN_RIGHT to "seta dir.", LIGHT_MARKER to "lanterna",
+            LIGHT_EMERGENCY to "pisca-alerta", LIGHT_FRONT_FOG to "milha", LIGHT_REAR_FOG to "neblina tras.",
+            LIGHT_HIGH_BEAM to "ALTA", LIGHT_LOW_BEAM to "BAIXA",
+        )
+        val m = mask?.takeIf { it >= 0 }
+        val on = if (m == null) "sem dado" else names.filter { (m shr it.first) and 1 == 1 }.joinToString(", ") { it.second }.ifEmpty { "nenhuma" }
+        val bits = m?.let { " (0b" + Integer.toBinaryString(it).padStart(8, '0') + ")" }.orEmpty()
+        val wire = when (headWire) { true -> "aceso"; false -> "apagado"; null -> "?" }
+        return "mascara=$on$bits fio-do-farol=$wire"
     }
 
     /** Seta acesa pela própria seta ou pelo pisca-alerta; `null` só se nenhum dos dois chegou. */
@@ -196,8 +229,12 @@ object DashModel {
     private const val DOOR_TRUNK = 6
     private const val LIGHT_TURN_LEFT = 0
     private const val LIGHT_TURN_RIGHT = 1
+    private const val LIGHT_MARKER = 2
     private const val LIGHT_EMERGENCY = 3
     private const val LIGHT_FRONT_FOG = 4
+    private const val LIGHT_REAR_FOG = 5
+    private const val LIGHT_HIGH_BEAM = 6
+    private const val LIGHT_LOW_BEAM = 7
 
     /** Avisos do Painel; a faixa só aparece quando há algum. [red] = grave (vermelho), senão âmbar. */
     enum class Alert(val red: Boolean) {

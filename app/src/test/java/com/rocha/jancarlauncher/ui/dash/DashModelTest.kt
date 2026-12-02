@@ -310,6 +310,23 @@ class DashModelTest {
         assertNull(DashModel.reading(CarState(lightMask = -1), null).fogOn)
     }
 
+    @Test fun reading_beams_areBits7And6OfIcarLightMask() {
+        val low = DashModel.reading(CarState(lightMask = 1 shl 7), null)
+        assertEquals(true, low.lowBeamOn); assertEquals(false, low.highBeamOn); assertEquals(true, low.anyHeadlight)
+        val high = DashModel.reading(CarState(lightMask = (1 shl 7) or (1 shl 6)), null)
+        assertEquals(true, high.highBeamOn)
+        assertNull(DashModel.reading(CarState(), null).lowBeamOn)
+        assertNull(DashModel.reading(CarState(lightMask = -1), null).highBeamOn)
+        assertEquals(false, DashModel.reading(CarState(lightMask = 0), null).anyHeadlight)
+        assertEquals(true, DashModel.reading(CarState(headlightOn = true), null).anyHeadlight)
+    }
+
+    @Test fun lightsText_namesTheBitsAndTheWire() {
+        assertEquals("mascara=milha, BAIXA (0b10010000) fio-do-farol=aceso", DashModel.lightsText((1 shl 4) or (1 shl 7), true))
+        assertEquals("mascara=nenhuma (0b00000000) fio-do-farol=apagado", DashModel.lightsText(0, false))
+        assertEquals("mascara=sem dado fio-do-farol=?", DashModel.lightsText(null, null))
+    }
+
     @Test fun alerts_doorOpenWhileMoving_isRedAndFirst() {
         val r = reading(speed = 20f, fuel = 5f).copy(doors = DashModel.Doors(frontLeft = true))
         assertEquals(listOf(DashModel.Alert.DoorOpen, DashModel.Alert.LowFuel), DashModel.alerts(r))

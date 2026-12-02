@@ -40,7 +40,7 @@ import com.rocha.jancarlauncher.ui.theme.JancarTheme
  * - mode (--es): Daily | Sport (modo do shift light; o botão do topo também troca).
  * - demo (--ez): roteiro animado de ~32 s em loop (FoxDemo) com tudo funcionando; etiqueta DEMO na tela
  *   (aceita `--es mode Sport` para começar no BRAVO).
- * - fog (--ez): farol de milha aceso.
+ * - fog (--ez): farol de milha aceso. low / high (--ez): farol baixo / alto (o alto fica azul no relógio e no carro).
  * - headSize, headPower, fogSize, fogPower (--ef): tamanho e intensidade das luzes da foto (1 = o desenho
  *   original; sem o extra vale o padrão de [CarPhoto.TUNING]). Ex.: `--ez lights true --ez fog true --ef fogPower 2.5`.
  *   Achou os números bons? Copie para `CarPhoto.TUNING`.
@@ -66,6 +66,8 @@ class CarPreviewActivity : ComponentActivity() {
             turnLeft = turn == "left" || turn == "hazard",
             turnRight = turn == "right" || turn == "hazard",
             fogOn = intent.getBooleanExtra("fog", false),
+            lowBeamOn = intent.getBooleanExtra("low", false),
+            highBeamOn = intent.getBooleanExtra("high", false),
         )
         val base = CarPhoto.TUNING
         val tuning = CarPhoto.Tuning(

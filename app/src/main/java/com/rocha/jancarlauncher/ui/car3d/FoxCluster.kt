@@ -147,7 +147,8 @@ private val NeedleRed = Color(0xFFFF2B2B)
 private val ZoneRed = Color(0xFFC8141D)
 private val TickWhite = Color(0xFFF2F3F4)
 private val LampGreen = Color(0xFF2FD06B)
-private val LampOff = Color(0xFF1D2A22)
+private val LampBlue = Color(0xFF3D8BFF)
+private val LampOff =Color(0xFF1D2A22)
 private val LampRed = Color(0xFFFF3030)
 private val LampRedOff = Color(0xFF2A1C1C)
 private val LedGreen = Color(0xFF3DFF7E)
@@ -171,6 +172,8 @@ fun AnalogGauge(
     shiftBlink: State<Float>? = null,
     /** Só conta-giros: luz da bateria, vermelha com aviso de bateria (OBD); apagada sem aviso; `null` = não desenha. */
     battery: Boolean? = null,
+    /** Só conta-giros: farol alto aceso — a luz-espia fica azul, como nos painéis (verde = farol/lanterna). */
+    lampHigh: Boolean = false,
 ) {
     val tach = kind == GaugeKind.Tach
     val max = if (tach) 8f else 200f
@@ -273,7 +276,7 @@ fun AnalogGauge(
         if (tach && lamp != null) {
             val s = 26f * k
             translate(218f * k, 104f * k) {
-                with(lampPainter) { draw(Size(s, s), colorFilter = ColorFilter.tint(if (lamp) LampGreen else LampOff)) }
+                with(lampPainter) { draw(Size(s, s), colorFilter = ColorFilter.tint(if (lamp) (if (lampHigh) LampBlue else LampGreen) else LampOff)) }
             }
         }
         // Luz da bateria (lado oposto ao da lanterna), como a luz-espia do painel original.
