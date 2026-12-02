@@ -30,4 +30,12 @@ class ObdProblemTest {
         assertTrue(ObdProblem.NotPaired.text().contains("pareado"))
         assertTrue(ObdProblem.BluetoothOff.text().contains("Bluetooth"))
     }
+
+    @Test fun afterFailure_userRequestedReconnect_isNotAProblem() {
+        assertEquals(null, ObdProblem.afterFailure(IOException("socket closed"), userRequested = true))
+    }
+
+    @Test fun afterFailure_otherwise_isFromError() {
+        assertEquals(ObdProblem.Busy, ObdProblem.afterFailure(IOException("Device or resource busy"), userRequested = false))
+    }
 }

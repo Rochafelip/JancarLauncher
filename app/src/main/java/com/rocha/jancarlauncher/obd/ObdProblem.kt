@@ -15,6 +15,9 @@ enum class ObdProblem {
     }
 
     companion object {
+        /** Falha da sessão: some (`null`) se foi o próprio "reconectar" que derrubou o socket. */
+        fun afterFailure(e: Throwable, userRequested: Boolean): ObdProblem? = if (userRequested) null else fromError(e)
+
         fun fromError(e: Throwable): ObdProblem = when {
             e is SecurityException -> NoPermission
             e is IllegalStateException && e.message?.contains("sem resposta") == true -> NoAnswer

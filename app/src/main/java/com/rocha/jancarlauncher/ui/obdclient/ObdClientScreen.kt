@@ -24,6 +24,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -74,7 +75,10 @@ fun ObdClientRoute(onBack: () -> Unit, onOpenFaults: () -> Unit) {
             pending = null
         }
     }
-    val bonded = remember(finderState.found, chosen) { AdapterChoice.order(finder.bonded(), chosen?.first) }
+    // Voltar das Configurações de Bluetooth do Android: relê os pareados (a lista não avisa sozinha).
+    var resumes by remember { mutableIntStateOf(0) }
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) { resumes++ }
+    val bonded = remember(finderState.found, chosen, resumes) { AdapterChoice.order(finder.bonded(), chosen?.first) }
     // Linhas do registro: relidas quando o estado do OBD muda (conectou, caiu, escolheu...).
     val logLines = remember(live.status, live.problem, chosen, finderState.message) { ObdLogLines.recent(app.log.lines()) }
 

@@ -61,6 +61,8 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
     private val nudge = Nudge()
     /** Adaptador escolhido na tela OBD Cliente (endereço, nome); `null` = vale o nome ([AdapterChoice.OBD_NAME]). */
     @Volatile private var chosen: Pair<String, String?>? = null
+    /** O próprio "reconectar" derrubou o socket: a queda seguinte não é um problema do adaptador. */
+    @Volatile private var userReset = false
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var job: Job? = null
@@ -93,6 +95,7 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
             val (l, k, e) = settings.trip.first()
             _trip.value = Trip(l, k, e)
             launch { settings.fuelBlend.collect { blend = FuelModel.Blend.fromName(it) } }
+            chosen = settings.obdAdapter.first() // antes do 1º laço: senão o primeiro achado seria pelo nome
             launch { settings.obdAdapter.collect { chosen = it } }
             loop()
         }
@@ -132,8 +135,10 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
                 session(device, name)
             } catch (e: Exception) {
                 Log.w(TAG, "OBD: ${e.javaClass.simpleName}: ${e.message}")
-                problem = ObdProblem.fromError(e)
-                log?.add("obd", "caiu: ${e.javaClass.simpleName}: ${e.message} (${problem.text()})")
+                val byUser = userReset
+                userReset = false
+                problem = ObdProblem.afterFailure(e, byUser)
+                log?.add("obd", if (byUser) "reconectando" else "caiu: ${e.javaClass.simpleName}: ${e.message} (${problem?.text()})")
             } finally {
                 closeSocket()
                 persistTrip()
@@ -163,6 +168,7 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
     /** Derruba a conexão atual (se houver) e tenta de novo agora, sem esperar os 10–30 s. */
     fun reconnectNow(quiet: Boolean = false) {
         if (!quiet) log?.add("obd", "reconectar agora")
+        userReset = socket != null
         closeSocket()
         nudge.poke()
     }
