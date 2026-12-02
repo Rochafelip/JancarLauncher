@@ -142,7 +142,7 @@ private fun digits(size: Int, weight: FontWeight) = TextStyle(
  * única do CAN enquanto está na tela (a do ICar é do AppRoot). Toque longo abre o diagnóstico.
  */
 @Composable
-fun DashRoute(onBack: () -> Unit, onOpenCar: () -> Unit = {}, onOpenObd: () -> Unit = {}) {
+fun DashRoute(onBack: () -> Unit, onOpenCar: () -> Unit = {}, onOpenObd: () -> Unit = {}, onOpenObdConnection: () -> Unit = {}) {
     val app = LocalContext.current.applicationContext as JancarApp
     // ICar: conexão aberta pelo AppRoot (o farol comanda o modo noturno); aqui só lê.
     val client = app.carService
@@ -180,6 +180,7 @@ fun DashRoute(onBack: () -> Unit, onOpenCar: () -> Unit = {}, onOpenObd: () -> U
         onModeChange = { scope.launch { app.settings.setDriveMode(it.name) } },
         onOpenCar = onOpenCar,
         onOpenObd = onOpenObd,
+        onOpenObdConnection = onOpenObdConnection,
         obdLive = obdLive,
         obdTrip = obdTrip,
         fuelBlend = blend,
@@ -209,6 +210,7 @@ fun DashScreen(
     onOpenCar: () -> Unit = {},
     /** Abre a tela OBD (viagens e falhas), botão de chave inglesa no topo. */
     onOpenObd: () -> Unit = {},
+    onOpenObdConnection: () -> Unit = {},
     obdLive: ObdClient.Live = ObdClient.Live(),
     obdTrip: Trip = Trip(),
     fuelBlend: FuelModel.Blend = FuelModel.Blend.Gasolina,
@@ -326,6 +328,7 @@ fun DashScreen(
                         obdLive, obdTrip, onResetTrip, Modifier.weight(1f).card(cards),
                         cost = TripCost.text(TripCost.reais(obdTrip.liters, obdTrip.ethanolLiters, gasCents, ethCents)),
                         onOpenPrices = { pricesOpen = true },
+                        onOpenConnection = onOpenObdConnection,
                     )
                 }
                 Column(Modifier.weight(1f).card(cards), horizontalAlignment = Alignment.End) {
