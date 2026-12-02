@@ -54,7 +54,7 @@ object ConsumptionText {
     fun status(live: ObdClient.Live): String? = when (live.status) {
         ObdClient.Status.Connected -> null
         ObdClient.Status.Off -> "OBD desligado"
-        ObdClient.Status.NoAdapter -> "Adaptador OBD não pareado"
+        ObdClient.Status.NoAdapter -> live.problem?.text() ?: "Adaptador OBD não pareado"
         ObdClient.Status.Connecting -> "Conectando ao OBD…"
         ObdClient.Status.NoFuelData -> "O carro não informa o ar do motor"
     }

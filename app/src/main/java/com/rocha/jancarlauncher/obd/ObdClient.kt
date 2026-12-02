@@ -48,10 +48,19 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
         val batteryV: Float? = null,
         /** Giro do motor (PID 0C), rpm; `null` = o carro não informa ou ainda não leu. */
         val rpm: Float? = null,
+        /** PIDs que o carro disse suportar (0100/0120/0140); vazio = ainda não conectou. */
+        val supported: Set<Int> = emptySet(),
+        /** Por que não conecta (última falha); `null` = sem problema conhecido. */
+        val problem: ObdProblem? = null,
     )
 
     /** Porta única do socket: o ciclo de leitura e os pedidos avulsos ([exclusive]) se revezam. */
     private val gate = ElmGate()
+
+    /** Acorda a espera do laço (escolher, trocar ou reconectar agora). */
+    private val nudge = Nudge()
+    /** Adaptador escolhido na tela OBD Cliente (endereço, nome); `null` = vale o nome ([AdapterChoice.OBD_NAME]). */
+    @Volatile private var chosen: Pair<String, String?>? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var job: Job? = null
@@ -84,6 +93,7 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
             val (l, k, e) = settings.trip.first()
             _trip.value = Trip(l, k, e)
             launch { settings.fuelBlend.collect { blend = FuelModel.Blend.fromName(it) } }
+            launch { settings.obdAdapter.collect { chosen = it } }
             loop()
         }
     }
@@ -109,39 +119,70 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
     private suspend fun loop() {
         while (coroutineContext.isActive) {
             finish(recorder.tick(SystemClock.elapsedRealtime()))
-            val device = findAdapter()
+            val (device, missing) = findAdapter()
             if (device == null) {
-                _live.value = Live(Status.NoAdapter)
-                delay(30_000)
+                _live.value = Live(Status.NoAdapter, problem = missing)
+                nudge.wait(30_000)
                 continue
             }
             val name = deviceName(device)
             _live.value = Live(Status.Connecting, name)
+            var problem: ObdProblem? = null
             try {
                 session(device, name)
             } catch (e: Exception) {
                 Log.w(TAG, "OBD: ${e.javaClass.simpleName}: ${e.message}")
-                log?.add("obd", "caiu: ${e.javaClass.simpleName}: ${e.message}")
+                problem = ObdProblem.fromError(e)
+                log?.add("obd", "caiu: ${e.javaClass.simpleName}: ${e.message} (${problem.text()})")
             } finally {
                 closeSocket()
                 persistTrip()
                 recorder.disconnected(SystemClock.elapsedRealtime(), System.currentTimeMillis())
             }
-            _live.value = Live(Status.Connecting, name)
-            delay(10_000)
+            _live.value = Live(Status.Connecting, name, problem = problem)
+            nudge.wait(10_000)
         }
     }
 
-    /** ELM327 pareado: pelo nome que esses adaptadores costumam ter. */
+    /** Adaptador escolhido na tela OBD Cliente: salva, derruba a conexão atual e reconecta já. */
+    fun choose(address: String, name: String?) {
+        log?.add("obd", "adaptador escolhido: ${name ?: address}")
+        scope.launch { settings.setObdAdapter(address, name) }
+        chosen = address to name
+        reconnectNow(quiet = true)
+    }
+
+    /** Esquece a escolha (volta a achar pelo nome) e reconecta já. */
+    fun forget() {
+        log?.add("obd", "escolha do adaptador apagada")
+        scope.launch { settings.clearObdAdapter() }
+        chosen = null
+        reconnectNow(quiet = true)
+    }
+
+    /** Derruba a conexão atual (se houver) e tenta de novo agora, sem esperar os 10–30 s. */
+    fun reconnectNow(quiet: Boolean = false) {
+        if (!quiet) log?.add("obd", "reconectar agora")
+        closeSocket()
+        nudge.poke()
+    }
+
+    /** ELM327 pareado: o escolhido (por endereço) ou, sem escolha, pelo nome. Sem aparelho = o motivo. */
     @SuppressLint("MissingPermission")
-    private fun findAdapter(): BluetoothDevice? = try {
+    private fun findAdapter(): Pair<BluetoothDevice?, ObdProblem?> = try {
         @Suppress("DEPRECATION")
         val bt = BluetoothAdapter.getDefaultAdapter()
-        if (bt == null || !bt.isEnabled) null
-        else bt.bondedDevices?.firstOrNull { d -> deviceName(d)?.let { OBD_NAME.containsMatchIn(it) } == true }
+        if (bt == null || !bt.isEnabled) null to ObdProblem.BluetoothOff
+        else {
+            val devices = bt.bondedDevices.orEmpty().toList()
+            when (val pick = AdapterChoice.pick(chosen?.first, devices.map { Found(deviceName(it), it.address, true) })) {
+                is AdapterChoice.Pick.Use -> devices.first { it.address == pick.device.address } to null
+                is AdapterChoice.Pick.Missing -> null to pick.problem
+            }
+        }
     } catch (e: SecurityException) {
         Log.w(TAG, "OBD: sem permissão de Bluetooth: ${e.message}")
-        null
+        null to ObdProblem.NoPermission
     }
 
     @SuppressLint("MissingPermission")
@@ -243,6 +284,7 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
                         coolantC = coolant,
                         batteryV = battery,
                         rpm = rpm,
+                        supported = supported,
                     )
                     if (now - lastPersist > 15_000) { persistTrip(); lastPersist = now }
                 }
@@ -298,7 +340,5 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
     companion object {
         private const val TAG = "ObdClient"
         private val SPP: UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
-        /** Nomes comuns de adaptadores ELM327 (o do dono é Bluetooth, pareado com a central). */
-        private val OBD_NAME = Regex("OBD|ELM|V-?LINK|VEEPEAK|KONNWEI|VGATE|ICAR|CAR SCANNER", RegexOption.IGNORE_CASE)
     }
 }
