@@ -3,6 +3,10 @@ package com.rocha.jancarlauncher.ui.car3d
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -150,7 +154,14 @@ private fun CarScreenContent(
     val gear = rememberGear(r.rpm, r.speed)
     val gearHint = GearModel.hintText(GearModel.suggest(gear, r.rpm, r.speed, mode))
 
-    Box(Modifier.fillMaxSize().background(ClusterBg)) {
+    // O painel é uma composição fixa (relógios + foto + visor, desenhada para 1024×534 dp). Com "Tamanho da interface"
+    // Grande/Extra a área útil encolhe em dp e a foto passava por cima dos relógios; aqui a tela se ajusta sozinha
+    // à área (nunca cresce além do desenho): o fator cancela o aumento do tamanho da interface só nesta tela.
+    BoxWithConstraints(Modifier.fillMaxSize().background(ClusterBg)) {
+        val fit = minOf(1f, maxWidth.value / DESIGN_W, maxHeight.value / DESIGN_H)
+        val base = LocalDensity.current
+        CompositionLocalProvider(LocalDensity provides Density(base.density * fit, base.fontScale)) {
+        Box(Modifier.fillMaxSize()) {
         // Área útil da central ~534dp de altura (a barra da Jancar ocupa o topo).
         Column(Modifier.fillMaxSize().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 12.dp)) {
             Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -223,9 +234,14 @@ private fun CarScreenContent(
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 18.dp),
             )
         }
+        }
+        }
     }
 }
 
+/** Área para a qual o painel foi desenhado (a central 1024×600 menos a barra da Jancar). */
+private const val DESIGN_W = 1024f
+private const val DESIGN_H = 534f
 private val GAUGE = 330.dp
 /** Caixa da foto do carro (a foto tem proporção ~1,78:1). Antes 290×156; maior que isso encosta nos relógios. */
 private val PHOTO_W = 372.dp
