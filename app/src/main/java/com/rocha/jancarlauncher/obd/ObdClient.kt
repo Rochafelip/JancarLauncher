@@ -63,6 +63,8 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
     @Volatile private var chosen: Pair<String, String?>? = null
     /** O próprio "reconectar" derrubou o socket: a queda seguinte não é um problema do adaptador. */
     @Volatile private var userReset = false
+    /** A linha "tentando conectar" do registro sai uma vez por rodada de falhas (o laço tenta a cada 10 s); o logcat a cada tentativa. */
+    @Volatile private var attemptLogged = false
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var job: Job? = null
@@ -129,6 +131,8 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
                 continue
             }
             val name = deviceName(device)
+            Log.i(TAG, "OBD: tentando conectar em ${name ?: device.address} (${device.address})")
+            if (!attemptLogged) { attemptLogged = true; log?.add("obd", "tentando conectar em ${name ?: device.address}") }
             _live.value = Live(Status.Connecting, name)
             var problem: ObdProblem? = null
             try {
@@ -200,7 +204,7 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
         socket = s
         @Suppress("DEPRECATION")
         runCatching { BluetoothAdapter.getDefaultAdapter()?.cancelDiscovery() }
-        s.connect()
+        ConnectGuard.run(onTimeout = { runCatching { s.close() } }) { s.connect() }
         val io = ElmIo(s.inputStream, s.outputStream)
         for (cmd in ElmProtocol.INIT) io.send(cmd, if (cmd == "ATZ") 2_500 else 1_200)
 
@@ -213,6 +217,7 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
         }
         Log.i(TAG, "OBD conectado em $name; PIDs: ${supported.sorted().joinToString { "%02X".format(it) }}")
         log?.add("obd", "conectado em $name")
+        attemptLogged = false
         val useMaf = ElmProtocol.MAF in supported
         val useMap = !useMaf && listOf(ElmProtocol.MAP, ElmProtocol.IAT, ElmProtocol.RPM).all { it in supported }
         val hasEthanol = ElmProtocol.ETHANOL in supported
