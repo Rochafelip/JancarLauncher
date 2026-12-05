@@ -51,9 +51,7 @@ fun HomeScreen(
     onOpenSource: (() -> Unit)? = null,
     /** Tema (arranjo) da Home; trocado pela galeria (segurar o botão de tema, ou pelo painel de brilho). */
     layout: HomeLayout = HomeLayout.Atual,
-    onLayoutChange: (HomeLayout) -> Unit = {},
-    /** Versão de outra tela escolhida na galeria (chave da tela, nome da opção). */
-    onStyleChange: (key: String, value: String) -> Unit = { _, _ -> },
+    onPresetChange: (ThemePreset) -> Unit = {},
 ) {
     val c = JTheme.colors
     var pickerOpen by remember { mutableStateOf(false) }
@@ -101,12 +99,9 @@ fun HomeScreen(
 
         if (pickerOpen) {
             ThemePicker(
-                current = layout,
-                ready = READY_LAYOUTS,
-                onPick = { onLayoutChange(it); pickerOpen = false },
+                current = ThemePreset.of(layout),
+                onPick = { onPresetChange(it); pickerOpen = false },
                 onClose = { pickerOpen = false },
-                styles = com.rocha.jancarlauncher.ui.theme.screenStyles(),
-                onStyleChange = onStyleChange,
             )
         }
     }

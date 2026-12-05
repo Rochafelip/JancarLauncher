@@ -168,6 +168,15 @@ fun AppRoot(
             if (screen == Screen.Welcome) powerOnWelcome(com.rocha.jancarlauncher.media.WelcomeOrigin.Launch)
         }
     }
+    // Migração (1 vez): escolhas soltas de versões anteriores viram o pacote do Home salvo (Trilho/Oito e ausente = A).
+    LaunchedEffect(Unit) {
+        if (!settings.presetsApplied.first()) {
+            val preset = com.rocha.jancarlauncher.ui.home.ThemePreset.of(
+                com.rocha.jancarlauncher.ui.home.HomeLayout.fromName(settings.homeLayout.first()),
+            )
+            settings.applyPreset(preset.layout.name, preset.styleMap())
+        }
+    }
     // Brilho: só reaplica o que o usuário escolheu; sem escolha, não mexe no brilho da central.
     LaunchedEffect(Unit) {
         settings.userBrightness.first()?.let {
@@ -334,8 +343,7 @@ fun AppRoot(
                 onOpenDash = { brightnessOpen = false; screen = Screen.Dash },
                 onOpenSettings = { brightnessOpen = false; screen = Screen.Settings },
                 layout = com.rocha.jancarlauncher.ui.home.HomeLayout.fromName(homeLayoutName),
-                onLayoutChange = { scope.launch { settings.setHomeLayout(it.name) } },
-                onStyleChange = { key, value -> scope.launch { settings.setScreenStyle(key, value) } },
+                onPresetChange = { scope.launch { settings.applyPreset(it.layout.name, it.styleMap()) } },
             )
             Screen.Dash -> DashRoute(onBack = { screen = Screen.Home }, onOpenCar = { screen = Screen.Car }, onOpenObd = { screen = Screen.Obd }, onOpenObdConnection = { screen = Screen.ObdClient })
             Screen.Obd -> com.rocha.jancarlauncher.ui.obd.ObdRoute(onBack = { screen = Screen.Dash }, onOpenConnection = { screen = Screen.ObdClient })

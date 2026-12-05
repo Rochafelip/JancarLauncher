@@ -47,27 +47,20 @@ import com.rocha.jancarlauncher.ui.theme.JTheme
 import com.rocha.jancarlauncher.ui.theme.JancarType
 import com.rocha.jancarlauncher.ui.theme.ScreenStyles
 
-/** Abas da galeria. */
-private enum class PickerTab(val label: String) { Home("Home"), Welcome("Boas-vindas"), Drawer("Gaveta"), Dash("Painel") }
-
 /**
- * Galeria "Escolher tema" (desenho do Claude Design): abre segurando o botão de tema da Home ou pelo painel de
- * brilho. Abas: **Home** (os 12 arranjos), **Boas-vindas**, **Gaveta** e **Painel** (versões das outras telas, pedido
- * do dono: "o usuário clica para escolher e fica livre"). Miniatura = a foto do carro com o esquema por cima; toque
- * aplica na hora e fica salvo. Temas da Home ainda sem arranjo aparecem apagados com "em breve".
+ * Galeria "Escolher tema": abre segurando o botão de tema da Home ou pelo painel de brilho. São 10 **pacotes** prontos
+ * (pedido do dono, 2026-12-05: "no máximo 10 combinações pré-setadas, não quero ficar mudando cada tela"): cada um traz o
+ * Home e as variações de Boas-vindas, Gaveta, Painel combinando. Miniatura = a foto do carro com o esquema do Home por
+ * cima; toque aplica tudo na hora e fica salvo.
  */
 @Composable
 fun ThemePicker(
-    current: HomeLayout,
-    ready: Set<HomeLayout>,
-    onPick: (HomeLayout) -> Unit,
+    current: ThemePreset,
+    onPick: (ThemePreset) -> Unit,
     onClose: () -> Unit,
-    styles: ScreenStyles.Set = ScreenStyles.Set(),
-    onStyleChange: (key: String, value: String) -> Unit = { _, _ -> },
 ) {
     val c = JTheme.colors
     val photo = painterResource(R.drawable.home_wallpaper)
-    var tab by remember { mutableStateOf(PickerTab.Home) }
     Box(
         Modifier
             .fillMaxSize()
@@ -84,41 +77,27 @@ fun ThemePicker(
                 Column(Modifier.weight(1f)) {
                     BasicText("Escolher tema", style = JancarType.panelTitle.copy(color = c.fg, fontSize = 24.sp))
                     BasicText(
-                        "Toque para aplicar. O botão ao lado da paleta troca claro / escuro.",
+                        "Cada tema já traz Home, Boas-vindas, Gaveta e Painel combinando. Toque para aplicar. O botão ao lado da paleta troca claro / escuro.",
                         style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp),
                     )
                 }
             }
-            Spacer(Modifier.height(14.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PickerTab.entries.forEach { t -> TabChip(t.label, t == tab) { tab = t } }
-            }
-            Spacer(Modifier.height(16.dp))
-            when (tab) {
-                PickerTab.Home -> HomeLayout.entries.chunked(6).forEach { row ->
-                    Row(Modifier.fillMaxWidth().padding(bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        row.forEach { layout ->
-                            ChoiceCard(
-                                layout.letter, if (layout in ready) layout.label else "em breve",
-                                layout.preview.map { ScreenStyles.Block(it.x, it.y, it.w, it.h, it.dark) },
-                                layout == current, layout in ready, photo, Modifier.weight(1f), thumb = 86.dp,
-                            ) { onPick(layout) }
-                        }
+            Spacer(Modifier.height(18.dp))
+            ThemePreset.entries.chunked(5).forEach { row ->
+                Row(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    row.forEach { preset ->
+                        ChoiceCard(
+                            preset.layout.letter, preset.layout.label,
+                            preset.layout.preview.map { ScreenStyles.Block(it.x, it.y, it.w, it.h, it.dark) },
+                            preset == current, true, photo, Modifier.weight(1f), thumb = 96.dp,
+                        ) { onPick(preset) }
                     }
-                }
-                PickerTab.Welcome -> ChoiceRow(ScreenStyles.Welcome.entries, styles.welcome, photo, 130.dp) { onStyleChange("welcome", it.name) }
-                PickerTab.Drawer -> ChoiceRow(ScreenStyles.Drawer.entries, styles.drawer, photo, 130.dp) { onStyleChange("drawer", it.name) }
-                PickerTab.Dash -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    DashGroup("Avisos (porta aberta, reserva)", ScreenStyles.Alert.entries, styles.alert, photo) { onStyleChange("alert", it.name) }
-                    DashGroup("Ponto de troca no BRAVO", ScreenStyles.Shift.entries, styles.shift, photo) { onStyleChange("shift", it.name) }
-                    DashGroup("Sem dados do carro", ScreenStyles.Empty.entries, styles.empty, photo) { onStyleChange("empty", it.name) }
-                    DashGroup("Painel no tema claro", ScreenStyles.LightDash.entries, styles.lightDash, photo) { onStyleChange("light_dash", it.name) }
                 }
             }
             Spacer(Modifier.weight(1f))
             Row(Modifier.fillMaxWidth()) {
-                BasicText("Tema da Home: ", style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp))
-                BasicText("${current.letter} · ${current.label}", style = JancarType.appTag.copy(color = c.accent, fontSize = 14.sp, fontWeight = FontWeight.W600))
+                BasicText("Tema: ", style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp))
+                BasicText("${current.layout.letter} · ${current.layout.label}", style = JancarType.appTag.copy(color = c.accent, fontSize = 14.sp, fontWeight = FontWeight.W600))
                 Spacer(Modifier.weight(1f))
                 BasicText("A tela do Fox fica fiel ao carro em qualquer tema.", style = JancarType.appTag.copy(color = c.faint, fontSize = 14.sp))
             }
@@ -126,47 +105,6 @@ fun ThemePicker(
     }
 }
 
-@Composable
-private fun TabChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    val c = JTheme.colors
-    val shape = RoundedCornerShape(22.dp)
-    Box(
-        Modifier
-            .heightIn(min = 44.dp)
-            .clip(shape)
-            .background(if (selected) c.fg else c.surface)
-            .clickable(role = Role.Tab, onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 11.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        BasicText(label, style = JancarType.chip.copy(color = if (selected) c.bg else c.fg))
-    }
-}
-
-@Composable
-private fun <T : ScreenStyles.Choice> ChoiceRow(options: List<T>, current: T, photo: Painter, thumb: Dp, onPick: (T) -> Unit) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        options.forEach { o ->
-            ChoiceCard(null, o.label, o.preview, o == current, true, photo, Modifier.weight(1f), thumb = thumb) { onPick(o) }
-        }
-        // Mantém os cartões do mesmo tamanho quando há poucas opções.
-        repeat(4 - options.size) { Spacer(Modifier.weight(1f)) }
-    }
-}
-
-@Composable
-private fun <T : ScreenStyles.Choice> DashGroup(title: String, options: List<T>, current: T, photo: Painter, onPick: (T) -> Unit) {
-    val c = JTheme.colors
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        BasicText(title, style = JancarType.body.copy(color = c.muted, fontSize = 15.sp), modifier = Modifier.width(220.dp))
-        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            options.forEach { o ->
-                ChoiceCard(null, o.label, o.preview, o == current, true, photo, Modifier.weight(1f), thumb = 46.dp) { onPick(o) }
-            }
-            repeat(3 - options.size) { Spacer(Modifier.weight(1f)) }
-        }
-    }
-}
 
 /** Cartão de uma opção: miniatura (foto + esquema) e o nome; borda de acento na escolhida. */
 @Composable

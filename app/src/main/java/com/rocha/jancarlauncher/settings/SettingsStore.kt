@@ -40,6 +40,23 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     /** Tema (arranjo) da Home (nome do `HomeLayout`); null = nunca escolheu (A, o de sempre). */
     val homeLayout: Flow<String?> = ds.data.map { it[homeLayoutKey] }
     suspend fun setHomeLayout(name: String) { ds.edit { it[homeLayoutKey] = name } }
+
+    private val presetsAppliedKey = booleanPreferencesKey("presets_applied")
+
+    /** Se o pacote de tema já foi gravado ao menos uma vez (migração das escolhas soltas antigas). */
+    val presetsApplied: Flow<Boolean> = ds.data.map { it[presetsAppliedKey] ?: false }
+
+    /** Grava o pacote inteiro numa edição só: Home + as variações das outras telas (chave da tela → nome da opção). */
+    suspend fun applyPreset(layoutName: String, styles: Map<String, String>) {
+        ds.edit { p ->
+            p[homeLayoutKey] = layoutName
+            STYLE_KEYS.forEach { k ->
+                val key = stringPreferencesKey("style_$k")
+                styles[k]?.let { p[key] = it } ?: p.remove(key)
+            }
+            p[presetsAppliedKey] = true
+        }
+    }
     private val tripLitersKey = doublePreferencesKey("trip_liters")
     private val tripKmKey = doublePreferencesKey("trip_km")
 
