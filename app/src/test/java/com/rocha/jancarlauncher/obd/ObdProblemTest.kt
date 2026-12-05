@@ -17,6 +17,10 @@ class ObdProblemTest {
         )
     }
 
+    @Test fun fromError_connectTimeout_isUnreachable() {
+        assertEquals(ObdProblem.Unreachable, ObdProblem.fromError(ConnectTimeoutException(15_000)))
+    }
+
     @Test fun fromError_busy_isBusy() {
         assertEquals(ObdProblem.Busy, ObdProblem.fromError(IOException("Device or resource busy")))
     }

@@ -78,9 +78,15 @@ A shell rm /sdcard/obd_tela.png | Out-Null
 Passo 'Resultado'
 if (-not $conectou) {
   Linha 'NAO' "nao conectou em $EsperaSegundos s"
-  $falhas = ($logCompleto -split "`n") | Where-Object { $_ -match 'ObdClient' -and $_ -match 'OBD:' } | Select-Object -Last 6
-  if ($falhas) { Write-Host "  Ultimos motivos no log:"; $falhas | ForEach-Object { Write-Host "    $($_.Trim())" } }
-  else { Write-Host "  Sem linhas do OBD no log: o launcher nao chegou a tentar (Bluetooth desligado ou adaptador nao escolhido?)." }
+  $linhasObd = ($logCompleto -split "`n") | Where-Object { $_ -match 'ObdClient' -and $_ -match 'OBD:' }
+  $tentativas = @($linhasObd | Where-Object { $_ -match 'tentando conectar' })
+  $falhas = @($linhasObd | Where-Object { $_ -notmatch 'tentando conectar' })
+  if ($tentativas.Count -gt 0) {
+    Write-Host "  O launcher tentou $($tentativas.Count) vez(es). Ultima: $($tentativas[-1].Trim())"
+    if ($falhas.Count -gt 0) { Write-Host "  Motivos das falhas:"; $falhas | Select-Object -Last 4 | ForEach-Object { Write-Host "    $($_.Trim())" } }
+    else { Write-Host "  Nenhuma falha registrada ainda: a tentativa pode estar demorando (limite de 15 s por tentativa)." }
+  }
+  else { Write-Host "  Nenhuma tentativa no log: o launcher nao tentou (Bluetooth desligado, adaptador nao escolhido ou versao sem este log: precisa da 1.13.1)." }
   Write-Host "  Veja tambem a tela da central (Conexao mostra o motivo) e $OUT\tela.png"
   exit 2
 }
