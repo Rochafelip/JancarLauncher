@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -38,6 +39,11 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import android.os.SystemClock
+import androidx.compose.foundation.shape.GenericShape
+import com.rocha.jancarlauncher.obd.ElmProtocol
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -241,6 +247,22 @@ fun DashScreen(
     LaunchedEffect(Unit) { delay(4_000); graceOver = true }
     val noCarData = graceOver && !canConnected
 
+    // Acelerador: some se o carro não informa pedal nem borboleta; o gráfico guarda 4 amostras/s dos últimos 30 s.
+    val hasThrottle = obdLive.throttlePct != null ||
+        ElmProtocol.PEDAL in obdLive.supported || ElmProtocol.THROTTLE in obdLive.supported
+    val throttleHistory = remember { ThrottleHistory() }
+    val latestThrottle by rememberUpdatedState(obdLive.throttlePct)
+    var traceNow by remember { mutableLongStateOf(0L) }
+    if (hasThrottle) {
+        LaunchedEffect(Unit) {
+            while (true) {
+                traceNow = SystemClock.uptimeMillis()
+                throttleHistory.add(traceNow, latestThrottle)
+                delay(250)
+            }
+        }
+    }
+
     // Versões escolhidas na galeria (aba Painel).
     val styles = screenStyles()
     val lightStyle = if (JTheme.colors.isLight) styles.lightDash else null
@@ -298,21 +320,28 @@ fun DashScreen(
                 Modifier.fillMaxWidth().weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(Modifier.weight(1.4f).card(cards)) {
-                    BasicText(
-                        DashModel.speedText(r.speed),
-                        style = digits(156, FontWeight.W600).copy(
-                            color = when {
-                                r.speed == null -> c.faint
-                                SpeedAlertRule.over(r.speed, speedLimit) -> p.red
-                                else -> c.fg
-                            },
-                        ),
-                    )
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        BasicText("km/h", style = JancarType.tileLabel.copy(color = c.muted))
-                        Spacer(Modifier.width(18.dp))
-                        GearBadge(gear, gearHint, stage)
+                Row(Modifier.weight(1.4f).card(cards), verticalAlignment = Alignment.CenterVertically) {
+                    // Acelerador à esquerda da velocidade, como no HUD do Gran Turismo (some se o carro não informa o pedal).
+                    if (hasThrottle) {
+                        ThrottleBar(obdLive.throttlePct, Modifier.height(150.dp))
+                        Spacer(Modifier.width(16.dp))
+                    }
+                    Column {
+                        BasicText(
+                            DashModel.speedText(r.speed),
+                            style = digits(156, FontWeight.W600).copy(
+                                color = when {
+                                    r.speed == null -> c.faint
+                                    SpeedAlertRule.over(r.speed, speedLimit) -> p.red
+                                    else -> c.fg
+                                },
+                            ),
+                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            BasicText("km/h", style = JancarType.tileLabel.copy(color = c.muted))
+                            Spacer(Modifier.width(18.dp))
+                            GearBadge(gear, gearHint, stage)
+                        }
                     }
                 }
                 // Consumo pelo OBD-II na coluna do meio, entre velocidade e giro.
@@ -338,6 +367,12 @@ fun DashScreen(
                         modifier = Modifier.blinking(blink),
                     )
                     BasicText("rpm", style = JancarType.tileLabel.copy(color = c.muted))
+                    // Últimos 30 s do pé no acelerador (telemetria estilo Gran Turismo).
+                    if (hasThrottle) {
+                        Spacer(Modifier.height(10.dp))
+                        ThrottleTrace(throttleHistory.points(traceNow), Modifier.fillMaxWidth().weight(1f).heightIn(min = 20.dp, max = 64.dp))
+                        BasicText("acelerador · 30 s", style = JancarType.appTag.copy(color = c.faint))
+                    }
                 }
             }
 
@@ -429,7 +464,7 @@ private fun RpmBar(rpm: Float?, mode: DashModel.DriveMode, blink: State<Float>?,
                         .weight(1f)
                         .fillMaxSize()
                         .then(if (on) Modifier.blinking(blink) else Modifier)
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(SlantShape)
                         .background(if (on) color else DashModel.zone(i, mode).color(p).copy(alpha = 0.10f).compositeOver(color)),
                 )
             }
@@ -461,6 +496,12 @@ private fun RpmBar(rpm: Float?, mode: DashModel.DriveMode, blink: State<Float>?,
             }
         }
     }
+}
+
+/** Segmento inclinado da barra de giro (paralelogramo, estilo HUD de corrida). */
+private val SlantShape = GenericShape { s, _ ->
+    val k = s.height * 0.28f
+    moveTo(k, 0f); lineTo(s.width, 0f); lineTo(s.width - k, s.height); lineTo(0f, s.height); close()
 }
 
 private fun Color.compositeOver(background: Color): Color {

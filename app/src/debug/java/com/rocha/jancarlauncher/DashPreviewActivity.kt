@@ -44,6 +44,8 @@ import com.rocha.jancarlauncher.ui.theme.JancarTheme
  * (moving = andando a 62 km/h com porta aberta → aviso vermelho; sem o extra, parado em marcha lenta).
  * Aviso de troca: `--ez moving true --es mode Sport --ei rpm 3850` (mode = Daily | Sport).
  * Tema claro: `--ez light true` (sem o extra, escuro).
+
+ * Acelerador (só com --ez obd true): `--ei throttle N` fixo, `--ez nothrottle true` sem pedal.
  * Consumo (OBD falso): `--ez obd true` (conectado, com média agora e da viagem); sem o extra, OBD desligado.
  * Modo DEMO: `--ez demo true [--es mode Sport]` roda em loop o roteiro do [FoxDemo] (o mesmo da tela Fox) no Painel.
  */
@@ -99,7 +101,15 @@ class DashPreviewActivity : ComponentActivity() {
             var prices by remember { mutableStateOf<Pair<Int, Int>?>(null) }
             val app = application as JancarApp
             val limit by app.speedAlarm.limit.collectAsState()
+            // Pedal falso: senoide 5..95%, ou fixo com --ei throttle N; --ez nothrottle true = carro sem pedal.
+            val throttleArg = intent.getIntExtra("throttle", -1)
+            val noThrottle = intent.getBooleanExtra("nothrottle", false)
+            var tick by androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+            androidx.compose.runtime.LaunchedEffect(Unit) { while (true) { tick += 0.25f; kotlinx.coroutines.delay(250) } }
+            val fakeThrottle = if (noThrottle) null else if (throttleArg >= 0) throttleArg.toFloat() else (50f + 45f * kotlin.math.sin(tick * 0.5f))
             val scope = rememberCoroutineScope()
+            androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(top = intent.getIntExtra("top", 0).dp)) {
+            com.rocha.jancarlauncher.ui.theme.UiScaleProvider(com.rocha.jancarlauncher.ui.theme.UiScale.Size.fromName(intent.getStringExtra("size"))) {
             JancarTheme(dark = !light) {
                 DashScreen(
                     state = CarState(headlightOn = true),
@@ -114,6 +124,7 @@ class DashPreviewActivity : ComponentActivity() {
                     obdLive = if (!obd) ObdClient.Live() else ObdClient.Live(
                         ObdClient.Status.Connected, "OBDII", speedKmh = if (moving) 62f else 0f,
                         litersPerHour = if (moving) 4.4f else 0.7f, kmPerLiter = if (moving) 14.1f else null,
+                        throttlePct = fakeThrottle,
                     ),
                     obdTrip = trip,
                     fuelBlend = blend,
@@ -126,6 +137,8 @@ class DashPreviewActivity : ComponentActivity() {
                     speedLimit = limit,
                     onSpeedLimitChange = { v -> scope.launch { app.settings.setSpeedLimit(v) } },
                 )
+            }
+            }
             }
         }
     }
