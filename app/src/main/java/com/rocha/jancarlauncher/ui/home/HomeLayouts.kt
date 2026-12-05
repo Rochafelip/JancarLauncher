@@ -72,6 +72,7 @@ class HomeParts(
     val onToggleTheme: () -> Unit,
     /** Toque longo no botão de tema (ou o atalho do painel de brilho): abre a galeria de temas. */
     val onOpenThemes: () -> Unit,
+    val onOpenObd: () -> Unit,
     val onToggleBrightness: () -> Unit,
     val onOpenDrawer: () -> Unit,
     val onOpenDash: () -> Unit,
@@ -155,11 +156,11 @@ fun HomeParts.StatusLine(showLabel: Boolean = true) {
     }
 }
 
-/** Os botões do topo: escolher tema (paleta), claro/escuro (segurar também abre a galeria), brilho, apps, Painel, apagar tela. */
+/** Os botões do topo: atalho do OBD, claro/escuro (segurar também abre a galeria), brilho, apps, Painel, apagar tela. */
 @Composable
 fun HomeParts.TopButtons(size: Dp = Dimens.TopButton, iconSize: Dp = Dimens.TopButtonIcon, vertical: Boolean = false) {
     val buttons: @Composable () -> Unit = {
-        JIconButton(JIcons.Palette, "Escolher tema", onOpenThemes, size = size, iconSize = iconSize)
+        JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", onOpenObd, size = size, iconSize = iconSize)
         JIconButton(
             JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", onToggleTheme,
             size = size, iconSize = iconSize, onLongClick = onOpenThemes,
@@ -344,7 +345,7 @@ private fun BoxScope.LayoutVitrine(p: HomeParts) {
             Divider(length = 40.dp)
             JIconButton(JIcons.Gauge, "Painel de velocidade", p.onOpenDash, size = 64.dp, iconSize = 26.dp, shape = square)
             JIconButton(JIcons.Grid, "Ver todos os apps", p.onOpenDrawer, size = 64.dp, iconSize = 26.dp, shape = square)
-            JIconButton(JIcons.Palette, "Escolher tema", p.onOpenThemes, size = 64.dp, iconSize = 24.dp, shape = square)
+            JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", p.onOpenObd, size = 64.dp, iconSize = 24.dp, shape = square)
             JIconButton(
                 JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme,
                 size = 64.dp, iconSize = 24.dp, shape = square, onLongClick = p.onOpenThemes,
@@ -518,7 +519,7 @@ private fun BoxScope.LayoutCentral(p: HomeParts) {
         p.Clock(timeSize = 96, horizontal = Alignment.CenterHorizontally)
     }
     Column(Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        JIconButton(JIcons.Palette, "Escolher tema", p.onOpenThemes, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
+        JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", p.onOpenObd, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
         JIconButton(JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme, size = 52.dp, iconSize = 20.dp, onLongClick = p.onOpenThemes, shape = CircleShape)
         JIconButton(JIcons.Brightness, "Ajustar brilho", p.onToggleBrightness, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
         JIconButton(JIcons.Power, "Apagar tela", p.onScreenOff, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
@@ -618,7 +619,7 @@ private fun BoxScope.LayoutPilulas(p: HomeParts) {
     p.Player(card = false, modifier = Modifier.align(Alignment.TopStart).padding(start = 44.dp, top = 190.dp).width(400.dp))
     Column(Modifier.align(Alignment.TopEnd).padding(end = 32.dp, top = 20.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            JIconButton(JIcons.Palette, "Escolher tema", p.onOpenThemes, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
+            JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", p.onOpenObd, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
             JIconButton(JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme, size = 52.dp, iconSize = 20.dp, onLongClick = p.onOpenThemes, shape = CircleShape)
             JIconButton(JIcons.Brightness, "Ajustar brilho", p.onToggleBrightness, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
             JIconButton(JIcons.Grid, "Ver todos os apps", p.onOpenDrawer, size = 52.dp, iconSize = 20.dp, shape = CircleShape)

@@ -72,6 +72,8 @@ fun AppRoot(
     // Ao recriar a activity, nunca volta direto no Painel/Gaveta/tela apagada (ver ScreenRestore).
     var screen by rememberSaveable(stateSaver = ScreenSaver) { mutableStateOf<Screen?>(null) }
     var brightnessOpen by rememberSaveable { mutableStateOf(false) }
+    // Para onde voltam as telas do OBD: Ajustes (de onde abrem) ou a Home (atalho do topo).
+    var obdReturn by remember { mutableStateOf<Screen>(Screen.Settings) }
     var brightnessPercent by remember { mutableIntStateOf(brightness.currentSystemPercent()) }
     val scope = rememberCoroutineScope()
     val clock by rememberClock()
@@ -285,7 +287,7 @@ fun AppRoot(
             screen == Screen.Off -> screen = ScreenOffPolicy.afterWake(Screen.Off)
             screen == Screen.Drawer || screen == Screen.Dash || screen == Screen.Settings -> screen = Screen.Home
             screen == Screen.Car -> screen = Screen.Dash
-            screen == Screen.Obd || screen == Screen.ObdClient -> screen = Screen.Settings
+            screen == Screen.Obd || screen == Screen.ObdClient -> screen = obdReturn
             // Home/Boas-vindas: a tela inicial não "sai" com o botão voltar.
         }
     }
@@ -341,17 +343,18 @@ fun AppRoot(
                 onScreenOff = { brightnessOpen = false; screen = Screen.Off },
                 onOpenDash = { brightnessOpen = false; screen = Screen.Dash },
                 onOpenSettings = { brightnessOpen = false; screen = Screen.Settings },
+                onOpenObd = { brightnessOpen = false; obdReturn = Screen.Home; screen = Screen.ObdClient },
                 layout = com.rocha.jancarlauncher.ui.home.HomeLayout.fromName(homeLayoutName),
                 onPresetChange = { scope.launch { settings.applyPreset(it.layout.name, it.styleMap()) } },
             )
             Screen.Dash -> DashRoute(onBack = { screen = Screen.Home }, onOpenCar = { screen = Screen.Car })
-            Screen.Obd -> com.rocha.jancarlauncher.ui.obd.ObdRoute(onBack = { screen = Screen.Settings }, onOpenConnection = { screen = Screen.ObdClient })
-            Screen.ObdClient -> com.rocha.jancarlauncher.ui.obdclient.ObdClientRoute(onBack = { screen = Screen.Settings }, onOpenFaults = { screen = Screen.Obd })
+            Screen.Obd -> com.rocha.jancarlauncher.ui.obd.ObdRoute(onBack = { screen = obdReturn }, onOpenConnection = { screen = Screen.ObdClient })
+            Screen.ObdClient -> com.rocha.jancarlauncher.ui.obdclient.ObdClientRoute(onBack = { screen = obdReturn }, onOpenFaults = { screen = Screen.Obd })
             Screen.Car -> CarRoute(onBack = { screen = Screen.Dash })
             Screen.Settings -> com.rocha.jancarlauncher.ui.settings.SettingsScreen(
                 onBack = { screen = Screen.Home },
                 sections = listOf(
-                    { com.rocha.jancarlauncher.ui.settings.ObdSection(onOpenConnection = { screen = Screen.ObdClient }, onOpenTripsAndFaults = { screen = Screen.Obd }) },
+                    { com.rocha.jancarlauncher.ui.settings.ObdSection(onOpenConnection = { obdReturn = Screen.Settings; screen = Screen.ObdClient }, onOpenTripsAndFaults = { obdReturn = Screen.Settings; screen = Screen.Obd }) },
                     { com.rocha.jancarlauncher.ui.settings.UiSizeSection() },
                     { com.rocha.jancarlauncher.ui.settings.UpdateSection() },
                     { com.rocha.jancarlauncher.ui.settings.MusicResumeSection() },

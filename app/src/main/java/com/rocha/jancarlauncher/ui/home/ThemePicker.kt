@@ -77,7 +77,7 @@ fun ThemePicker(
                 Column(Modifier.weight(1f)) {
                     BasicText("Escolher tema", style = JancarType.panelTitle.copy(color = c.fg, fontSize = 24.sp))
                     BasicText(
-                        "Cada tema já traz Home, Boas-vindas, Gaveta e Painel combinando. Toque para aplicar. O botão ao lado da paleta troca claro / escuro.",
+                        "Cada tema já traz Home, Boas-vindas, Gaveta e Painel combinando. Toque para aplicar. Claro / escuro troca no botão de sol e lua, no topo da Home.",
                         style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp),
                     )
                 }

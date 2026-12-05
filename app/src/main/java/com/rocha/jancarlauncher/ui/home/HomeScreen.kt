@@ -47,6 +47,8 @@ fun HomeScreen(
     onScreenOff: () -> Unit = {},
     onOpenDash: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
+    /** Atalho do OBD (botão de chave inglesa no topo): abre a tela OBD Cliente. */
+    onOpenObd: () -> Unit = {},
     /** Toque no texto do player: abre o app da fonte do que toca (`null` = não tocável). */
     onOpenSource: (() -> Unit)? = null,
     /** Tema (arranjo) da Home; trocado pela galeria (segurar o botão de tema, ou pelo painel de brilho). */
@@ -60,6 +62,7 @@ fun HomeScreen(
         clock, wifi, adbStatus, actions, nowPlaying, onPlay, onPause, onNext, onPrevious,
         onToggleTheme = onToggleTheme,
         onOpenThemes = { onCloseBrightness(); pickerOpen = true },
+        onOpenObd = onOpenObd,
         onToggleBrightness = onToggleBrightness,
         onOpenDrawer = onOpenDrawer,
         onOpenDash = onOpenDash,
