@@ -72,6 +72,7 @@ class HomeParts(
     val onToggleTheme: () -> Unit,
     /** Toque longo no botão de tema (ou o atalho do painel de brilho): abre a galeria de temas. */
     val onOpenThemes: () -> Unit,
+    val onOpenObd: () -> Unit,
     val onToggleBrightness: () -> Unit,
     val onOpenDrawer: () -> Unit,
     val onOpenDash: () -> Unit,
@@ -155,11 +156,11 @@ fun HomeParts.StatusLine(showLabel: Boolean = true) {
     }
 }
 
-/** Os botões do topo: escolher tema (paleta), claro/escuro (segurar também abre a galeria), brilho, apps, Painel, apagar tela. */
+/** Os botões do topo: atalho do OBD, claro/escuro (segurar também abre a galeria), brilho, apps, Painel, apagar tela. */
 @Composable
 fun HomeParts.TopButtons(size: Dp = Dimens.TopButton, iconSize: Dp = Dimens.TopButtonIcon, vertical: Boolean = false) {
     val buttons: @Composable () -> Unit = {
-        JIconButton(JIcons.Palette, "Escolher tema", onOpenThemes, size = size, iconSize = iconSize)
+        JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", onOpenObd, size = size, iconSize = iconSize)
         JIconButton(
             JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", onToggleTheme,
             size = size, iconSize = iconSize, onLongClick = onOpenThemes,
@@ -253,9 +254,7 @@ fun HomeLayout.veil(): List<Pair<Float, Float>> = when (this) {
     HomeLayout.Central -> listOf(0f to .80f, .34f to .30f, .55f to .10f, 1f to .78f)
     HomeLayout.Carro -> listOf(0f to .82f, .34f to .50f, .55f to .30f, 1f to .80f)
     HomeLayout.Grade -> listOf(0f to .55f, .30f to .10f, .65f to .25f, 1f to .88f)
-    HomeLayout.Trilho -> listOf(0f to .78f, .30f to .10f, .65f to .05f, 1f to .72f)
     HomeLayout.Widgets -> listOf(0f to .75f, .40f to .30f, .65f to .20f, 1f to .80f)
-    HomeLayout.Oito -> listOf(0f to .80f, .32f to .20f, .58f to .10f, 1f to .82f)
     HomeLayout.Pilulas -> listOf(0f to .78f, .36f to .52f, .55f to .15f, .70f to .15f, 1f to .78f)
     HomeLayout.Atual -> listOf(0f to .82f, .32f to .66f, .55f to .40f, 1f to .75f)
 }
@@ -271,16 +270,12 @@ fun BoxScope.HomeArrangement(layout: HomeLayout, p: HomeParts) {
         HomeLayout.Central -> LayoutCentral(p)
         HomeLayout.Carro -> LayoutCarro(p)
         HomeLayout.Grade -> LayoutGrade(p)
-        HomeLayout.Trilho -> LayoutTrilho(p)
         HomeLayout.Widgets -> LayoutWidgets(p)
-        HomeLayout.Oito -> LayoutOito(p)
         HomeLayout.Pilulas -> LayoutPilulas(p)
         HomeLayout.Vitrine -> LayoutVitrine(p)
     }
 }
 
-/** Temas que já têm arranjo no app (a galeria apaga os outros com "em breve"). Hoje: todos. */
-val READY_LAYOUTS: Set<HomeLayout> = HomeLayout.entries.toSet()
 
 /** A · o arranjo de sempre: relógio e botões em cima, "Tocando agora", atalhos e os 4 blocos embaixo. */
 @Composable
@@ -350,7 +345,7 @@ private fun BoxScope.LayoutVitrine(p: HomeParts) {
             Divider(length = 40.dp)
             JIconButton(JIcons.Gauge, "Painel de velocidade", p.onOpenDash, size = 64.dp, iconSize = 26.dp, shape = square)
             JIconButton(JIcons.Grid, "Ver todos os apps", p.onOpenDrawer, size = 64.dp, iconSize = 26.dp, shape = square)
-            JIconButton(JIcons.Palette, "Escolher tema", p.onOpenThemes, size = 64.dp, iconSize = 24.dp, shape = square)
+            JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", p.onOpenObd, size = 64.dp, iconSize = 24.dp, shape = square)
             JIconButton(
                 JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme,
                 size = 64.dp, iconSize = 24.dp, shape = square, onLongClick = p.onOpenThemes,
@@ -403,30 +398,6 @@ fun Pill(item: HomeItem, width: Dp = 300.dp, height: Dp = 76.dp) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 26.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             JIcon(item.icon, if (pressed || focused) c.accent else c.icon, 30.dp)
             BasicText(item.label, style = JancarType.tileLabel.copy(color = c.fg, fontSize = 21.sp))
-        }
-    }
-}
-
-/** Botão do trilho (tema H): ícone em cima, nome pequeno embaixo. */
-@Composable
-fun RailButton(item: HomeItem, selected: Boolean = false) {
-    val c = JTheme.colors
-    Pressable(onClick = item.onClick, shape = RoundedCornerShape(18.dp), modifier = Modifier.width(84.dp).height(72.dp), description = item.label) { pressed, focused ->
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            JIcon(item.icon, if (pressed || focused || selected) c.accent else c.fg, 26.dp)
-            BasicText(item.label, style = JancarType.appTag.copy(color = c.fg))
-        }
-    }
-}
-
-/** Quadrado com ícone e nome (tema J). */
-@Composable
-fun SquareButton(item: HomeItem, size: Dp = 104.dp) {
-    val c = JTheme.colors
-    Pressable(onClick = item.onClick, shape = RoundedCornerShape(22.dp), modifier = Modifier.size(size), description = item.label) { pressed, focused ->
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            JIcon(item.icon, if (pressed || focused) c.accent else c.icon, 28.dp)
-            BasicText(item.label, style = JancarType.appTag.copy(color = c.fg, fontSize = 14.sp))
         }
     }
 }
@@ -548,7 +519,7 @@ private fun BoxScope.LayoutCentral(p: HomeParts) {
         p.Clock(timeSize = 96, horizontal = Alignment.CenterHorizontally)
     }
     Column(Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        JIconButton(JIcons.Palette, "Escolher tema", p.onOpenThemes, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
+        JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", p.onOpenObd, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
         JIconButton(JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme, size = 52.dp, iconSize = 20.dp, onLongClick = p.onOpenThemes, shape = CircleShape)
         JIconButton(JIcons.Brightness, "Ajustar brilho", p.onToggleBrightness, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
         JIconButton(JIcons.Power, "Apagar tela", p.onScreenOff, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
@@ -611,36 +582,6 @@ private fun BoxScope.LayoutGrade(p: HomeParts) {
     }
 }
 
-/** H · trilho de ícones à esquerda (como o do Android Auto); relógio à direita e atalhos embaixo. */
-@Composable
-private fun BoxScope.LayoutTrilho(p: HomeParts) {
-    val c = JTheme.colors
-    Column(
-        Modifier.align(Alignment.CenterStart).fillMaxHeight().width(108.dp).background(c.bg.copy(alpha = 0.90f)).padding(vertical = 14.dp),
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        p.apps.forEach { RailButton(it) }
-        Divider(vertical = false, length = 52.dp)
-        RailButton(HomeItem("dash", JIcons.Gauge, "Painel", p.onOpenDash))
-        RailButton(HomeItem("drawer", JIcons.Grid, "Apps", p.onOpenDrawer))
-    }
-    Box(Modifier.align(Alignment.TopEnd).padding(end = 40.dp, top = 28.dp)) {
-        p.Clock(timeSize = 84, horizontal = Alignment.End)
-    }
-    // Player à direita, embaixo do relógio.
-    p.Player(card = false, modifier = Modifier.align(Alignment.TopEnd).padding(end = 40.dp, top = 190.dp).width(460.dp))
-    Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 140.dp, end = 40.dp, bottom = 26.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        p.shortcuts.forEach { RoundIcon(it, size = 52.dp, iconSize = 20.dp) }
-        Spacer(Modifier.width(6.dp))
-        p.StatusLine(showLabel = false)
-        Spacer(Modifier.weight(1f))
-        JIconButton(JIcons.Palette, "Escolher tema", p.onOpenThemes, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
-        JIconButton(JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme, size = 52.dp, iconSize = 20.dp, onLongClick = p.onOpenThemes, shape = CircleShape)
-        JIconButton(JIcons.Brightness, "Ajustar brilho", p.onToggleBrightness, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
-        JIconButton(JIcons.Power, "Apagar tela", p.onScreenOff, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
-    }
-}
-
 /** I · widgets em cima (relógio, música, carro) e os apps embaixo. */
 @Composable
 private fun BoxScope.LayoutWidgets(p: HomeParts) {
@@ -669,20 +610,6 @@ private fun BoxScope.LayoutWidgets(p: HomeParts) {
     }
 }
 
-/** J · apps e atalhos em oito quadrados numa fileira só embaixo. */
-@Composable
-private fun BoxScope.LayoutOito(p: HomeParts) {
-    Row(Modifier.fillMaxWidth().align(Alignment.TopStart).padding(start = 56.dp, end = 56.dp, top = 32.dp), verticalAlignment = Alignment.Top) {
-        Box(Modifier.weight(1f)) { p.Clock(timeSize = 80, dateExtra = p.wifi.takeIf { it.connected }?.ssid) }
-        p.TopButtons(size = 52.dp, iconSize = 20.dp)
-    }
-    // Player acima da fileira dos 8 botões, alinhado com o começo dela (8 × 104 + 7 × 10 = 902dp, centrada).
-    p.Player(card = false, modifier = Modifier.align(Alignment.BottomStart).padding(start = 61.dp, bottom = 148.dp).width(560.dp))
-    Row(Modifier.align(Alignment.BottomCenter).padding(bottom = 30.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        (p.apps + p.shortcuts).forEach { SquareButton(it) }
-    }
-}
-
 /** K · apps em pílulas empilhadas à direita; atalhos em pílulas pequenas embaixo à esquerda. */
 @Composable
 private fun BoxScope.LayoutPilulas(p: HomeParts) {
@@ -692,7 +619,7 @@ private fun BoxScope.LayoutPilulas(p: HomeParts) {
     p.Player(card = false, modifier = Modifier.align(Alignment.TopStart).padding(start = 44.dp, top = 190.dp).width(400.dp))
     Column(Modifier.align(Alignment.TopEnd).padding(end = 32.dp, top = 20.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            JIconButton(JIcons.Palette, "Escolher tema", p.onOpenThemes, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
+            JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", p.onOpenObd, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
             JIconButton(JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme, size = 52.dp, iconSize = 20.dp, onLongClick = p.onOpenThemes, shape = CircleShape)
             JIconButton(JIcons.Brightness, "Ajustar brilho", p.onToggleBrightness, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
             JIconButton(JIcons.Grid, "Ver todos os apps", p.onOpenDrawer, size = 52.dp, iconSize = 20.dp, shape = CircleShape)

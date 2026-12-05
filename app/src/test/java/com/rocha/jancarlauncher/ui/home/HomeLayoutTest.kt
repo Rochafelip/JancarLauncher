@@ -5,9 +5,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HomeLayoutTest {
-    @Test fun twelveThemes_lettersAtoL() {
-        assertEquals(12, HomeLayout.entries.size)
-        assertEquals("ABCDEFGHIJKL".map { it.toString() }, HomeLayout.entries.map { it.letter })
+    @Test fun tenThemes_lettersWithoutHandJ() {
+        assertEquals(10, HomeLayout.entries.size)
+        assertEquals("ABCDEFGIKL".map { it.toString() }, HomeLayout.entries.map { it.letter })
+    }
+
+    @Test fun removedNames_fallBackToA() {
+        assertEquals(HomeLayout.Atual, HomeLayout.fromName("Trilho"))
+        assertEquals(HomeLayout.Atual, HomeLayout.fromName("Oito"))
     }
 
     @Test fun savedName_orDefaultToA() {

@@ -35,7 +35,7 @@ O JancarLauncher substitui o launcher de fábrica por uma Home limpa com a foto 
 <tr>
 <td width="50%">
 
-**Home com 12 temas**
+**Home com 10 temas prontos**
 <br>Foto real do carro ao fundo, relógio, atalhos e o **player de música ou rádio** em todos os temas (⏮ ⏯ ⏭; sem nada tocando, atalhos Música · Rádio).
 
 <img src="docs/screenshots/temas.jpg" alt="Quatro temas da Home" width="100%">
@@ -156,7 +156,7 @@ adb shell cmd package set-home-activity com.rocha.jancarlauncher/.MainActivity
 
 Usado no carro do autor (Jancar 8227L num VW Fox 1.0). Validado na central: troca de HOME, boot, Home, Painel com o CAN (parado), setas, farol e o "Tocando agora" da Música da Jancar. Ainda **não conferido no carro**: consumo e diagnóstico pelo OBD, avisos de bateria, aviso de velocidade em movimento, rádio no player e os botões do player sobre o Android Auto. A lista atualizada fica em [`app/CLAUDE.md`](app/CLAUDE.md).
 
-- [x] Home com 12 temas, foto do carro e player de música ou rádio
+- [x] Home com 10 temas prontos (Home + Boas-vindas + Gaveta + Painel combinando), foto do carro e player de música ou rádio
 - [x] Painel e tela Fox com dados do CAN
 - [x] OBD-II: consumo, viagens, custo, bateria, água e scanner de falhas
 - [x] Cartão com velocidade e player por cima do Android Auto

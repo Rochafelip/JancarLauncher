@@ -142,7 +142,7 @@ private fun digits(size: Int, weight: FontWeight) = TextStyle(
  * única do CAN enquanto está na tela (a do ICar é do AppRoot). Toque longo abre o diagnóstico.
  */
 @Composable
-fun DashRoute(onBack: () -> Unit, onOpenCar: () -> Unit = {}, onOpenObd: () -> Unit = {}, onOpenObdConnection: () -> Unit = {}) {
+fun DashRoute(onBack: () -> Unit, onOpenCar: () -> Unit = {}) {
     val app = LocalContext.current.applicationContext as JancarApp
     // ICar: conexão aberta pelo AppRoot (o farol comanda o modo noturno); aqui só lê.
     val client = app.carService
@@ -179,8 +179,6 @@ fun DashRoute(onBack: () -> Unit, onOpenCar: () -> Unit = {}, onOpenObd: () -> U
         mode = DashModel.DriveMode.fromName(savedMode),
         onModeChange = { scope.launch { app.settings.setDriveMode(it.name) } },
         onOpenCar = onOpenCar,
-        onOpenObd = onOpenObd,
-        onOpenObdConnection = onOpenObdConnection,
         obdLive = obdLive,
         obdTrip = obdTrip,
         fuelBlend = blend,
@@ -208,9 +206,6 @@ fun DashScreen(
     onModeChange: (DashModel.DriveMode) -> Unit = {},
     /** Abre a tela do Carro (botão do topo ou toque no desenho das portas). */
     onOpenCar: () -> Unit = {},
-    /** Abre a tela OBD (viagens e falhas), botão de chave inglesa no topo. */
-    onOpenObd: () -> Unit = {},
-    onOpenObdConnection: () -> Unit = {},
     obdLive: ObdClient.Live = ObdClient.Live(),
     obdTrip: Trip = Trip(),
     fuelBlend: FuelModel.Blend = FuelModel.Blend.Gasolina,
@@ -290,7 +285,6 @@ fun DashScreen(
                 }
                 SpeedLimitChip(speedLimit) { limitOpen = true }
                 Spacer(Modifier.width(12.dp))
-                JIconButton(JIcons.Wrench, "Diagnóstico OBD", onOpenObd)
                 JIconButton(JIcons.Vehicle, "Carro", onOpenCar)
                 Spacer(Modifier.width(12.dp))
                 ModeButton(mode) { onModeChange(mode.next()) }
@@ -328,7 +322,6 @@ fun DashScreen(
                         obdLive, obdTrip, onResetTrip, Modifier.weight(1f).card(cards),
                         cost = TripCost.text(TripCost.reais(obdTrip.liters, obdTrip.ethanolLiters, gasCents, ethCents)),
                         onOpenPrices = { pricesOpen = true },
-                        onOpenConnection = onOpenObdConnection,
                     )
                 }
                 Column(Modifier.weight(1f).card(cards), horizontalAlignment = Alignment.End) {

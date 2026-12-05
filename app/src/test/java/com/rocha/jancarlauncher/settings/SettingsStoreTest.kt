@@ -145,4 +145,20 @@ class SettingsStoreTest {
         store.setCarPaint("Vermelho")
         assertEquals("Vermelho", store.carPaint.first())
     }
+
+    @Test fun applyPreset_writesHomeAndAllStylesTogether() = runBlocking {
+        val styles = mapOf(
+            "welcome" to "Canto", "drawer" to "Grade", "alert" to "Faixa",
+            "shift" to "Faixa", "empty" to "Atual", "light_dash" to "Foto",
+        )
+        store.applyPreset("Grade", styles)
+        assertEquals("Grade", store.homeLayout.first())
+        assertEquals(styles, store.screenStyles.first())
+    }
+
+    @Test fun presetsApplied_falseUntilApplied() = runBlocking {
+        assertFalse(store.presetsApplied.first())
+        store.applyPreset("Atual", emptyMap())
+        assertTrue(store.presetsApplied.first())
+    }
 }

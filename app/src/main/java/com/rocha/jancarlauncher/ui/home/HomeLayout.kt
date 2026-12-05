@@ -17,9 +17,7 @@ enum class HomeLayout(val letter: String, val label: String, val preview: List<B
     Central("E", "Central", listOf(b(.35, .06, .30, .16), b(.27, .62, .47, .11), b(.18, .78, .64, .14))),
     Carro("F", "Carro", listOf(b(.06, .08, .28, .13), b(.06, .30, .42, .18), b(.58, .20, .36, .22), b(.06, .72, .88, .18))),
     Grade("G", "Grade", listOf(b(.04, .74, .34, .16), b(.60, .18, .36, .64), b(.03, .16, .41, .18))),
-    Trilho("H", "Trilho", listOf(b(0.0, 0.0, .11, 1.0, dark = true), b(.02, .06, .07, .60), b(.70, .06, .26, .14), b(.55, .28, .41, .11))),
     Widgets("I", "Widgets", listOf(b(.04, .14, .92, .22), b(.04, .74, .92, .18))),
-    Oito("J", "Oito", listOf(b(.06, .08, .28, .13), b(.06, .65, .55, .11), b(.06, .78, .88, .14))),
     Pilulas("K", "Pílulas", listOf(b(.04, .08, .30, .14), b(.04, .28, .41, .11), b(.66, .16, .30, .64))),
     Vitrine("L", "Vitrine", listOf(b(.04, .06, .24, .09), b(.27, .70, .47, .10), b(.26, .82, .48, .12)));
 
