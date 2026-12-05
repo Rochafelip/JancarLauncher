@@ -103,6 +103,7 @@ internal data class DashPalette(
     val warn: Color,
     val red: Color,
     /** Luz-espia acesa (setas, farol): verde, como no painel do carro. */
+    val throttle: Color,
     val lampOn: Color,
     /** Segmento, luz-espia ou desenho apagado / sem dado: quase invisível. */
     val off: Color,
@@ -110,12 +111,12 @@ internal data class DashPalette(
 
 private val DarkDash = DashPalette(
     normal = Color(0xFF6FA3D8), warn = ZoneWarn, red = ZoneRed,
-    lampOn = Color(0xFF22C55E), off = DarkColors.surface,
+    throttle = Color(0xFF22C55E), lampOn = Color(0xFF22C55E), off = DarkColors.surface,
 )
 
 private val LightDash = DashPalette(
     normal = Color(0xFF2F6FB0), warn = Color(0xFFB45309), red = Color(0xFFB91C1C),
-    lampOn = Color(0xFF15803D), off = Color(0xFFDDE0E4),
+    throttle = Color(0xFF15803D), lampOn = Color(0xFF15803D), off = Color(0xFFDDE0E4),
 )
 
 internal val dash: DashPalette
