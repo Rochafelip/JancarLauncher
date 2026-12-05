@@ -58,7 +58,7 @@ import com.rocha.jancarlauncher.ui.theme.JancarType
  * Só lê o estado do OBD; o socket é do [ObdClient] (o ELM327 aceita uma conexão só).
  */
 @Composable
-fun ObdClientRoute(onBack: () -> Unit, onOpenFaults: () -> Unit) {
+fun ObdClientRoute(onBack: () -> Unit, onOpenFaults: () -> Unit, onOpenSensors: () -> Unit = {}) {
     val context = LocalContext.current
     val app = context.applicationContext as JancarApp
     val live by app.obd.live.collectAsState()
@@ -100,6 +100,7 @@ fun ObdClientRoute(onBack: () -> Unit, onOpenFaults: () -> Unit) {
             catch (_: ActivityNotFoundException) { }
         },
         onOpenFaults = onOpenFaults,
+        onOpenSensors = onOpenSensors,
     )
 }
 
@@ -120,6 +121,7 @@ fun ObdClientContent(
     onPair: (Found) -> Unit,
     onBluetoothSettings: () -> Unit,
     onOpenFaults: () -> Unit,
+    onOpenSensors: () -> Unit = {},
 ) {
     val c = JTheme.colors
     val connected = live.status == ObdClient.Status.Connected || live.status == ObdClient.Status.NoFuelData
@@ -137,7 +139,7 @@ fun ObdClientContent(
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     ConnectionCard(live, chosenAddress, bonded, finder, canSearch, onReconnect, onForget, onChoose, onSearch, onPair, onBluetoothSettings)
-                    SensorsCard(live, connected)
+                    SensorsCard(live, connected, onOpenSensors)
                     ErrorsCard(logLines, onOpenFaults)
                 }
             }
@@ -221,7 +223,7 @@ private fun DeviceRow(f: Found, chosen: Boolean, label: String?, onClick: () -> 
 }
 
 @Composable
-private fun SensorsCard(live: ObdClient.Live, connected: Boolean) {
+private fun SensorsCard(live: ObdClient.Live, connected: Boolean, onOpenSensors: () -> Unit) {
     val c = JTheme.colors
     Card("SENSORES (o que o app usa)") {
         SensorChecklist.rows(live.supported, connected, live.batteryV).forEach { row ->
@@ -236,6 +238,7 @@ private fun SensorsCard(live: ObdClient.Live, connected: Boolean) {
             }
         }
         BasicText(SensorChecklist.consumptionSummary(live.supported, connected), style = JancarType.body.copy(color = c.muted))
+        Btn("Ver todos os sensores ao vivo", connected, onOpenSensors)
     }
 }
 

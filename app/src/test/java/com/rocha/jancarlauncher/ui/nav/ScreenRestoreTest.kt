@@ -54,4 +54,9 @@ class ScreenRestoreTest {
         assertEquals(Screen.Home, ScreenRestore.restore("ObdClient"))
         assertEquals(Screen.Home, ScreenRestore.onRestore(Screen.ObdClient))
     }
+
+    @Test fun obdSensors_isNeverRestored_goesHome() {
+        assertEquals(Screen.Home, ScreenRestore.restore("ObdSensors"))
+        assertEquals(Screen.Home, ScreenRestore.onRestore(Screen.ObdSensors))
+    }
 }

@@ -310,6 +310,10 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
      * Pedido avulso ao adaptador (ex.: leitura de falhas), entre dois ciclos de leitura, sem segunda conexão.
      * `null` = OBD desconectado.
      */
+    /** Lê um PID padrão pela porta exclusiva (a tela "Sensores ao vivo" lê um de cada vez para o ciclo do Painel continuar). */
+    suspend fun readPid(info: PidInfo): Float? =
+        exclusive { ElmProtocol.parse(it.send(ElmProtocol.request(info.pid)), info.pid, info.bytes)?.let(info::decode) }
+
     suspend fun <T> exclusive(block: (ElmLink) -> T): T? = kotlinx.coroutines.withContext(Dispatchers.IO) { gate.use(block) }
 
     /** Lê as falhas do carro (só leitura). Desconectado = resultado com erro, sem códigos. */
