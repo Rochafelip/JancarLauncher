@@ -77,8 +77,6 @@ fun ConsumptionBlock(
     /** Custo da viagem ("R$ 12,40" ou "R$ — definir preço"); toque abre o painel de preços. */
     cost: String? = null,
     onOpenPrices: () -> Unit = {},
-    /** Toque na linha de status (adaptador não pareado, conectando…) abre a tela OBD Cliente. */
-    onOpenConnection: () -> Unit = {},
 ) {
     val c = JTheme.colors
     val digits = JancarType.clockLarge.copy(fontWeight = FontWeight.W500, letterSpacing = 0.sp, fontFeatureSettings = "tnum")
@@ -121,10 +119,7 @@ fun ConsumptionBlock(
             BasicText(
                 it,
                 style = JancarType.appTag.copy(color = c.faint, textAlign = TextAlign.Center),
-                modifier = Modifier
-                    .clip(RoundedCornerShape(Dimens.RadiusButton))
-                    .clickable(onClickLabel = "Conexão do OBD", role = Role.Button, onClick = onOpenConnection)
-                    .padding(horizontal = 12.dp, vertical = 12.dp),
+                modifier = Modifier.padding(horizontal = 12.dp),
             )
         }
     }

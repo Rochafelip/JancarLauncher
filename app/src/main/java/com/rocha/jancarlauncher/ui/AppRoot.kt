@@ -285,8 +285,7 @@ fun AppRoot(
             screen == Screen.Off -> screen = ScreenOffPolicy.afterWake(Screen.Off)
             screen == Screen.Drawer || screen == Screen.Dash || screen == Screen.Settings -> screen = Screen.Home
             screen == Screen.Car -> screen = Screen.Dash
-            screen == Screen.Obd -> screen = Screen.Dash
-            screen == Screen.ObdClient -> screen = Screen.Obd
+            screen == Screen.Obd || screen == Screen.ObdClient -> screen = Screen.Settings
             // Home/Boas-vindas: a tela inicial não "sai" com o botão voltar.
         }
     }
@@ -345,13 +344,14 @@ fun AppRoot(
                 layout = com.rocha.jancarlauncher.ui.home.HomeLayout.fromName(homeLayoutName),
                 onPresetChange = { scope.launch { settings.applyPreset(it.layout.name, it.styleMap()) } },
             )
-            Screen.Dash -> DashRoute(onBack = { screen = Screen.Home }, onOpenCar = { screen = Screen.Car }, onOpenObd = { screen = Screen.Obd }, onOpenObdConnection = { screen = Screen.ObdClient })
-            Screen.Obd -> com.rocha.jancarlauncher.ui.obd.ObdRoute(onBack = { screen = Screen.Dash }, onOpenConnection = { screen = Screen.ObdClient })
-            Screen.ObdClient -> com.rocha.jancarlauncher.ui.obdclient.ObdClientRoute(onBack = { screen = Screen.Obd }, onOpenFaults = { screen = Screen.Obd })
+            Screen.Dash -> DashRoute(onBack = { screen = Screen.Home }, onOpenCar = { screen = Screen.Car })
+            Screen.Obd -> com.rocha.jancarlauncher.ui.obd.ObdRoute(onBack = { screen = Screen.Settings }, onOpenConnection = { screen = Screen.ObdClient })
+            Screen.ObdClient -> com.rocha.jancarlauncher.ui.obdclient.ObdClientRoute(onBack = { screen = Screen.Settings }, onOpenFaults = { screen = Screen.Obd })
             Screen.Car -> CarRoute(onBack = { screen = Screen.Dash })
             Screen.Settings -> com.rocha.jancarlauncher.ui.settings.SettingsScreen(
                 onBack = { screen = Screen.Home },
                 sections = listOf(
+                    { com.rocha.jancarlauncher.ui.settings.ObdSection(onOpenConnection = { screen = Screen.ObdClient }, onOpenTripsAndFaults = { screen = Screen.Obd }) },
                     { com.rocha.jancarlauncher.ui.settings.UiSizeSection() },
                     { com.rocha.jancarlauncher.ui.settings.UpdateSection() },
                     { com.rocha.jancarlauncher.ui.settings.MusicResumeSection() },

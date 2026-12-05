@@ -204,3 +204,7 @@ Pedido do dono: "no máximo 10 combinações pré-setadas, não quero ficar muda
 - **Debug**: `ThemeSetActivity --es preset <nome do HomeLayout>` aplica o pacote (`--es layout`/`--es style` continuam para testes soltos).
 - Claro/escuro, modo noturno e Tamanho da interface continuam independentes; o painel sobre o AA segue o Home (`OverlayStyle.of`).
 - Conferido no emulador (JancarCentral32): galeria com os 10 cartões, aplicar G muda Home e Gaveta e grava as chaves. **Não conferido** pacote por pacote nos 3 tamanhos e no tema claro.
+
+## OBD nos Ajustes, fora do Painel (2026-12-05)
+
+Pedido do dono: "toda configuração de OBD não seria bom ficar na tela de Painel". **Substitui** as entradas antigas: o botão de chave inglesa do topo do Painel e o aviso tocável "Adaptador OBD não pareado" saíram. Agora **Ajustes do launcher › OBD** (primeira seção, `ui/settings/ObdSection`) tem "Conexão do adaptador · sensores · erros" (tela OBD Cliente) e "Viagens e falhas do carro" (tela OBD), mais a linha de status do adaptador. Voltar de qualquer uma das duas telas → Ajustes. O Painel mantém só leitura e os ajustes de uso rápido: combustível do tanque, preço do litro, ZERAR, limite de velocidade e modo DIA A DIA/BRAVO. O status do consumo ("Adaptador OBD não pareado"...) continua aparecendo no Painel, mas só como texto. Conferido no emulador: Ajustes → OBD → Conexão → voltar.
