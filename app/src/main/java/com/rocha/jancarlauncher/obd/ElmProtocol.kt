@@ -19,6 +19,8 @@ object ElmProtocol {
     const val IAT = 0x0F // temperatura do ar admitido, °C
     const val MAF = 0x10 // fluxo de massa de ar, g/s
     const val ETHANOL = 0x52 // % de etanol no combustível
+    const val THROTTLE = 0x11 // posição da borboleta, %
+    const val PEDAL = 0x49 // posição do pedal do acelerador D, %
 
     fun request(pid: Int): String = "01%02X".format(pid)
 
@@ -55,6 +57,7 @@ object ElmProtocol {
     fun manifoldPressure(d: IntArray) = d[0].toFloat()
     fun mafGramsPerSecond(d: IntArray) = (256 * d[0] + d[1]) / 100f
     fun ethanolPercent(d: IntArray) = d[0] * 100f / 255f
+    fun percent(d: IntArray) = d[0] * 100f / 255f
 
     /** Lê a tensão no pino 16 do conector OBD (bateria do carro). */
     const val VOLTAGE = "ATRV"

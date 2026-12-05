@@ -48,6 +48,8 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
         val batteryV: Float? = null,
         /** Giro do motor (PID 0C), rpm; `null` = o carro não informa ou ainda não leu. */
         val rpm: Float? = null,
+        /** Pedal do acelerador (PID 49, senão borboleta 11), 0..100% sem o repouso aprendido; `null` = o carro não informa. */
+        val throttlePct: Float? = null,
         /** PIDs que o carro disse suportar (0100/0120/0140); vazio = ainda não conectou. */
         val supported: Set<Int> = emptySet(),
         /** Por que não conecta (última falha); `null` = sem problema conhecido. */
@@ -224,6 +226,9 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
         val hasCoolant = ElmProtocol.COOLANT in supported
 
         val hasRpm = ElmProtocol.RPM in supported
+        val throttlePid = listOf(ElmProtocol.PEDAL, ElmProtocol.THROTTLE).firstOrNull { it in supported }
+        val restLearner = com.rocha.jancarlauncher.ui.dash.RestLearner()
+        var throttle: Float? = null
 
         var last = SystemClock.elapsedRealtime()
         var lastPersist = last
@@ -269,6 +274,11 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
                         rpm = read(ElmProtocol.RPM, 2)?.let(ElmProtocol::rpm)
                         lastRpmRead = now
                     }
+                    // Acelerador a cada ciclo; o repouso do pedal é aprendido (o do VW não zera).
+                    if (throttlePid != null) {
+                        val raw = read(throttlePid, 1)?.let(ElmProtocol::percent)
+                        throttle = com.rocha.jancarlauncher.ui.dash.ThrottleModel.normalize(raw, restLearner.update(raw))
+                    }
                     // Bateria (ATRV) a cada 5 s.
                     if (now - lastBatteryRead > 5_000) {
                         val v = ElmProtocol.parseVoltage(link.send(ElmProtocol.VOLTAGE))?.plus(ElmProtocol.ATRV_OFFSET_V)
@@ -295,6 +305,7 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
                         coolantC = coolant,
                         batteryV = battery,
                         rpm = rpm,
+                        throttlePct = throttle,
                         supported = supported,
                     )
                     if (now - lastPersist > 15_000) { persistTrip(); lastPersist = now }
