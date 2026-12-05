@@ -288,6 +288,7 @@ fun AppRoot(
             screen == Screen.Drawer || screen == Screen.Dash || screen == Screen.Settings -> screen = Screen.Home
             screen == Screen.Car -> screen = Screen.Dash
             screen == Screen.Obd || screen == Screen.ObdClient -> screen = obdReturn
+            screen == Screen.ObdSensors -> screen = Screen.ObdClient
             // Home/Boas-vindas: a tela inicial não "sai" com o botão voltar.
         }
     }
@@ -349,7 +350,8 @@ fun AppRoot(
             )
             Screen.Dash -> DashRoute(onBack = { screen = Screen.Home }, onOpenCar = { screen = Screen.Car })
             Screen.Obd -> com.rocha.jancarlauncher.ui.obd.ObdRoute(onBack = { screen = obdReturn }, onOpenConnection = { screen = Screen.ObdClient })
-            Screen.ObdClient -> com.rocha.jancarlauncher.ui.obdclient.ObdClientRoute(onBack = { screen = obdReturn }, onOpenFaults = { screen = Screen.Obd })
+            Screen.ObdClient -> com.rocha.jancarlauncher.ui.obdclient.ObdClientRoute(onBack = { screen = obdReturn }, onOpenFaults = { screen = Screen.Obd }, onOpenSensors = { screen = Screen.ObdSensors })
+            Screen.ObdSensors -> com.rocha.jancarlauncher.ui.obdclient.ObdSensorsRoute(onBack = { screen = Screen.ObdClient })
             Screen.Car -> CarRoute(onBack = { screen = Screen.Dash })
             Screen.Settings -> com.rocha.jancarlauncher.ui.settings.SettingsScreen(
                 onBack = { screen = Screen.Home },

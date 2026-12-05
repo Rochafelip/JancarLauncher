@@ -98,4 +98,10 @@ class TripTest {
     @Test fun noAverageUntilThereIsEnoughData() {
         assertNull(Trip(liters = 0.01, km = 0.1).kmPerLiter)
     }
+
+    @Test fun percent_scalesToHundred() {
+        assertEquals(100f, ElmProtocol.percent(intArrayOf(255)), 0.01f)
+        assertEquals(0f, ElmProtocol.percent(intArrayOf(0)), 0.01f)
+        assertEquals(14.9f, ElmProtocol.percent(intArrayOf(38)), 0.1f)
+    }
 }

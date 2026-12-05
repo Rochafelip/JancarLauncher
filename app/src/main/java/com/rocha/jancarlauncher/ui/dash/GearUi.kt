@@ -55,14 +55,14 @@ fun GearBadge(gear: Int?, suggestion: GearModel.Suggestion, stage: DashModel.Shi
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             Modifier
-                .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
+                .defaultMinSize(minWidth = 64.dp, minHeight = 64.dp)
                 .background(c.surface, RoundedCornerShape(10.dp))
                 .padding(horizontal = 8.dp),
             contentAlignment = Alignment.Center,
         ) {
             BasicText(
                 gear.toString(),
-                style = JancarType.tileLabel.copy(color = c.fg, fontSize = 28.sp, fontWeight = FontWeight.W600),
+                style = JancarType.tileLabel.copy(color = c.fg, fontSize = 40.sp, fontWeight = FontWeight.W700),
             )
         }
         GearModel.hintText(suggestion)?.let {
