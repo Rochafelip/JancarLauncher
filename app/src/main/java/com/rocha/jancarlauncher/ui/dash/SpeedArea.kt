@@ -15,7 +15,7 @@ class SpeedArea private constructor(val speedSp: Int, val gearBeside: Boolean) {
         fun of(areaDp: Float, cards: Boolean): SpeedArea {
             val margin = if (cards) CARD_MARGIN_DP else 0f
             val beside = areaDp < FLOOR_STACKED_SP + GEAR_DP + margin
-            val sp = if (beside) (areaDp - 8f).coerceIn(56f, 156f) else (areaDp - GEAR_DP - margin).coerceIn(FLOOR_STACKED_SP, 156f)
+            val sp = if (beside) (areaDp - 8f - margin).coerceIn(56f, 156f) else (areaDp - GEAR_DP - margin).coerceIn(FLOOR_STACKED_SP, 156f)
             return SpeedArea(sp.toInt(), beside)
         }
     }

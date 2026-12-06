@@ -152,3 +152,10 @@ Corrigido: Painel no Extra (Atual, Dock, Grade) com a faixa "PORTA ABERTA" — o
 Sem problema visto: Gaveta (2 estilos: grade em Atual/Dock, lista nos outros); Painel nos demais casos.
 Anotado, não mexido: Gaveta em lista corta "Música BT" ("Música...") e as legendas "NÃO INST..." — no emulador nenhum app está instalado, na central real a legenda é curta; Dock: o texto "Chamadas" fica a ~3 px da borda do botão no Grande (conferir).
 **Não conferido:** Gaveta em Normal/Extra e claro; Painel claro; central real.
+
+## Varredura do tema claro (2026-12-06)
+Home dos 6 temas em Normal/Extra (título longo) e Grande (antes); Painel claro nos 6 temas em Grande/Extra com faixa de aviso; Gaveta clara em Atual (grade) e Tocando (lista) no Extra e Atual no Normal.
+Corrigido: Painel no Extra em cartões (Tocando e Carro claros) — o "62" era cortado pelo cartão e o "rpm" sumia; a margem do cartão (20 dp) agora entra no cálculo da velocidade (`SpeedArea`, modo ao lado) e do giro.
+Sem sobreposição: Home clara nos 6 temas. Ainda justo: Dock Normal, data ~10 px do cartão do player; Atual Extra, chips ~10 px dos blocos; Grade Extra, relógio ~10 px do cartão.
+Baixo contraste (não é folga, não mexido): Gaveta clara em grade — legendas "APP/SISTEMA" quase invisíveis e blocos sem borda; número do giro em vermelho claro (piscando) sobre cartão branco.
+**Não conferido:** Gaveta clara nos outros 4 temas e em Grande; central real.
