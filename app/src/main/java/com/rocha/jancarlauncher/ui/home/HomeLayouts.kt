@@ -163,7 +163,7 @@ fun HomeParts.StatusLine(showLabel: Boolean = true) {
 
 /**
  * Os botões do topo em grupos (1.17.0): [OBD] · [claro/escuro (segurar abre a galeria) + brilho] · [apps + Painel] ·
- * [apagar tela]. 10 dp dentro do grupo e [groupGap] entre grupos; o "Apagar tela" fica por último, isolado.
+ * [apagar tela]. 5 dp dentro do grupo e 13 dp entre grupos (a soma é a mesma de antes: 6 botões a 10 dp); o "Apagar tela" fica por último, isolado.
  */
 @Composable
 fun HomeParts.TopButtons(size: Dp = Dimens.TopButton, iconSize: Dp = Dimens.TopButtonIcon, vertical: Boolean = false) {
@@ -185,11 +185,11 @@ fun HomeParts.TopButtons(size: Dp = Dimens.TopButton, iconSize: Dp = Dimens.TopB
     if (vertical) Column(verticalArrangement = Arrangement.spacedBy(TOP_GROUP_GAP)) {
         groups.forEach { g -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { g() } }
     } else Row(horizontalArrangement = Arrangement.spacedBy(TOP_GROUP_GAP)) {
-        groups.forEach { g -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { g() } }
+        groups.forEach { g -> Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) { g() } }
     }
 }
 
-private val TOP_GROUP_GAP = 22.dp
+private val TOP_GROUP_GAP = 13.dp
 
 @Composable
 fun HomeParts.Chips() {

@@ -72,7 +72,7 @@ fun ObdScreen(
                     Spacer(Modifier.width(16.dp))
                     BasicText("OBD", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
                     Spacer(Modifier.weight(1f))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         ObdTab.entries.forEach { t -> TabChip(t.label, t == tab) { tab = t } }
                     }
                 }
@@ -101,7 +101,7 @@ private fun TabChip(label: String, selected: Boolean, onClick: () -> Unit) {
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(if (selected) c.accent.copy(alpha = 0.25f) else c.surface)
             .clickable(role = Role.Tab, onClick = onClick)
-            .padding(horizontal = 18.dp),
+            .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center,
     ) {
         BasicText(label, style = JancarType.chip.copy(color = if (selected) c.fg else c.muted, letterSpacing = 1.sp))

@@ -46,6 +46,7 @@ class ObdClientPreviewActivity : ComponentActivity() {
             "20:52:21 obd: reconectar agora",
         )
         setContent {
+            com.rocha.jancarlauncher.ui.theme.UiScaleProvider(com.rocha.jancarlauncher.ui.theme.UiScale.Size.fromName(intent.getStringExtra("size"))) {
             JancarTheme(dark = !light) {
                 ObdScreen(
                     onBack = { finish() },
@@ -68,6 +69,7 @@ class ObdClientPreviewActivity : ComponentActivity() {
                     },
                     tripsTab = {}, faultsTab = {},
                 )
+            }
             }
         }
     }
