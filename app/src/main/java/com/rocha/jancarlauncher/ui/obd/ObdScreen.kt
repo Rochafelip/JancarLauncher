@@ -129,7 +129,7 @@ fun ObdRoute(onBack: () -> Unit) {
         onBack = onBack,
         connectionTab = { com.rocha.jancarlauncher.ui.obdclient.ObdConnectionTab() },
         sensorsTab = { com.rocha.jancarlauncher.ui.obdclient.ObdSensorsTab() },
-        tripsTab = { TripsTab(currentTrip, trips, gasCents, ethCents, System.currentTimeMillis()) },
+        tripsTab = { TripsTab(currentTrip, trips, gasCents, ethCents) },
         faultsTab = {
             FaultsTab(
                 canScan = ScanGate.allowed(live.speedKmh),

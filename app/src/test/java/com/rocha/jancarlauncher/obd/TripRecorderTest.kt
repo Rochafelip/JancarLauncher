@@ -90,6 +90,63 @@ class TripRecorderTest {
         assertEquals(1.0, closed.km, 1e-6)
     }
 
+    /** Como [drive], com rpm, água e bateria. */
+    private fun TripRecorder.driveFull(from: Long, seconds: Int, kmh: Float, lph: Float, rpm: Float?, coolant: Float?, batt: Float?): Long {
+        var t = from
+        repeat(seconds) {
+            t += 1_000
+            sample(t, wall0 + t, kmh, lph, 0.27f, 1.0, rpm, coolant, batt)
+        }
+        return t
+    }
+
+    @Test fun stoppedTime_isCounted() {
+        val r = TripRecorder()
+        var t = r.drive(0, 60, 60f)
+        t = r.drive(t, 30, 0f)
+        val cur = r.current!!
+        assertEquals(30.0, cur.stoppedS, 1e-6)
+        assertEquals(90.0, cur.driveS, 1e-6)
+        assertEquals(1.0 / 3.0, cur.stoppedShare!!, 1e-6)
+    }
+
+    @Test fun rpmCoolantBattery_areAccumulated() {
+        val r = TripRecorder()
+        var t = r.driveFull(0, 60, 60f, 6f, 2000f, 80f, 14.1f)
+        t = r.driveFull(t, 60, 60f, 6f, 3000f, 92f, 12.8f)
+        val cur = r.current!!
+        assertEquals(2500.0, cur.avgRpm!!, 1e-6)
+        assertEquals(92f, cur.maxCoolantC)
+        assertEquals(12.8f, cur.minBatteryV)
+    }
+
+    @Test fun missingReadings_stayNull() {
+        val r = TripRecorder()
+        r.drive(0, 120, 60f)
+        val cur = r.current!!
+        assertNull(cur.avgRpm)
+        assertNull(cur.maxCoolantC)
+        assertNull(cur.minBatteryV)
+    }
+
+    @Test fun segments_bestAndWorstKmPerLiter() {
+        val r = TripRecorder()
+        val t = r.drive(0, 120, 60f, lph = 6f)
+        r.drive(t, 120, 60f, lph = 3f)
+        val cur = r.current!!
+        assertEquals(10.0, cur.worstKml!!, 0.5)
+        assertEquals(20.0, cur.bestKml!!, 0.5)
+    }
+
+    @Test fun recentKmPerLiter_followsLast5Minutes() {
+        val r = TripRecorder()
+        val t = r.drive(0, 600, 60f, lph = 6f)
+        r.drive(t, 360, 60f, lph = 3f)
+        val cur = r.current!!
+        assertEquals(20.0, cur.recentKmPerLiter!!, 0.5)
+        assertEquals(true, cur.kmPerLiter!! in 10.0..20.0)
+    }
+
     @Test fun ignitionOnEngineOff_withoutSpeed_doesNotKeepTripOpen() {
         val r = TripRecorder()
         val t = r.drive(0, 60, 60f)

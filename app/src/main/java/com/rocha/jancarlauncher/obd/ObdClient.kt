@@ -294,7 +294,7 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
                     val dt = (now - last) / 1000.0
                     last = now
                     if (lph != null && speed != null) _trip.value = _trip.value.add(lph, speed, dt, ethanol?.div(100f) ?: blend.ethanol)
-                    finish(recorder.sample(now, System.currentTimeMillis(), speed, lph, ethanol?.div(100f) ?: blend.ethanol, dt))
+                    finish(recorder.sample(now, System.currentTimeMillis(), speed, lph, ethanol?.div(100f) ?: blend.ethanol, dt, rpm, coolant, battery))
                     _live.value = Live(
                         status = if (useMaf || useMap) Status.Connected else Status.NoFuelData,
                         adapter = name,
