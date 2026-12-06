@@ -519,7 +519,9 @@ private fun BoxScope.LayoutGrade(p: HomeParts) {
         p.shortcuts.forEach { RoundIcon(it, size = 52.dp, iconSize = 20.dp) }
     }
     // Player no canto de cima à esquerda, embaixo dos atalhos (espaço livre sobre o para-brisa).
-    p.Player(card = true, modifier = Modifier.align(Alignment.TopStart).padding(start = 32.dp, top = 96.dp).width(420.dp))
+    // Largura = o que sobra ao lado da coluna de blocos (380 dp + 32 de margem + 16 de folga), no máximo 420: com largura fixa o
+    // cartão encostava no bloco "Auto" no Grande e entrava nele no Extra (2026-12-06).
+    p.Player(card = true, modifier = Modifier.align(Alignment.TopStart).padding(start = 32.dp, top = 96.dp, end = 32.dp + 380.dp + 16.dp).widthIn(max = 420.dp).fillMaxWidth())
     Box(Modifier.align(Alignment.BottomStart).padding(start = 40.dp, bottom = 34.dp)) {
         p.Clock(timeSize = 96, dateExtra = p.wifi.takeIf { it.connected }?.ssid)
     }
