@@ -442,9 +442,11 @@ private fun <T> kotlinx.coroutines.flow.StateFlow<T>.collectAsStateValue() = col
 
 /** D · "Tocando agora" em destaque no meio, atalhos ao lado e os 4 apps mais baixos embaixo. */
 @Composable
-private fun BoxScope.LayoutTocando(p: HomeParts) {
-    Row(Modifier.fillMaxWidth().align(Alignment.TopStart).padding(start = 48.dp, end = 48.dp, top = 30.dp), verticalAlignment = Alignment.Top) {
-        Box(Modifier.weight(1f)) { p.Clock(timeSize = 72) }
+private fun LayoutTocando(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    // Extra (altura útil < 450 dp): relógio menor, margens curtas e blocos mais baixos; sem isso a data encostava no cartão do player (2026-12-06).
+    val tight = maxHeight < TIGHT_HEIGHT
+    Row(Modifier.fillMaxWidth().align(Alignment.TopStart).padding(start = 48.dp, end = 48.dp, top = if (tight) 12.dp else 30.dp), verticalAlignment = Alignment.Top) {
+        Box(Modifier.weight(1f)) { p.Clock(timeSize = if (tight) 56 else 72) }
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             p.StatusLine(showLabel = false)
             p.TopButtons(size = 56.dp, iconSize = 22.dp)
@@ -456,8 +458,8 @@ private fun BoxScope.LayoutTocando(p: HomeParts) {
             p.shortcuts.chunked(2).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { row.forEach { RoundIcon(it) } } }
         }
     }
-    Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 48.dp, end = 48.dp, bottom = 30.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        p.apps.forEach { CompactTile(it, Modifier.weight(1f), height = 108.dp) }
+    Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 48.dp, end = 48.dp, bottom = if (tight) 16.dp else 30.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        p.apps.forEach { CompactTile(it, Modifier.weight(1f), height = if (tight) 96.dp else 108.dp) }
     }
 }
 
