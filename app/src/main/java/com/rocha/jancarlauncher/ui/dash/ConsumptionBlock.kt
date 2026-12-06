@@ -1,5 +1,6 @@
 package com.rocha.jancarlauncher.ui.dash
 
+import com.rocha.jancarlauncher.ui.components.focusRing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -109,7 +110,7 @@ fun ConsumptionBlock(
                     style = JancarType.chip.copy(color = if (unset) c.faint else c.muted, fontSize = 16.sp),
                     modifier = Modifier
                         .clip(RoundedCornerShape(Dimens.RadiusButton))
-                        .clickable(onClickLabel = "Preço do litro", role = Role.Button, onClick = onOpenPrices)
+                        .focusRing().clickable(onClickLabel = "Preço do litro", role = Role.Button, onClick = onOpenPrices)
                         .padding(horizontal = 12.dp, vertical = 12.dp),
                 )
             }
@@ -144,7 +145,7 @@ private fun ResetButton(onReset: () -> Unit) {
             .clip(shape)
             .background(c.surface)
             .border(1.dp, if (armed) dash.warn else c.surfaceHover, shape)
-            .clickable(onClickLabel = "Zerar média da viagem", role = Role.Button) {
+            .focusRing().clickable(onClickLabel = "Zerar média da viagem", role = Role.Button) {
                 if (armed) { armed = false; onReset() } else armed = true
             }
             .padding(horizontal = 14.dp, vertical = 14.dp),
@@ -160,7 +161,7 @@ fun FuelBlendButton(blend: FuelModel.Blend, onClick: () -> Unit) {
             .height(Dimens.MinTouch)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(c.surface)
-            .clickable(onClickLabel = "Trocar combustível do tanque", role = Role.Button, onClick = onClick)
+            .focusRing().clickable(onClickLabel = "Trocar combustível do tanque", role = Role.Button, onClick = onClick)
             .padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

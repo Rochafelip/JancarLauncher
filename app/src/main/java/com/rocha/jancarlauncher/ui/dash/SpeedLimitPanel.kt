@@ -1,5 +1,9 @@
 package com.rocha.jancarlauncher.ui.dash
 
+import com.rocha.jancarlauncher.ui.components.noFocus
+import com.rocha.jancarlauncher.ui.components.focusRing
+import com.rocha.jancarlauncher.ui.components.trapFocus
+import com.rocha.jancarlauncher.ui.components.initialFocus
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -40,7 +44,7 @@ fun SpeedLimitChip(limit: Int?, onClick: () -> Unit) {
             .height(Dimens.MinTouch)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(c.surface)
-            .clickable(onClickLabel = "Limite de velocidade", role = Role.Button, onClick = onClick)
+            .focusRing().clickable(onClickLabel = "Limite de velocidade", role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -59,7 +63,7 @@ fun SpeedLimitPanel(limit: Int?, onChange: (Int?) -> Unit, onClose: () -> Unit) 
         Modifier
             .fillMaxSize()
             .background(Color.Black.copy(alpha = 0.55f))
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose),
+            .noFocus().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose),
         contentAlignment = Alignment.Center,
     ) {
         val shape = RoundedCornerShape(Dimens.RadiusPanel)
@@ -69,7 +73,8 @@ fun SpeedLimitPanel(limit: Int?, onChange: (Int?) -> Unit, onClose: () -> Unit) 
                 .clip(shape)
                 .background(c.surface.copy(alpha = 1f))
                 .border(1.dp, c.surfaceBorder, shape)
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
+                .trapFocus()
+                .noFocus().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
                 .padding(horizontal = 28.dp, vertical = 22.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -87,7 +92,7 @@ fun SpeedLimitPanel(limit: Int?, onChange: (Int?) -> Unit, onClose: () -> Unit) 
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 // Sempre os dois botões, no mesmo lugar (o OK não pode pular de posição quando o limite liga).
                 PanelButton("Desligar", enabled = limit != null) { onChange(null) }
-                PanelButton("OK", accent = true, onClick = onClose)
+                PanelButton("OK", accent = true, initialFocus = true, onClick = onClose)
             }
         }
     }
@@ -101,20 +106,21 @@ private fun Step(label: String, description: String, onClick: () -> Unit) {
             .size(64.dp)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(c.surfaceHover)
-            .clickable(role = Role.Button, onClickLabel = description, onClick = onClick),
+            .focusRing().clickable(role = Role.Button, onClickLabel = description, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { BasicText(label, style = JancarType.panelTitle.copy(color = c.fg, fontSize = 26.sp)) }
 }
 
 @Composable
-private fun PanelButton(label: String, accent: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
+private fun PanelButton(label: String, accent: Boolean = false, enabled: Boolean = true, initialFocus: Boolean = false, onClick: () -> Unit) {
     val c = JTheme.colors
     Box(
         Modifier
             .height(56.dp)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(if (accent) c.accent.copy(alpha = 0.28f) else c.surfaceHover)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .then(if (initialFocus) Modifier.initialFocus() else Modifier)
+            .focusRing().clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 28.dp),
         contentAlignment = Alignment.Center,
     ) { BasicText(label, style = JancarType.chip.copy(color = if (enabled) c.fg else c.faint, letterSpacing = 1.sp)) }

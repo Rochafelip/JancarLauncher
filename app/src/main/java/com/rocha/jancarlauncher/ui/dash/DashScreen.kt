@@ -1,5 +1,6 @@
 package com.rocha.jancarlauncher.ui.dash
 
+import com.rocha.jancarlauncher.ui.components.focusRing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.border
 import com.rocha.jancarlauncher.ui.theme.ScreenStyles
@@ -422,7 +423,7 @@ fun DashScreen(
                 Box(
                     Modifier
                         .clip(RoundedCornerShape(Dimens.RadiusButton))
-                        .clickable(onClickLabel = "Abrir carro", role = Role.Button, onClick = onOpenCar)
+                        .focusRing().clickable(onClickLabel = "Abrir carro", role = Role.Button, onClick = onOpenCar)
                         .padding(6.dp),
                 ) { DoorsDiagram(r.doors) }
             }
@@ -706,7 +707,7 @@ internal fun ModeButton(mode: DashModel.DriveMode, onClick: () -> Unit) {
             .height(Dimens.MinTouch)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(c.surface)
-            .clickable(onClickLabel = "Trocar modo de condução", role = Role.Button, onClick = onClick)
+            .focusRing().clickable(onClickLabel = "Trocar modo de condução", role = Role.Button, onClick = onClick)
             .padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

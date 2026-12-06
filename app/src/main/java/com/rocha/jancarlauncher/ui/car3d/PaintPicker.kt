@@ -1,5 +1,6 @@
 package com.rocha.jancarlauncher.ui.car3d
 
+import com.rocha.jancarlauncher.ui.components.focusRing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -44,7 +45,7 @@ fun PaintPicker(current: CarPaint, onPick: (CarPaint) -> Unit, modifier: Modifie
                     Modifier
                         .size(52.dp)
                         .clip(CircleShape)
-                        .clickable(role = Role.RadioButton, onClickLabel = p.label) { onPick(p) },
+                        .focusRing(CircleShape).clickable(role = Role.RadioButton, onClickLabel = p.label) { onPick(p) },
                     contentAlignment = Alignment.Center,
                 ) {
                     val fill = p.swatch?.let { Brush.linearGradient(listOf(Color(it), Color(it).copy(alpha = 0.75f))) }

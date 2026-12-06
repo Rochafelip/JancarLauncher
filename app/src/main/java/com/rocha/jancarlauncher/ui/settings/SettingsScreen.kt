@@ -1,5 +1,6 @@
 package com.rocha.jancarlauncher.ui.settings
 
+import com.rocha.jancarlauncher.ui.components.focusRing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -85,7 +86,7 @@ fun SettingsButton(label: String, onClick: () -> Unit, modifier: Modifier = Modi
             .heightIn(min = 56.dp)
             .clip(shape)
             .background(if (accent && enabled) c.accent.copy(alpha = 0.22f) else c.surfaceHover)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .focusRing().clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp),
         contentAlignment = Alignment.Center,
     ) {

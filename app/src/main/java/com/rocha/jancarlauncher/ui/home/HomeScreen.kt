@@ -1,5 +1,6 @@
 package com.rocha.jancarlauncher.ui.home
 
+import com.rocha.jancarlauncher.ui.components.noFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -83,13 +84,14 @@ fun HomeScreen(
         CompositionLocalProvider(
             LocalJancarColors provides c.copy(surface = c.surface.copy(alpha = 0.84f), surfaceHover = c.surfaceHover.copy(alpha = 0.92f)),
         ) {
-            HomeArrangement(layout, parts)
+            // Com a galeria aberta (cobre a tela toda) a Home por baixo não é composta: senão as setas do D-pad vazavam para os botões dela.
+            if (!pickerOpen) HomeArrangement(layout, parts)
         }
 
         if (brightnessOpen) {
             // Toque fora do painel fecha.
             Box(
-                Modifier.fillMaxSize().clickable(
+                Modifier.fillMaxSize().noFocus().clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                     onClick = onCloseBrightness,

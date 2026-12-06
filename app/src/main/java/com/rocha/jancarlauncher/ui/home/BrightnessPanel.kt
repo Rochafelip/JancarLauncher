@@ -21,12 +21,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.rocha.jancarlauncher.ui.components.trapFocus
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
@@ -63,6 +67,7 @@ fun BrightnessPanel(
             .clip(shape)
             .background(c.surface)
             .border(1.dp, c.surfaceBorder, shape)
+            .trapFocus()
             .padding(horizontal = 20.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -70,7 +75,10 @@ fun BrightnessPanel(
             BasicText("Brilho", style = JancarType.panelTitle.copy(color = c.fg))
             BasicText("$percent%", style = JancarType.body.copy(color = c.muted))
         }
-        JSlider(percent, BrightnessMapper.MIN, BrightnessMapper.MAX, onChange, onChangeFinished)
+        // D-pad: o foco vai direto para o slider ao abrir o painel (senão ficava no botão de trás e as setas não ajustavam).
+        val sliderFocus = remember { FocusRequester() }
+        LaunchedEffect(Unit) { sliderFocus.requestFocus() }
+        JSlider(percent, BrightnessMapper.MIN, BrightnessMapper.MAX, onChange, onChangeFinished, Modifier.focusRequester(sliderFocus))
     }
 }
 

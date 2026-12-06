@@ -1,5 +1,6 @@
 package com.rocha.jancarlauncher.ui.home
 
+import com.rocha.jancarlauncher.ui.components.focusRing
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -217,7 +218,7 @@ private fun SourceArea(v: PlayerView, a: PlayerActions, modifier: Modifier, cont
     Box(
         modifier
             .clip(RoundedCornerShape(Dimens.RadiusButton))
-            .then(if (open != null) Modifier.clickable(onClickLabel = "Abrir o app que está tocando", role = Role.Button, onClick = open) else Modifier),
+            .then(if (open != null) Modifier.focusRing().clickable(onClickLabel = "Abrir o app que está tocando", role = Role.Button, onClick = open) else Modifier),
         contentAlignment = Alignment.CenterStart,
     ) { content() }
 }

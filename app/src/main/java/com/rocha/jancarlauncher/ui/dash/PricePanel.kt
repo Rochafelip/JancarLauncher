@@ -1,5 +1,9 @@
 package com.rocha.jancarlauncher.ui.dash
 
+import com.rocha.jancarlauncher.ui.components.noFocus
+import com.rocha.jancarlauncher.ui.components.focusRing
+import com.rocha.jancarlauncher.ui.components.trapFocus
+import com.rocha.jancarlauncher.ui.components.initialFocus
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -64,7 +68,7 @@ fun PricePanel(gasCents: Int?, ethCents: Int?, onSave: (gas: Int, eth: Int) -> U
         Modifier
             .fillMaxSize()
             .background(Color.Black.copy(alpha = 0.55f))
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose),
+            .noFocus().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose),
         contentAlignment = Alignment.Center,
     ) {
         val shape = RoundedCornerShape(Dimens.RadiusPanel)
@@ -74,7 +78,8 @@ fun PricePanel(gasCents: Int?, ethCents: Int?, onSave: (gas: Int, eth: Int) -> U
                 .clip(shape)
                 .background(c.surface.copy(alpha = 1f))
                 .border(1.dp, c.surfaceBorder, shape)
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
+                .trapFocus()
+                .noFocus().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
                 .padding(horizontal = 28.dp, vertical = 22.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
@@ -88,7 +93,8 @@ fun PricePanel(gasCents: Int?, ethCents: Int?, onSave: (gas: Int, eth: Int) -> U
                         .height(56.dp)
                         .clip(RoundedCornerShape(Dimens.RadiusButton))
                         .background(c.accent.copy(alpha = 0.28f))
-                        .clickable(role = Role.Button, onClickLabel = "Gravar preços") { onSave(gas, eth) }
+                        .initialFocus()
+                        .focusRing().clickable(role = Role.Button, onClickLabel = "Gravar preços") { onSave(gas, eth) }
                         .padding(horizontal = 32.dp),
                     contentAlignment = Alignment.Center,
                 ) { BasicText("OK", style = JancarType.chip.copy(color = c.fg, letterSpacing = 1.sp)) }

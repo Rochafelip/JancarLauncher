@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -29,6 +30,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.composed
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -235,3 +239,29 @@ fun AppTile(
         }
     }
 }
+
+/**
+ * Anel de acento em volta do elemento quando ele tem o foco (D-pad ou botões físicos da central). Pôr **antes** do
+ * `.clickable(...)`, depois do `clip`/`background`, para o anel seguir o formato. Todo clicável sem [Pressable] usa isto.
+ */
+fun Modifier.focusRing(shape: Shape = RoundedCornerShape(Dimens.RadiusButton), color: androidx.compose.ui.graphics.Color? = null): Modifier = composed {
+    var focused by remember { mutableStateOf(false) }
+    val ring = color ?: JTheme.colors.accent
+    onFocusChanged { focused = it.isFocused }
+        .then(if (focused) Modifier.border(3.dp, ring, shape) else Modifier)
+}
+
+/** Tira o elemento (tela cheia clicável só para fechar um painel) da navegação por D-pad: foco ali seria invisível. */
+fun Modifier.noFocus(): Modifier = focusProperties { canFocus = false }
+
+/** Pede o foco do D-pad para este elemento ao entrar na tela (painéis que abrem por cima: o foco ficava no botão de trás). */
+fun Modifier.initialFocus(): Modifier = composed {
+    val requester = remember { androidx.compose.ui.focus.FocusRequester() }
+    androidx.compose.runtime.LaunchedEffect(Unit) { requester.requestFocus() }
+    this.focusRequester(requester)
+}
+
+/** Prende o foco do D-pad dentro deste painel (as setas não saem para a tela que está por baixo). Usar nos painéis que abrem por cima. */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+fun Modifier.trapFocus(): Modifier =
+    focusProperties { exit = { androidx.compose.ui.focus.FocusRequester.Cancel } }.focusGroup()

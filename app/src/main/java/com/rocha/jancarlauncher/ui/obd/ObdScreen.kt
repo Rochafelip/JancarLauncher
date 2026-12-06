@@ -1,5 +1,6 @@
 package com.rocha.jancarlauncher.ui.obd
 
+import com.rocha.jancarlauncher.ui.components.focusRing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -100,7 +101,7 @@ private fun TabChip(label: String, selected: Boolean, onClick: () -> Unit) {
             .heightIn(min = 52.dp)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(if (selected) c.accent.copy(alpha = 0.25f) else c.surface)
-            .clickable(role = Role.Tab, onClick = onClick)
+            .focusRing().clickable(role = Role.Tab, onClick = onClick)
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center,
     ) {

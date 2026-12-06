@@ -1,5 +1,6 @@
 package com.rocha.jancarlauncher.ui.settings
 
+import com.rocha.jancarlauncher.ui.components.focusRing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -90,7 +91,7 @@ private fun CrashRow(e: CrashEntry, onClick: () -> Unit) {
             .heightIn(min = Dimens.MinTouch)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(c.surfaceHover)
-            .clickable(role = Role.Button, onClickLabel = "Ver erro completo", onClick = onClick)
+            .focusRing().clickable(role = Role.Button, onClickLabel = "Ver erro completo", onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.Center,
     ) {

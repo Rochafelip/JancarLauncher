@@ -1,5 +1,6 @@
 package com.rocha.jancarlauncher.ui.obd
 
+import com.rocha.jancarlauncher.ui.components.focusRing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -147,7 +148,7 @@ private fun ScanButton(enabled: Boolean, onClick: () -> Unit) {
             .heightIn(min = 60.dp)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(if (enabled) c.accent.copy(alpha = 0.28f) else c.surfaceHover)
-            .clickable(enabled = enabled, role = Role.Button, onClickLabel = "Ler falhas", onClick = onClick)
+            .focusRing().clickable(enabled = enabled, role = Role.Button, onClickLabel = "Ler falhas", onClick = onClick)
             .padding(horizontal = 26.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -165,7 +166,7 @@ private fun CodeRow(code: String, kind: String, title: String, severity: Severit
             .heightIn(min = 56.dp)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(c.surfaceHover)
-            .clickable(role = Role.Button, onClickLabel = "Ver explicação", onClick = onClick)
+            .focusRing().clickable(role = Role.Button, onClickLabel = "Ver explicação", onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

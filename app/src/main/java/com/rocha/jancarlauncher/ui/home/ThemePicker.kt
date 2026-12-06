@@ -1,5 +1,7 @@
 package com.rocha.jancarlauncher.ui.home
 
+import com.rocha.jancarlauncher.ui.components.noFocus
+import com.rocha.jancarlauncher.ui.components.focusRing
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -27,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
@@ -61,12 +64,15 @@ fun ThemePicker(
 ) {
     val c = JTheme.colors
     val photo = painterResource(R.drawable.home_wallpaper)
+    // D-pad: ao abrir, o foco vai para o cartão do tema atual (sem isso nenhum elemento ficava focado).
+    val currentFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    androidx.compose.runtime.LaunchedEffect(Unit) { currentFocus.requestFocus() }
     Box(
         Modifier
             .fillMaxSize()
             .background(c.bg)
             // Engole os toques: nada da Home por baixo reage com a galeria aberta.
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {},
+            .noFocus().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {},
     ) {
         Image(photo, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         Box(Modifier.fillMaxSize().background(c.bg.copy(alpha = 0.88f)))
@@ -91,7 +97,8 @@ fun ThemePicker(
                         ChoiceCard(
                             preset.layout.letter, preset.layout.label,
                             preset.layout.preview.map { ScreenStyles.Block(it.x, it.y, it.w, it.h, it.dark) },
-                            preset == current, true, photo, Modifier.weight(1f).fillMaxHeight(),
+                            preset == current, true, photo,
+                            Modifier.weight(1f).fillMaxHeight().then(if (preset == current) Modifier.focusRequester(currentFocus) else Modifier),
                         ) { onPick(preset) }
                     }
                 }
@@ -126,7 +133,7 @@ private fun ChoiceCard(
             .clip(shape)
             .background(c.surface)
             .border(2.dp, if (selected) c.accent else c.fg.copy(alpha = 0.08f), shape)
-            .clickable(enabled = ready, role = Role.Button, onClickLabel = "Usar: $label", onClick = onClick)
+            .focusRing(shape, c.fg).clickable(enabled = ready, role = Role.Button, onClickLabel = "Usar: $label", onClick = onClick)
             .alpha(if (ready) 1f else 0.45f),
     ) {
         Box(Modifier.fillMaxWidth().weight(1f)) {

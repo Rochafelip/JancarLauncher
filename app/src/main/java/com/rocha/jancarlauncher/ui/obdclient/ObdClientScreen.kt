@@ -1,5 +1,6 @@
 package com.rocha.jancarlauncher.ui.obdclient
 
+import com.rocha.jancarlauncher.ui.components.focusRing
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.provider.Settings
@@ -184,7 +185,7 @@ private fun DeviceRow(f: Found, chosen: Boolean, label: String?, onClick: () -> 
     Row(
         Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(if (chosen) c.accent.copy(alpha = 0.22f) else c.surfaceHover)
-            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp),
+            .focusRing().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
@@ -230,7 +231,7 @@ private fun Btn(label: String, enabled: Boolean, onClick: () -> Unit) {
     Box(
         Modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(if (enabled) c.surfaceHover else c.surface)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 20.dp),
+            .focusRing().clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 20.dp),
         contentAlignment = Alignment.Center,
     ) {
         BasicText(label, style = JancarType.chip.copy(color = if (enabled) c.fg else c.faint))

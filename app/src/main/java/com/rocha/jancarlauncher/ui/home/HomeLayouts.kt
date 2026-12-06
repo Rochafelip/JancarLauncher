@@ -44,6 +44,7 @@ import com.rocha.jancarlauncher.media.NowPlayingState
 import com.rocha.jancarlauncher.system.AdbStatus
 import com.rocha.jancarlauncher.system.WifiStatus
 import com.rocha.jancarlauncher.ui.UiActions
+import com.rocha.jancarlauncher.ui.components.focusRing
 import com.rocha.jancarlauncher.ui.components.JIcon
 import com.rocha.jancarlauncher.ui.components.JIconButton
 import com.rocha.jancarlauncher.ui.components.MainTile
@@ -122,7 +123,7 @@ fun HomeParts.StatusLine(showLabel: Boolean = true) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (wifi.connected) {
             Row(
-                modifier = Modifier.clickable(
+                modifier = Modifier.focusRing().clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                     onClickLabel = "Configurações de Wi-Fi",
@@ -142,7 +143,7 @@ fun HomeParts.StatusLine(showLabel: Boolean = true) {
         }
         if (adbStatus != AdbStatus.Disabled) {
             Row(
-                modifier = Modifier.clickable(
+                modifier = Modifier.focusRing().clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                     onClick = onOpenAdbSettings,

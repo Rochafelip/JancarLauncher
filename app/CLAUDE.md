@@ -244,3 +244,13 @@ Pedido do dono: "separar entre correções de UX/UI e botões repetidos e agrupa
 - **Gaveta**: sem o item "Bluetooth" (a Home tem o atalho; 13 apps) e sem o botão claro/escuro do cabeçalho (o da Home basta).
 - **Topo da Home em grupos** (`TopButtons`): [OBD] [claro/escuro · brilho] [apps · Painel] [apagar tela]; 5 dp dentro do grupo, 13 dp entre grupos (a soma é a mesma de antes, para não empurrar o último botão para fora no arranjo A/D). Arranjo E: espaço extra antes de "Apagar tela".
 - Conferido no emulador: os 6 temas em Grande e Extra, Ajustes (3 grupos), galeria aberta por Ajustes, OBD (abas, voltar → Home), 4 abas a Extra. **Não conferido**: navegação por D-pad nas abas do OBD, tema claro, fluxo na central real.
+
+## D-pad / teclado em todo o app (2026-12-06, depois da 1.17.0)
+
+Pedido do dono: "temos conexão por D-pad? se tivermos pode implementar no app todo" → "vamos fazer primeiro no emulador". **Não se sabe se a central tem D-pad** (o volante medido só manda Volume ±, Anterior, Mudo, Desligar; a tabela `WheelKeys` com Cima/Baixo/Esquerda/Direita/OK vem do código descompilado, não de teste no carro; a central estava fora do adb). O que foi feito vale para qualquer teclado/D-pad e foi conferido **só no emulador** com `adb shell input keyevent KEYCODE_DPAD_*`/`KEYCODE_TAB`.
+
+- **Anel de foco** (`ui/components/Components.kt`): `Modifier.focusRing(shape, color)` em todo clicável que não usa `Pressable` (antes só `Pressable` desenhava foco; ~25 botões não mostravam nada). Vai **antes** do `.clickable`. `Modifier.noFocus()` tira de foco os fundos "toque fora para fechar".
+- **Foco inicial / preso nos painéis**: `Modifier.initialFocus()` (OK do limite de velocidade, OK dos preços), brilho (foco no slider: setas ajustam), galeria (foco no cartão do tema atual, anel claro `c.fg` para não confundir com a borda azul do selecionado). `Modifier.trapFocus()` (`focusGroup` + `exit = Cancel`) nos painéis de limite, preço e brilho: as setas não saem para a tela de baixo. Com a galeria aberta a Home não é composta (senão o foco vazava para ela).
+- **Alcance** (TAB e setas, todos os elementos focáveis visíveis): Home (16/16), Ajustes (rola até o foco), OBD (8/8, 4 abas), Gaveta (14/14), Painel (5/5), galeria, painéis. OK ativa; voltar (`KEYCODE_BACK`) fecha painel/galeria e volta de tela. Boas-vindas: OK entra na Home.
+- **Segurar o sol/lua não existe no D-pad**: a galeria abre por Ajustes › Aparência › Escolher tema.
+- **Não conferido**: a central real (se há D-pad/botão giratório, se a tecla chega ao app como `KEYCODE_DPAD_*`); Painel e Gaveta com apps instalados; Carro (tela do Fox), Boas-vindas e tela apagada além do básico; ordem visual do foco em todos os 6 temas (só o tema Grade foi percorrido a fundo).
