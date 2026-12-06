@@ -229,8 +229,8 @@ fun HomeParts.Player(card: Boolean, modifier: Modifier = Modifier) {
 fun DockButton(item: HomeItem, modifier: Modifier = Modifier, height: Dp = 68.dp) {
     val c = JTheme.colors
     Pressable(onClick = item.onClick, shape = RoundedCornerShape(16.dp), modifier = modifier.height(height), description = item.label) { pressed, focused ->
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            JIcon(item.icon, if (pressed || focused) c.accent else c.icon, 28.dp)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            JIcon(item.icon, if (pressed || focused) c.accent else c.icon, 24.dp)
             BasicText(item.label, style = JancarType.tileLabel.copy(color = c.fg, fontSize = 18.sp), maxLines = 1, softWrap = false)
         }
     }
@@ -332,7 +332,7 @@ private fun LayoutDock(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSize()
         }
     }
     Bar(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = if (tight) 10.dp else 22.dp)) {
-        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             p.apps.forEach { DockButton(it, Modifier.weight(1f)) }
             Divider()
             p.shortcuts.forEach { RoundIcon(it) }
@@ -442,9 +442,11 @@ private fun <T> kotlinx.coroutines.flow.StateFlow<T>.collectAsStateValue() = col
 
 /** D · "Tocando agora" em destaque no meio, atalhos ao lado e os 4 apps mais baixos embaixo. */
 @Composable
-private fun BoxScope.LayoutTocando(p: HomeParts) {
-    Row(Modifier.fillMaxWidth().align(Alignment.TopStart).padding(start = 48.dp, end = 48.dp, top = 30.dp), verticalAlignment = Alignment.Top) {
-        Box(Modifier.weight(1f)) { p.Clock(timeSize = 72) }
+private fun LayoutTocando(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    // Extra (altura útil < 450 dp): relógio menor, margens curtas e blocos mais baixos; sem isso a data encostava no cartão do player (2026-12-06).
+    val tight = maxHeight < TIGHT_HEIGHT
+    Row(Modifier.fillMaxWidth().align(Alignment.TopStart).padding(start = 48.dp, end = 48.dp, top = if (tight) 12.dp else 30.dp), verticalAlignment = Alignment.Top) {
+        Box(Modifier.weight(1f)) { p.Clock(timeSize = if (tight) 56 else 72) }
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             p.StatusLine(showLabel = false)
             p.TopButtons(size = 56.dp, iconSize = 22.dp)
@@ -456,8 +458,8 @@ private fun BoxScope.LayoutTocando(p: HomeParts) {
             p.shortcuts.chunked(2).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { row.forEach { RoundIcon(it) } } }
         }
     }
-    Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 48.dp, end = 48.dp, bottom = 30.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        p.apps.forEach { CompactTile(it, Modifier.weight(1f), height = 108.dp) }
+    Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 48.dp, end = 48.dp, bottom = if (tight) 16.dp else 30.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        p.apps.forEach { CompactTile(it, Modifier.weight(1f), height = if (tight) 96.dp else 108.dp) }
     }
 }
 

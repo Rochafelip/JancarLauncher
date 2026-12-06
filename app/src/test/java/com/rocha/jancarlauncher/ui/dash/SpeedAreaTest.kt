@@ -28,6 +28,13 @@ class SpeedAreaTest {
         assertEquals(65, a.speedSp)
     }
 
+    @Test fun cards_besideAlsoReservesTheCardMargin() {
+        // Extra em cartões (tema claro de Tocando e Carro): sem descontar a margem, o número era cortado pelo cartão.
+        val a = SpeedArea.of(areaDp = 100f, cards = true)
+        assertTrue(a.gearBeside)
+        assertEquals(72, a.speedSp)
+    }
+
     @Test fun neverBelowTheFloor() {
         assertEquals(56, SpeedArea.of(areaDp = 20f, cards = false).speedSp)
     }

@@ -323,7 +323,7 @@ fun DashScreen(
             val areaHeight = maxHeight
             val speedArea = SpeedArea.of(areaHeight.value, cards)
             val speedSp = speedArea.speedSp
-            val rpmSp = (areaHeight.value - 44f).coerceIn(40f, 84f).toInt() // 44 = rótulo "rpm" + folga; piso baixo p/ a faixa de aviso no Extra
+            val rpmSp = (areaHeight.value - 44f - (if (cards) 20f else 0f)).coerceIn(40f, 84f).toInt() // 44 = rótulo "rpm" + folga; piso baixo p/ a faixa de aviso no Extra
             Row(
                 Modifier.fillMaxSize(),
                 verticalAlignment = Alignment.CenterVertically,
