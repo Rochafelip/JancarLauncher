@@ -124,3 +124,10 @@ Verificado no emulador: Home→Gaveta com fade visível, sem crash; toque longo 
 
 ## Smoke test conjunto (Fases 8-12)
 APK instalado e aberto no emulador `jancar_1024x600` (API 35) com todas as 5 fases juntas: Boas-vindas→Home→Gaveta sem crash (`adb logcat -s AndroidRuntime:E *:F` vazio). Capturas conferidas visualmente. **Não testado na central real** (API 27) — fica para quando a central estiver acessível.
+
+## Seis temas (2026-12-06)
+De 10 para 6 pacotes (A Atual, B Dock, D Tocando, E Central, F Carro, G Grade); tema removido salvo vira o parecido (Coluna→Dock, Widgets→Grade, Pílulas→Atual, Vitrine→Central) e o `AppRoot` regrava o pacote. Gaveta Grupos/Pílulas saíram (sem uso).
+Conferido no emulador `JancarCentral32` (API 27, 1024×600, `--ei top 66`): Home dos 6 temas em Normal/Grande/Extra, escuro com título longo; Grande claro com música; Grande sem mídia e com rádio; Painel dos 6 pacotes (Extra com SHIFT, Grande claro com porta aberta, Grande sem dados); Boas-vindas dos 6 em Extra e Grande; Gaveta (Atual e Grade) em Normal/Grande/Extra; galeria em Normal/Grande/Extra.
+Corrigido por causa disso: Atual e Carro no Extra (blocos sem nome/achatados → versão compacta abaixo de 450 dp de altura), data do relógio fraca sobre a foto (cor principal a 75% + sombra), Painel com faixa de aviso/SHIFT cobrindo a velocidade e o "km/h" (velocidade e giro agora acompanham a altura que sobra; gráfico do acelerador some sem folga), Gaveta no Extra (Atual: margens e blocos menores; Grade: nomes cortados).
+**Não conferido:** foco por D-pad na galeria (emulador sem D-pad); regravação do pacote no `AppRoot` com tema removido salvo (só pelos testes de unidade, sem root não dá para editar o DataStore); Painel e Gaveta com apps realmente instalados (no emulador quase todos aparecem "não instalado"); Normal na Home só em escuro/longo; nada disso foi visto na central real.
+Pequenos que ficaram: no Painel Extra com faixa, o rótulo "rpm" fica sob a faixa; na Gaveta Grade, "Bluetooth" e "Música BT" cortam com reticências no Grande.

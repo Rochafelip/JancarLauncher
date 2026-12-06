@@ -7,6 +7,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -31,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -105,7 +107,8 @@ fun HomeParts.Clock(timeSize: Int = 92, horizontal: Alignment.Horizontal = Align
         BasicText(clock.time, style = JancarType.clockLarge.copy(color = c.fg, fontSize = timeSize.sp, lineHeight = timeSize.sp))
         BasicText(
             if (dateExtra != null) "${clock.date} · $dateExtra" else clock.date,
-            style = JancarType.date.copy(color = c.muted),
+            // Cor principal a 75% + sombra na cor do fundo: a data cinza (muted) sumia sobre as partes claras da foto (Dock, Tocando, Central).
+            style = JancarType.date.copy(color = c.fg.copy(alpha = 0.75f), shadow = Shadow(color = c.bg.copy(alpha = 0.9f), blurRadius = 8f)),
         )
     }
 }
@@ -183,7 +186,7 @@ fun HomeParts.Chips() {
 
 /** Os 4 blocos grandes (o tocado fica meio apagado 0,8 s, como antes, para mostrar que abriu). */
 @Composable
-fun HomeParts.Tiles(modifier: Modifier = Modifier, spacing: Dp = 18.dp) {
+fun HomeParts.Tiles(modifier: Modifier = Modifier, spacing: Dp = 18.dp, compact: Boolean = false) {
     var opening by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(opening) {
         if (opening != null) { kotlinx.coroutines.delay(800); opening = null }
@@ -193,6 +196,7 @@ fun HomeParts.Tiles(modifier: Modifier = Modifier, spacing: Dp = 18.dp) {
             MainTile(
                 app.icon, app.label, { opening = app.key; app.onClick() },
                 Modifier.weight(1f).alpha(if (opening == app.key) 0.6f else 1f),
+                compact = compact,
             )
         }
     }
@@ -271,10 +275,13 @@ fun BoxScope.HomeArrangement(layout: HomeLayout, p: HomeParts) {
 
 /** A · o arranjo de sempre: relógio e botões em cima, "Tocando agora", atalhos e os 4 blocos embaixo. */
 @Composable
-private fun LayoutAtual(p: HomeParts) {
-    Column(Modifier.fillMaxSize().padding(start = 64.dp, end = 64.dp, top = 24.dp, bottom = 22.dp)) {
+private fun LayoutAtual(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    // Altura útil abaixo de 450dp (Tamanho da interface Extra): relógio menor, blocos mais baixos, margens menores;
+    // sem isso os blocos perdiam o nome (2026-12-06).
+    val tight = maxHeight < TIGHT_HEIGHT
+    Column(Modifier.fillMaxSize().padding(start = 64.dp, end = 64.dp, top = if (tight) 12.dp else 24.dp, bottom = if (tight) 12.dp else 22.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
-            p.Clock(timeSize = 80)
+            p.Clock(timeSize = if (tight) 64 else 80)
             Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 p.StatusLine()
                 p.TopButtons()
@@ -283,10 +290,13 @@ private fun LayoutAtual(p: HomeParts) {
         // Barra (64dp): com o Cartão a Home não cabe nos ~534dp da central (a barra da Jancar ocupa o topo).
         p.Player(card = false, modifier = Modifier.padding(top = 10.dp).width(560.dp))
         Spacer(Modifier.weight(1f))
-        Box(Modifier.padding(bottom = 22.dp)) { p.Chips() }
-        p.Tiles()
+        Box(Modifier.padding(bottom = if (tight) 10.dp else 22.dp)) { p.Chips() }
+        p.Tiles(compact = tight)
     }
 }
+
+/** Altura útil (dp, já na escala) abaixo da qual os arranjos A e F usam a versão compacta. */
+private val TIGHT_HEIGHT = 450.dp
 
 /** B · dock embaixo: os 4 apps e os atalhos numa barra só; o meio da tela fica livre para o carro. */
 @Composable
@@ -462,11 +472,12 @@ private fun BoxScope.LayoutCentral(p: HomeParts) {
 
 /** F · o arranjo de sempre com o resumo do carro no lugar do "Tocando agora". */
 @Composable
-private fun LayoutCarro(p: HomeParts) {
-    Column(Modifier.fillMaxSize().padding(start = 48.dp, end = 48.dp, top = 20.dp, bottom = 20.dp)) {
+private fun LayoutCarro(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    val tight = maxHeight < TIGHT_HEIGHT // Extra: relógio e blocos menores, margens curtas (2026-12-06)
+    Column(Modifier.fillMaxSize().padding(start = 48.dp, end = 48.dp, top = if (tight) 10.dp else 20.dp, bottom = if (tight) 10.dp else 20.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                p.Clock(timeSize = 72)
+                p.Clock(timeSize = if (tight) 56 else 72)
                 // 500dp: o Cartão fica numa linha só (abaixo de 480 ele empilha e não cabe nos ~534dp da central).
                 p.Player(card = true, modifier = Modifier.widthIn(max = 500.dp))
             }
@@ -477,9 +488,9 @@ private fun LayoutCarro(p: HomeParts) {
             }
         }
         Spacer(Modifier.weight(1f))
-        Box(Modifier.padding(bottom = 12.dp)) { p.Chips() }
+        Box(Modifier.padding(bottom = if (tight) 6.dp else 12.dp)) { p.Chips() }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            p.apps.forEach { CompactTile(it, Modifier.weight(1f), height = 104.dp, iconSize = 32.dp) }
+            p.apps.forEach { CompactTile(it, Modifier.weight(1f), height = if (tight) 84.dp else 104.dp, iconSize = 32.dp) }
         }
     }
 }

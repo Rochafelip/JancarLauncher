@@ -150,6 +150,8 @@ fun MainTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
+    /** Altura útil curta (Tamanho da interface Extra): menos margem e ícone menor, para o nome não ser cortado. */
+    compact: Boolean = false,
 ) {
     val colors = JTheme.colors
     Pressable(
@@ -160,11 +162,11 @@ fun MainTile(
         onLongClick = onLongClick,
     ) { pressed, focused ->
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 18.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = if (compact) 8.dp else 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 12.dp),
         ) {
-            JIcon(icon, if (pressed || focused) colors.accent else colors.icon, 48.dp)
+            JIcon(icon, if (pressed || focused) colors.accent else colors.icon, if (compact) 36.dp else 48.dp)
             BasicText(label, style = JancarType.tileLabel.copy(color = colors.fg))
         }
     }
@@ -207,6 +209,8 @@ fun AppTile(
     enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Altura útil curta (Tamanho da interface Extra): menos margem, para o nome não ser cortado. */
+    compact: Boolean = false,
 ) {
     val colors = JTheme.colors
     Pressable(
@@ -216,9 +220,9 @@ fun AppTile(
         description = name,
     ) { _, _ ->
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 22.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = if (compact) 10.dp else 22.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp),
         ) {
             JIcon(icon, colors.icon, 36.dp)
             BasicText(

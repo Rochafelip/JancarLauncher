@@ -3,6 +3,7 @@ package com.rocha.jancarlauncher.ui.drawer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -105,10 +106,12 @@ private fun Header(title: String, subtitle: String?, onBack: () -> Unit) {
 
 /** Atual: 7 colunas em cima (eram 6; com o Vídeo são 13 apps e 3 fileiras não cabem na altura da central). */
 @Composable
-private fun DrawerAtual(items: List<DrawerItem>, installed: Int, onToggleTheme: () -> Unit, onBack: () -> Unit) {
+private fun DrawerAtual(items: List<DrawerItem>, installed: Int, onToggleTheme: () -> Unit, onBack: () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val c = JTheme.colors
-    Column(Modifier.fillMaxSize().padding(start = 64.dp, end = 64.dp, top = 44.dp, bottom = 40.dp)) {
-        Row(Modifier.fillMaxWidth().padding(bottom = 34.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+    // Tamanho Extra (altura útil < 450dp): margens e blocos menores; antes a 2ª fileira perdia os nomes (2026-12-06).
+    val tight = maxHeight < 450.dp
+    Column(Modifier.fillMaxSize().padding(start = if (tight) 24.dp else 64.dp, end = if (tight) 24.dp else 64.dp, top = if (tight) 14.dp else 44.dp, bottom = if (tight) 14.dp else 40.dp)) {
+        Row(Modifier.fillMaxWidth().padding(bottom = if (tight) 10.dp else 34.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
                 JIconButton(JIcons.Back, "Voltar para a tela inicial", onBack)
                 Column {
@@ -118,14 +121,14 @@ private fun DrawerAtual(items: List<DrawerItem>, installed: Int, onToggleTheme: 
             }
             JIconButton(JIcons.ThemeToggle, "Alternar tema claro/escuro", onToggleTheme)
         }
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(if (tight) 10.dp else 16.dp)) {
             items.chunked(7).forEach { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (tight) 10.dp else 16.dp)) {
                     row.forEach { item ->
                         AppTile(
                             icon = item.icon, name = item.entry.name,
                             tag = if (item.entry.tag == Kind.App) "App" else "Sistema",
-                            enabled = item.enabled, onClick = item.onClick, modifier = Modifier.weight(1f),
+                            enabled = item.enabled, onClick = item.onClick, modifier = Modifier.weight(1f), compact = tight,
                         )
                     }
                     // Última fileira incompleta: mantém a largura dos blocos.
@@ -138,17 +141,19 @@ private fun DrawerAtual(items: List<DrawerItem>, installed: Int, onToggleTheme: 
 
 /** Grade grande: 4×3 blocos na tela toda; app não instalado diz "NÃO INSTALADO". */
 @Composable
-private fun DrawerGrade(items: List<DrawerItem>, installed: Int, onBack: () -> Unit) {
+private fun DrawerGrade(items: List<DrawerItem>, installed: Int, onBack: () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val c = JTheme.colors
+    // Largura útil < 900dp (Tamanho Extra): menos margem e ícone menor, para o nome do app caber (antes virava "Ne...").
+    val tightW = maxWidth < 900.dp
     Column(Modifier.fillMaxSize().padding(start = 40.dp, end = 40.dp, top = 22.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Header("Todos os apps", "$installed de ${items.size} instalados", onBack)
         items.chunked(4).forEach { row ->
             Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 row.forEach { item ->
                     Pressable(onClick = item.onClick, shape = RoundedCornerShape(18.dp), modifier = Modifier.weight(1f).fillMaxHeight().alpha(if (item.enabled) 1f else 0.5f), description = item.entry.name) { _, _ ->
-                        Row(Modifier.fillMaxSize().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Box(Modifier.size(56.dp).background(c.surfaceHover, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
-                                JIcon(item.icon, c.icon, 28.dp)
+                        Row(Modifier.fillMaxSize().padding(horizontal = if (tightW) 10.dp else 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (tightW) 10.dp else 16.dp)) {
+                            Box(Modifier.size(if (tightW) 40.dp else 56.dp).background(c.surfaceHover, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
+                                JIcon(item.icon, c.icon, if (tightW) 22.dp else 28.dp)
                             }
                             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 BasicText(item.entry.name, style = JancarType.tileLabel.copy(color = c.fg, fontSize = 19.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
