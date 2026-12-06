@@ -33,7 +33,7 @@ import com.rocha.jancarlauncher.ui.theme.JTheme
 import com.rocha.jancarlauncher.ui.theme.JancarType
 
 /**
- * Ajustes do launcher (aberta por "Ajustes do launcher" no painel de brilho): uma coluna de seções. Cada recurso
+ * Ajustes do launcher (aberta pelo chip "Ajustes" da Home): uma coluna de seções em grupos (Aparência, Carro, Sistema). Cada recurso
  * novo entra como uma seção (Relatório de erros, Atualizar, Retomar a música); a versão instalada fica no fim.
  */
 @Composable
@@ -45,7 +45,7 @@ fun SettingsScreen(onBack: () -> Unit, sections: List<@Composable () -> Unit>) {
             Column(Modifier.fillMaxSize().padding(start = 64.dp, end = 64.dp, top = 36.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     JIconButton(JIcons.Back, "Voltar para a tela inicial", onBack, size = 52.dp, iconSize = 22.dp)
-                    BasicText("Ajustes do launcher", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
+                    BasicText("Ajustes", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
                 }
                 Column(
                     Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 20.dp, bottom = 32.dp),
@@ -91,4 +91,11 @@ fun SettingsButton(label: String, onClick: () -> Unit, modifier: Modifier = Modi
     ) {
         BasicText(label, style = JancarType.chip.copy(color = if (enabled) c.fg else c.faint))
     }
+}
+
+/** Cabeçalho de um grupo de seções dos Ajustes (Aparência, Carro, Sistema). */
+@Composable
+fun SettingsGroup(title: String) {
+    val c = JTheme.colors
+    BasicText(title.uppercase(), style = JancarType.caption.copy(color = c.faint, letterSpacing = 1.sp), modifier = Modifier.padding(top = 6.dp))
 }

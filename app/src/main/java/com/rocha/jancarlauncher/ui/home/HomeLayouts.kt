@@ -75,6 +75,8 @@ class HomeParts(
     /** Toque longo no botão de tema (ou o atalho do painel de brilho): abre a galeria de temas. */
     val onOpenThemes: () -> Unit,
     val onOpenObd: () -> Unit,
+    /** O chip "Ajustes" (e a engrenagem do tema Central): os ajustes do launcher. */
+    val onOpenSettings: () -> Unit,
     val onToggleBrightness: () -> Unit,
     val onOpenDrawer: () -> Unit,
     val onOpenDash: () -> Unit,
@@ -94,7 +96,7 @@ class HomeParts(
         HomeItem("wifi", JIcons.Wifi, "Wi-Fi") { actions.openSettings(SettingsActions.WIFI) },
         HomeItem("bt", JIcons.Bluetooth, "Bluetooth") { actions.openSettings(SettingsActions.BLUETOOTH) },
         HomeItem("gps", JIcons.Gps, "GPS") { actions.openSettings(SettingsActions.LOCATION) },
-        HomeItem("settings", JIcons.Settings, "Ajustes") { actions.openSettings(SettingsActions.MAIN) },
+        HomeItem("settings", JIcons.Settings, "Ajustes") { onOpenSettings() },
     )
 }
 
@@ -159,23 +161,35 @@ fun HomeParts.StatusLine(showLabel: Boolean = true) {
     }
 }
 
-/** Os botões do topo: atalho do OBD, claro/escuro (segurar também abre a galeria), brilho, apps, Painel, apagar tela. */
+/**
+ * Os botões do topo em grupos (1.17.0): [OBD] · [claro/escuro (segurar abre a galeria) + brilho] · [apps + Painel] ·
+ * [apagar tela]. 10 dp dentro do grupo e [groupGap] entre grupos; o "Apagar tela" fica por último, isolado.
+ */
 @Composable
 fun HomeParts.TopButtons(size: Dp = Dimens.TopButton, iconSize: Dp = Dimens.TopButtonIcon, vertical: Boolean = false) {
-    val buttons: @Composable () -> Unit = {
-        JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", onOpenObd, size = size, iconSize = iconSize)
-        JIconButton(
-            JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", onToggleTheme,
-            size = size, iconSize = iconSize, onLongClick = onOpenThemes,
-        )
-        JIconButton(JIcons.Brightness, "Ajustar brilho", onToggleBrightness, size = size, iconSize = iconSize)
-        JIconButton(JIcons.Grid, "Ver todos os apps", onOpenDrawer, size = size, iconSize = iconSize)
-        JIconButton(JIcons.Gauge, "Painel de velocidade", onOpenDash, size = size, iconSize = iconSize)
-        JIconButton(JIcons.Power, "Apagar tela", onScreenOff, size = size, iconSize = iconSize)
+    val groups: List<@Composable () -> Unit> = listOf(
+        { JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", onOpenObd, size = size, iconSize = iconSize) },
+        {
+            JIconButton(
+                JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", onToggleTheme,
+                size = size, iconSize = iconSize, onLongClick = onOpenThemes,
+            )
+            JIconButton(JIcons.Brightness, "Ajustar brilho", onToggleBrightness, size = size, iconSize = iconSize)
+        },
+        {
+            JIconButton(JIcons.Grid, "Ver todos os apps", onOpenDrawer, size = size, iconSize = iconSize)
+            JIconButton(JIcons.Gauge, "Painel de velocidade", onOpenDash, size = size, iconSize = iconSize)
+        },
+        { JIconButton(JIcons.Power, "Apagar tela", onScreenOff, size = size, iconSize = iconSize) },
+    )
+    if (vertical) Column(verticalArrangement = Arrangement.spacedBy(TOP_GROUP_GAP)) {
+        groups.forEach { g -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { g() } }
+    } else Row(horizontalArrangement = Arrangement.spacedBy(TOP_GROUP_GAP)) {
+        groups.forEach { g -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { g() } }
     }
-    if (vertical) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { buttons() }
-    else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { buttons() }
 }
+
+private val TOP_GROUP_GAP = 22.dp
 
 @Composable
 fun HomeParts.Chips() {
@@ -454,6 +468,7 @@ private fun BoxScope.LayoutCentral(p: HomeParts) {
         JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", p.onOpenObd, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
         JIconButton(JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme, size = 52.dp, iconSize = 20.dp, onLongClick = p.onOpenThemes, shape = CircleShape)
         JIconButton(JIcons.Brightness, "Ajustar brilho", p.onToggleBrightness, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
+        Spacer(Modifier.height(14.dp))
         JIconButton(JIcons.Power, "Apagar tela", p.onScreenOff, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
     }
     Column(Modifier.align(Alignment.TopEnd).padding(end = 24.dp, top = 24.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(8.dp)) {

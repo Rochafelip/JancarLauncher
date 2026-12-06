@@ -74,6 +74,8 @@ fun AppRoot(
     var brightnessOpen by rememberSaveable { mutableStateOf(false) }
     // Para onde voltam as telas do OBD: Ajustes (de onde abrem) ou a Home (atalho do topo).
     var obdReturn by remember { mutableStateOf<Screen>(Screen.Settings) }
+    // Ajustes › Escolher tema: volta à Home e abre a galeria (consumido pela Home).
+    var themesRequest by remember { mutableStateOf(false) }
     var brightnessPercent by remember { mutableIntStateOf(brightness.currentSystemPercent()) }
     val scope = rememberCoroutineScope()
     val clock by rememberClock()
@@ -352,6 +354,8 @@ fun AppRoot(
                 onScreenOff = { brightnessOpen = false; screen = Screen.Off },
                 onOpenDash = { brightnessOpen = false; screen = Screen.Dash },
                 onOpenSettings = { brightnessOpen = false; screen = Screen.Settings },
+                openThemesRequest = themesRequest,
+                onThemesRequestHandled = { themesRequest = false },
                 onOpenObd = { brightnessOpen = false; obdReturn = Screen.Home; screen = Screen.Obd },
                 layout = com.rocha.jancarlauncher.ui.home.HomeLayout.fromName(homeLayoutName),
                 onPresetChange = { scope.launch { settings.applyPreset(it.layout.name, it.styleMap()) } },
@@ -362,11 +366,19 @@ fun AppRoot(
             Screen.Settings -> com.rocha.jancarlauncher.ui.settings.SettingsScreen(
                 onBack = { screen = Screen.Home },
                 sections = listOf(
-                    { com.rocha.jancarlauncher.ui.settings.ObdSection(onOpen = { obdReturn = Screen.Settings; screen = Screen.Obd }) },
+                    { com.rocha.jancarlauncher.ui.settings.SettingsGroup("Aparência") },
+                    { com.rocha.jancarlauncher.ui.settings.ThemeSection(
+                        themeLabel = com.rocha.jancarlauncher.ui.home.HomeLayout.fromName(homeLayoutName).let { "${it.letter} · ${it.label}" },
+                        onOpenThemes = { themesRequest = true; screen = Screen.Home },
+                    ) },
                     { com.rocha.jancarlauncher.ui.settings.UiSizeSection() },
-                    { com.rocha.jancarlauncher.ui.settings.UpdateSection() },
+                    { com.rocha.jancarlauncher.ui.settings.SettingsGroup("Carro") },
+                    { com.rocha.jancarlauncher.ui.settings.ObdSection(onOpen = { obdReturn = Screen.Settings; screen = Screen.Obd }) },
                     { com.rocha.jancarlauncher.ui.settings.MusicResumeSection() },
                     { com.rocha.jancarlauncher.ui.settings.WheelKeysSection() },
+                    { com.rocha.jancarlauncher.ui.settings.SettingsGroup("Sistema") },
+                    { com.rocha.jancarlauncher.ui.settings.AndroidSettingsSection(onOpen = { actions.openSettings(SettingsActions.MAIN) }) },
+                    { com.rocha.jancarlauncher.ui.settings.UpdateSection() },
                     { com.rocha.jancarlauncher.ui.settings.CrashReportSection() },
                 ),
             )

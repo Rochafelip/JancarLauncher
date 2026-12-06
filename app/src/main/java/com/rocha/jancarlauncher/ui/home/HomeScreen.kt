@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,6 +50,9 @@ fun HomeScreen(
     onOpenSettings: () -> Unit = {},
     /** Atalho do OBD (botão de chave inglesa no topo): abre a tela OBD Cliente. */
     onOpenObd: () -> Unit = {},
+    /** Pedido de fora (Ajustes › Escolher tema) para abrir a galeria; [onThemesRequestHandled] zera o pedido. */
+    openThemesRequest: Boolean = false,
+    onThemesRequestHandled: () -> Unit = {},
     /** Toque no texto do player: abre o app da fonte do que toca (`null` = não tocável). */
     onOpenSource: (() -> Unit)? = null,
     /** Tema (arranjo) da Home; trocado pela galeria (segurar o botão de tema, ou pelo painel de brilho). */
@@ -58,11 +62,13 @@ fun HomeScreen(
     val c = JTheme.colors
     var pickerOpen by remember { mutableStateOf(false) }
     BackHandler(enabled = pickerOpen) { pickerOpen = false }
+    LaunchedEffect(openThemesRequest) { if (openThemesRequest) { pickerOpen = true; onThemesRequestHandled() } }
     val parts = HomeParts(
         clock, wifi, adbStatus, actions, nowPlaying, onPlay, onPause, onNext, onPrevious,
         onToggleTheme = onToggleTheme,
         onOpenThemes = { onCloseBrightness(); pickerOpen = true },
         onOpenObd = onOpenObd,
+        onOpenSettings = { onCloseBrightness(); onOpenSettings() },
         onToggleBrightness = onToggleBrightness,
         onOpenDrawer = onOpenDrawer,
         onOpenDash = onOpenDash,
@@ -94,9 +100,6 @@ fun HomeScreen(
                 onChange = onBrightnessChange,
                 onChangeFinished = onBrightnessChangeFinished,
                 modifier = Modifier.align(Alignment.TopEnd).padding(top = 146.dp, end = 64.dp),
-                onOpenThemes = parts.onOpenThemes,
-                onOpenSettings = { onCloseBrightness(); onOpenSettings() },
-                themeLabel = "${layout.letter} · ${layout.label}",
             )
         }
 
