@@ -48,7 +48,6 @@ private fun DrawerIcon.vector(): ImageVector = when (this) {
     DrawerIcon.Gallery -> JIcons.Gallery
     DrawerIcon.Video -> JIcons.Video
     DrawerIcon.Folder -> JIcons.Folder
-    DrawerIcon.Bluetooth -> JIcons.Bluetooth
     DrawerIcon.BtMusic -> JIcons.BtMusic
     DrawerIcon.Eq -> JIcons.Eq
     DrawerIcon.Vehicle -> JIcons.Vehicle
@@ -72,7 +71,6 @@ fun DrawerScreen(
     isDark: Boolean,
     gateway: PackageGateway,
     actions: UiActions,
-    onToggleTheme: () -> Unit,
     onBack: () -> Unit,
 ) {
     val c = JTheme.colors
@@ -87,7 +85,7 @@ fun DrawerScreen(
         PhotoBackdrop(dim = 0.84f)
         OnPhotoSurfaces {
             when (style) {
-                ScreenStyles.Drawer.Atual -> DrawerAtual(items, installed, onToggleTheme, onBack)
+                ScreenStyles.Drawer.Atual -> DrawerAtual(items, installed, onBack)
                 ScreenStyles.Drawer.Grade -> DrawerGrade(items, installed, onBack)
             }
         }
@@ -106,7 +104,7 @@ private fun Header(title: String, subtitle: String?, onBack: () -> Unit) {
 
 /** Atual: 7 colunas em cima (eram 6; com o Vídeo são 13 apps e 3 fileiras não cabem na altura da central). */
 @Composable
-private fun DrawerAtual(items: List<DrawerItem>, installed: Int, onToggleTheme: () -> Unit, onBack: () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
+private fun DrawerAtual(items: List<DrawerItem>, installed: Int, onBack: () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val c = JTheme.colors
     // Tamanho Extra (altura útil < 450dp): margens e blocos menores; antes a 2ª fileira perdia os nomes (2026-12-06).
     val tight = maxHeight < 450.dp
@@ -119,7 +117,6 @@ private fun DrawerAtual(items: List<DrawerItem>, installed: Int, onToggleTheme: 
                     BasicText(DrawerCatalog.installedLabel(installed), style = JancarType.body.copy(color = c.muted), modifier = Modifier.padding(top = 2.dp))
                 }
             }
-            JIconButton(JIcons.ThemeToggle, "Alternar tema claro/escuro", onToggleTheme)
         }
         Column(verticalArrangement = Arrangement.spacedBy(if (tight) 10.dp else 16.dp)) {
             items.chunked(7).forEach { row ->

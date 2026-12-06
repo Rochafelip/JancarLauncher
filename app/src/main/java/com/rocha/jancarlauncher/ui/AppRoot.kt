@@ -378,7 +378,6 @@ fun AppRoot(
                 isDark = isDark,
                 gateway = gateway,
                 actions = actions,
-                onToggleTheme = toggleTheme,
                 onBack = { screen = Screen.Home },
             )
             }
