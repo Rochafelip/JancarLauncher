@@ -229,8 +229,8 @@ fun HomeParts.Player(card: Boolean, modifier: Modifier = Modifier) {
 fun DockButton(item: HomeItem, modifier: Modifier = Modifier, height: Dp = 68.dp) {
     val c = JTheme.colors
     Pressable(onClick = item.onClick, shape = RoundedCornerShape(16.dp), modifier = modifier.height(height), description = item.label) { pressed, focused ->
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            JIcon(item.icon, if (pressed || focused) c.accent else c.icon, 28.dp)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            JIcon(item.icon, if (pressed || focused) c.accent else c.icon, 24.dp)
             BasicText(item.label, style = JancarType.tileLabel.copy(color = c.fg, fontSize = 18.sp), maxLines = 1, softWrap = false)
         }
     }
@@ -332,7 +332,7 @@ private fun LayoutDock(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSize()
         }
     }
     Bar(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = if (tight) 10.dp else 22.dp)) {
-        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             p.apps.forEach { DockButton(it, Modifier.weight(1f)) }
             Divider()
             p.shortcuts.forEach { RoundIcon(it) }
