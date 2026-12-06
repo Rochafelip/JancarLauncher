@@ -320,7 +320,8 @@ fun DashScreen(
             // cobria o número e o "km/h"). 156 sp quando há folga, como sempre foi.
             BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
             val areaHeight = maxHeight
-            val speedSp = ((areaHeight.value - 72f) / 1.12f).coerceIn(72f, 156f).toInt() // 72 = linha "km/h" + marcha (64 dp)
+            val speedArea = SpeedArea.of(areaHeight.value, cards)
+            val speedSp = speedArea.speedSp
             val rpmSp = (areaHeight.value - 34f).coerceIn(56f, 84f).toInt() // 34 = rótulo "rpm"
             Row(
                 Modifier.fillMaxSize(),
@@ -332,7 +333,7 @@ fun DashScreen(
                         ThrottleBar(obdLive.throttlePct, Modifier.height(minOf(150.dp, areaHeight - 8.dp)))
                         Spacer(Modifier.width(16.dp))
                     }
-                    Column {
+                    val speedNumber: @Composable () -> Unit = {
                         BasicText(
                             DashModel.speedText(r.speed),
                             style = digits(speedSp, FontWeight.W600).copy(
@@ -343,10 +344,25 @@ fun DashScreen(
                                 },
                             ),
                         )
+                    }
+                    val kmhAndGear: @Composable () -> Unit = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             BasicText("km/h", style = JancarType.tileLabel.copy(color = c.muted))
                             Spacer(Modifier.width(18.dp))
                             GearBadge(gear, gearHint, stage)
+                        }
+                    }
+                    // Sem altura para os dois empilhados (Extra com faixa de aviso/SHIFT): "km/h" e marcha ao lado do número.
+                    if (speedArea.gearBeside) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            speedNumber()
+                            Spacer(Modifier.width(12.dp))
+                            kmhAndGear()
+                        }
+                    } else {
+                        Column {
+                            speedNumber()
+                            kmhAndGear()
                         }
                     }
                 }

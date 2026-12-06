@@ -7,7 +7,7 @@ import com.rocha.jancarlauncher.ui.home.ThemePreset
 import kotlinx.coroutines.runBlocking
 
 /**
- * Só debug: troca o tema sem abrir a galeria (para fotografar os 10 pacotes).
+ * Só debug: troca o tema sem abrir a galeria (para fotografar os 6 pacotes).
  * `adb shell am start -n com.rocha.jancarlauncher/.ThemeSetActivity --es preset Grade` (nome do HomeLayout: aplica o
  * pacote inteiro, Home + variações). `--es layout Grade` troca só o Home; `--es style drawer=Grade` só uma variação
  * (chaves: welcome, drawer, alert, shift, empty, light_dash). `--es size Normal|Grande|Extra` troca o Tamanho da interface.

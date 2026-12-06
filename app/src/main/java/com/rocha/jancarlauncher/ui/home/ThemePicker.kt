@@ -48,7 +48,7 @@ import com.rocha.jancarlauncher.ui.theme.JancarType
 import com.rocha.jancarlauncher.ui.theme.ScreenStyles
 
 /**
- * Galeria "Escolher tema": abre segurando o botão de tema da Home ou pelo painel de brilho. São 10 **pacotes** prontos
+ * Galeria "Escolher tema": abre segurando o botão de tema da Home ou pelo painel de brilho. São 6 **pacotes** prontos
  * (pedido do dono, 2026-12-05: "no máximo 10 combinações pré-setadas, não quero ficar mudando cada tela"): cada um traz o
  * Home e as variações de Boas-vindas, Gaveta, Painel combinando. Miniatura = a foto do carro com o esquema do Home por
  * cima; toque aplica tudo na hora e fica salvo.
