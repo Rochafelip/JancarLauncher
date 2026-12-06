@@ -223,3 +223,13 @@ Pedido do dono: "desenho de quanto estou acelerando, estilo Gran Turismo" e Pain
 - **Sensores ao vivo** (1.14.0, `Screen.ObdSensors`, OBD Cliente › "Ver todos os sensores ao vivo"): `PidCatalog` com 40 PIDs padrão; no Fox o carro respondeu 30 de 30.
 - Prévia: `DashPreviewActivity --ez obd true [--ei throttle N | --ez nothrottle true] [--es size Normal|Grande|Extra] [--ei top 66]`.
 - Conferido no emulador (escuro/claro, Normal/Grande/Extra, com e sem pedal). **Não testado no carro**: o pedal dentro do ciclo do OBD atrasa o giro? A barra chega a 100% no fundo? No Extra a linha "km/h" e a marcha ficam cortadas (a velocidade gigante já estourava antes).
+
+## Seis temas (2026-12-06, 1.16.0)
+
+Pedido do dono: "vamos diminuir pra 6 temas" e "quero que todos os temas estejam funcionando". **Substitui** a lista de 10 pacotes acima (e as menções a 12/10 temas mais acima): ficam **A Atual, B Dock, D Tocando, E Central, F Carro, G Grade** (escolha delegada ao assistente, pela diferença de estrutura, não por uso). Saíram C Coluna, I Widgets, K Pílulas e L Vitrine e, por ficarem sem uso, a Gaveta "Por grupos" e "Pílulas sobre o carro". Spec `docs/superpowers/specs/2026-12-06-seis-temas-design.md`, plano `docs/superpowers/plans/2026-12-06-seis-temas-plan.md`.
+
+- **Migração**: `HomeLayout.removedTarget(nome)` leva um tema salvo removido ao parecido (Coluna→Dock, Widgets→Grade, Pílulas→Atual, Vitrine→Central; Trilho e Oito→Atual) e `fromName` usa isso; o `AppRoot` regrava o pacote inteiro (Home + 6 estilos) na abertura. Nome de estilo de Gaveta desconhecido cai em "Atual" (`ScreenStyles.fromPrefs`).
+- **Galeria**: 6 cartões, 2 fileiras de 3; a miniatura ocupa a altura que sobra.
+- **Altura curta (Tamanho Extra, < 450 dp de altura útil)**: os arranjos A e F e a Gaveta "Atual" têm versão compacta (`BoxWithConstraints`, `TIGHT_HEIGHT`); a Gaveta "Grade" encolhe ícone e margem abaixo de 900 dp de largura; o Painel faz velocidade e giro acompanharem a altura da faixa do meio (a faixa de aviso/SHIFT cobria o número e o "km/h") e esconde o gráfico do acelerador sem folga. A data do relógio usa a cor principal a 75% com sombra (o cinza sumia sobre a foto).
+- **Debug**: `ThemeSetActivity --es size Normal|Grande|Extra` troca o Tamanho da interface do app real.
+- Conferido no emulador (JancarCentral32) e **não na central**; o que ficou sem conferir está em `docs/superpowers/ledger.md` ("Seis temas").
