@@ -159,3 +159,4 @@ Corrigido: Painel no Extra em cartões (Tocando e Carro claros) — o "62" era c
 Sem sobreposição: Home clara nos 6 temas. Ainda justo: Dock Normal, data ~10 px do cartão do player; Atual Extra, chips ~10 px dos blocos; Grade Extra, relógio ~10 px do cartão.
 Baixo contraste (não é folga, não mexido): Gaveta clara em grade — legendas "APP/SISTEMA" quase invisíveis e blocos sem borda; número do giro em vermelho claro (piscando) sobre cartão branco.
 **Não conferido:** Gaveta clara nos outros 4 temas e em Grande; central real.
+Gaveta clara (2026-12-06): borda dos blocos 8% → 22% e legenda "APP/SISTEMA" na cor `muted` (só na Gaveta, só no claro; `OnPhotoSurfaces` e a Home não mudaram). Conferido no emulador (Atual Grande/Extra, Tocando Extra). Apps não instalados continuam a 40–50% de opacidade, de propósito; o emulador não tem nenhum instalado, então a captura parece mais pálida que a central.

@@ -36,6 +36,9 @@ import com.rocha.jancarlauncher.ui.components.PhotoBackdrop
 import com.rocha.jancarlauncher.ui.components.Pressable
 import com.rocha.jancarlauncher.ui.icons.JIcons
 import com.rocha.jancarlauncher.ui.theme.JTheme
+import com.rocha.jancarlauncher.ui.theme.LocalJancarColors
+import com.rocha.jancarlauncher.ui.theme.isLight
+import androidx.compose.ui.graphics.Color
 import com.rocha.jancarlauncher.ui.theme.JancarType
 import com.rocha.jancarlauncher.ui.theme.screenStyles
 import com.rocha.jancarlauncher.ui.theme.ScreenStyles
@@ -84,9 +87,15 @@ fun DrawerScreen(
     Box(Modifier.fillMaxSize().background(c.bg)) {
         PhotoBackdrop(dim = 0.84f)
         OnPhotoSurfaces {
-            when (style) {
-                ScreenStyles.Drawer.Atual -> DrawerAtual(items, installed, onBack)
-                ScreenStyles.Drawer.Grade -> DrawerGrade(items, installed, onBack)
+            // Tema claro: o véu da foto (84%) e os blocos (84%) são quase da mesma cor; borda mais forte e legenda mais escura
+            // para os blocos e o "APP/SISTEMA" não sumirem (2026-12-06).
+            val base = JTheme.colors
+            val colors = if (base.isLight) base.copy(surfaceBorder = Color(16 / 255f, 18 / 255f, 22 / 255f, 0.22f), faint = base.muted) else base
+            androidx.compose.runtime.CompositionLocalProvider(LocalJancarColors provides colors) {
+                when (style) {
+                    ScreenStyles.Drawer.Atual -> DrawerAtual(items, installed, onBack)
+                    ScreenStyles.Drawer.Grade -> DrawerGrade(items, installed, onBack)
+                }
             }
         }
     }
