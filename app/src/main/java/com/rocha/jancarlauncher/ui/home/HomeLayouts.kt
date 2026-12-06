@@ -315,13 +315,15 @@ private val TIGHT_HEIGHT = 450.dp
 
 /** B · dock embaixo: os 4 apps e os atalhos numa barra só; o meio da tela fica livre para o carro. */
 @Composable
-private fun BoxScope.LayoutDock(p: HomeParts) {
+private fun LayoutDock(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    // Extra (altura útil < 450 dp): relógio menor e margens curtas; sem isso o cartão do player encostava no dock (2026-12-06).
+    val tight = maxHeight < TIGHT_HEIGHT
     Row(
-        Modifier.fillMaxWidth().align(Alignment.TopStart).padding(start = 48.dp, end = 48.dp, top = 30.dp),
+        Modifier.fillMaxWidth().align(Alignment.TopStart).padding(start = 48.dp, end = 48.dp, top = if (tight) 12.dp else 30.dp),
         verticalAlignment = Alignment.Top,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.weight(1f)) {
-            p.Clock(timeSize = 72)
+            p.Clock(timeSize = if (tight) 56 else 72)
             p.Player(card = true, modifier = Modifier.widthIn(max = 560.dp))
         }
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -329,7 +331,7 @@ private fun BoxScope.LayoutDock(p: HomeParts) {
             p.TopButtons(size = 56.dp, iconSize = 22.dp)
         }
     }
-    Bar(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 22.dp)) {
+    Bar(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = if (tight) 10.dp else 22.dp)) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             p.apps.forEach { DockButton(it, Modifier.weight(1f)) }
             Divider()
@@ -492,7 +494,8 @@ private fun LayoutCarro(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSize(
     val tight = maxHeight < TIGHT_HEIGHT // Extra: relógio e blocos menores, margens curtas (2026-12-06)
     Column(Modifier.fillMaxSize().padding(start = 48.dp, end = 48.dp, top = if (tight) 10.dp else 20.dp, bottom = if (tight) 10.dp else 20.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            // end = 14: sem folga o cartão do player encostava no cartão do carro no Extra (2026-12-06).
+            Column(Modifier.weight(1f).padding(end = 14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 p.Clock(timeSize = if (tight) 56 else 72)
                 // 500dp: o Cartão fica numa linha só (abaixo de 480 ele empilha e não cabe nos ~534dp da central).
                 p.Player(card = true, modifier = Modifier.widthIn(max = 500.dp))

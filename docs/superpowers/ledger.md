@@ -138,3 +138,10 @@ Chip "Ajustes" abre os ajustes do launcher (3 grupos: Aparência, Carro, Sistema
 Conferido no emulador `JancarCentral32`: 6 temas em Grande e Extra (topo agrupado, "Apagar tela" dentro da tela), Ajustes com os 3 grupos, Ajustes › Escolher tema → galeria, chave inglesa → OBD (voltar → Home), 4 abas a Extra (prévia).
 Corrigido no caminho: o primeiro espaçamento entre grupos (22 dp) empurrava "Apagar tela" para fora no arranjo de topo largo; agora 5 dp dentro e 13 dp entre grupos (soma igual à de antes). Abas do OBD com padding menor para caberem a Extra.
 **Não conferido:** D-pad nas abas e na galeria; tema claro nas telas novas; Ajustes › Sistema › "Ajustes do Android" abrindo a tela do Android na central; leitura ao vivo na aba Sensores com adaptador real (parada ao trocar de aba só por leitura do código); nada na central real. `ThemeSetActivity --es size Extra` não trocou o tamanho do app real neste teste (a prévia com `--es size` funciona).
+
+## Varredura de folgas dos temas (2026-12-06)
+Pedido do dono depois de apontar o cartão do Grade encostando no bloco "Auto": conferir nos outros temas. Atual, Dock, Tocando, Central e Carro em Normal/Grande/Extra × sem mídia/título longo (escuro, `--ei top 66`) e os 6 em Grande claro com título longo.
+Corrigido: Grade (cartão com largura fixa de 420 dp encostava no bloco no Grande e entrava nele no Extra → largura = o que sobra, máx. 420); Carro no Extra (cartão do player colado no cartão do carro → 14 dp de folga); Dock no Extra (cartão a ~7 px do dock → relógio 56, margens curtas abaixo de 450 dp).
+Sem problema visto: Atual (6 casos), Tocando (cartão a ≥ 19 px dos atalhos redondos), Central, os 6 em claro.
+Ainda justo (sem sobreposição): Carro no Extra, cartão do player ~5 px acima da fileira de chips; Tocando no Extra, cartão ~10 px acima dos blocos. Medido a olho nas capturas, não por pixel.
+**Não conferido:** estados com rádio e música com capa; Normal em claro; Painel e Gaveta com este mesmo critério de folga.
