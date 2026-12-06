@@ -145,3 +145,10 @@ Corrigido: Grade (cartão com largura fixa de 420 dp encostava no bloco no Grand
 Sem problema visto: Atual (6 casos), Tocando (cartão a ≥ 19 px dos atalhos redondos), Central, os 6 em claro.
 Ainda justo (sem sobreposição): Carro no Extra, cartão do player ~5 px acima da fileira de chips; Tocando no Extra, cartão ~10 px acima dos blocos. Medido a olho nas capturas, não por pixel.
 **Não conferido:** estados com rádio e música com capa; Normal em claro; Painel e Gaveta com este mesmo critério de folga.
+
+## Varredura de folgas: Painel e Gaveta (2026-12-06)
+Painel com dados falsos (`DashPreviewActivity --ez moving true --ez obd true --ei top 66`) nos 6 temas × Normal/Grande/Extra; Gaveta nos 6 temas em Grande (emulador).
+Corrigido: Painel no Extra (Atual, Dock, Grade) com a faixa "PORTA ABERTA" — o rótulo "rpm" ficava cortado pela faixa; o número do giro agora encolhe até 40 sp (antes 56).
+Sem problema visto: Gaveta (2 estilos: grade em Atual/Dock, lista nos outros); Painel nos demais casos.
+Anotado, não mexido: Gaveta em lista corta "Música BT" ("Música...") e as legendas "NÃO INST..." — no emulador nenhum app está instalado, na central real a legenda é curta; Dock: o texto "Chamadas" fica a ~3 px da borda do botão no Grande (conferir).
+**Não conferido:** Gaveta em Normal/Extra e claro; Painel claro; central real.
