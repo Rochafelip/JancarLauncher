@@ -10,6 +10,8 @@ class LaunchController(
 ) {
     fun open(target: AppTarget): LaunchResult = launcher.launch(target)
 
+    fun openUrl(url: String): LaunchResult = launcher.openUrl(url)
+
     fun openAuto(userOverride: Projection? = null): LaunchResult {
         val projection = ProjectionChooser.choose(
             ProjectionInput(bondedPhones(), usbPhoneAttached(), userOverride),

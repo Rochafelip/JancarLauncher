@@ -57,6 +57,7 @@ private fun DrawerIcon.vector(): ImageVector = when (this) {
     DrawerIcon.Scrcpy -> JIcons.Scrcpy
     DrawerIcon.Obd -> JIcons.Obd
     DrawerIcon.Games -> JIcons.Games
+    DrawerIcon.Web -> JIcons.Lightning
 }
 
 /** Um app da gaveta pronto para desenhar: ícone, nome, etiqueta e se está instalado. */
@@ -79,7 +80,7 @@ fun DrawerScreen(
     val c = JTheme.colors
     // Recalculado cada vez que a gaveta abre (apps podem ter sido instalados/desativados).
     val availability = remember(gateway) { DrawerCatalog.entries.associate { it.id to DrawerCatalog.isAvailable(it, gateway) } }
-    val installed = availability.values.count { it }
+    val installed = DrawerCatalog.installedCount(gateway)
     val items = DrawerCatalog.entries.map { e -> DrawerItem(e, availability.getValue(e.id)) { actions.openDrawerEntry(DrawerCatalog.resolved(e, gateway)) } }
     // Versão escolhida na galeria (aba Gaveta).
     val style = screenStyles().drawer
@@ -152,7 +153,7 @@ private fun DrawerGrade(items: List<DrawerItem>, installed: Int, onBack: () -> U
     // Largura útil < 900dp (Tamanho Extra): menos margem e ícone menor, para o nome do app caber (antes virava "Ne...").
     val tightW = maxWidth < 900.dp
     Column(Modifier.fillMaxSize().padding(start = 40.dp, end = 40.dp, top = 22.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Header("Todos os apps", "$installed de ${items.size} instalados", onBack)
+        Header("Todos os apps", "$installed de ${DrawerCatalog.appCount} instalados", onBack)
         items.chunked(4).forEach { row ->
             Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 row.forEach { item ->

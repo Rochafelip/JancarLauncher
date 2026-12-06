@@ -28,9 +28,42 @@ class AppLauncherTest {
             if (launchIntentAvailable) packages += pkg
             return launchIntentAvailable
         }
+        val views = mutableListOf<Pair<String, String?>>()
+        override fun startView(url: String, pkg: String?) {
+            throwOnStart?.let { throw it }
+            views += url to pkg
+        }
     }
 
     private val radio = AppTarget("radio", "Rádio", Kind.System, "com.jancar.radio", "com.jancar.radio.activity.RadioMainActivity")
+
+    @Test fun openUrl_prefersChromium_overLightning() {
+        val starter = FakeStarter()
+        val gateway = FakeGateway(installed = setOf("acr.browser.lightning", "org.chromium.chrome"))
+        assertEquals(LaunchResult.Started, AppLauncher(gateway, starter).openUrl("https://nfsu2.xyz/"))
+        assertEquals(listOf("https://nfsu2.xyz/" to "org.chromium.chrome"), starter.views)
+    }
+
+    @Test fun openUrl_fallsBackToLightning_thenToTheSystemChoice() {
+        val s1 = FakeStarter()
+        AppLauncher(FakeGateway(installed = setOf("acr.browser.lightning")), s1).openUrl("https://nfsu2.xyz/")
+        assertEquals(listOf("https://nfsu2.xyz/" to "acr.browser.lightning"), s1.views)
+        val s2 = FakeStarter()
+        AppLauncher(FakeGateway(), s2).openUrl("https://nfsu2.xyz/")
+        assertEquals(listOf("https://nfsu2.xyz/" to null), s2.views)
+    }
+
+    @Test fun openUrl_skipsDisabledBrowser() {
+        val starter = FakeStarter()
+        val gateway = FakeGateway(installed = setOf("org.chromium.chrome", "acr.browser.lightning"), disabled = setOf("org.chromium.chrome"))
+        AppLauncher(gateway, starter).openUrl("https://nfsu2.xyz/")
+        assertEquals("acr.browser.lightning", starter.views.single().second)
+    }
+
+    @Test fun openUrl_failure_isReturned_notThrown() {
+        val result = AppLauncher(FakeGateway(), FakeStarter(throwOnStart = IllegalStateException("x"))).openUrl("https://nfsu2.xyz/")
+        assertTrue(result is LaunchResult.Failed)
+    }
 
     @Test fun installedTarget_startsExplicitComponent() {
         val starter = FakeStarter()

@@ -34,6 +34,12 @@ class ContextActivityStarter(private val context: Context) : ActivityStarter {
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         return true
     }
+
+    override fun startView(url: String, pkg: String?) {
+        val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (pkg != null) intent.setPackage(pkg)
+        context.startActivity(intent)
+    }
 }
 
 /**

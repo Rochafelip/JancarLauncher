@@ -22,6 +22,11 @@ class UiActions(
 
     fun openAuto() = report(controller.openAuto(), autoLabel)
 
+    /** Abre um link no navegador (Chromium/Lightning). Falha vira toast curto. */
+    fun openUrl(url: String, name: String) {
+        if (controller.openUrl(url) !is LaunchResult.Started) toast("Não foi possível abrir $name")
+    }
+
     fun openSettings(action: String) {
         if (!settings.open(action)) toast("Não foi possível abrir os ajustes")
     }
@@ -29,6 +34,7 @@ class UiActions(
     fun openDrawerEntry(entry: DrawerEntry) {
         when {
             entry.settingsAction != null -> openSettings(entry.settingsAction)
+            entry.url != null -> openUrl(entry.url, entry.name)
             entry.target != null -> open(entry.target)
             else -> report(LaunchResult.NotConfigured, AppTarget.unconfigured(entry.id, entry.name, entry.tag))
         }
