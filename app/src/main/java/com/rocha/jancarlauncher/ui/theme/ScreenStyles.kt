@@ -32,8 +32,6 @@ object ScreenStyles {
     enum class Drawer(override val label: String, override val preview: List<Block>) : Choice {
         Atual("Atual", (0 until 12).map { i -> b(.06 + (i % 6) * .148, .22 + (i / 6) * .24, .13, .20) }),
         Grade("Grade grande", (0 until 12).map { i -> b(.04 + (i % 4) * .235, .16 + (i / 4) * .27, .22, .24) }),
-        Grupos("Por grupos", (0 until 3).map { i -> b(.04 + i * .315, .16, .29, .78) }),
-        Pilulas("Pílulas sobre o carro", (0 until 12).map { i -> b(.04 + (i % 4) * .235, .56 + (i / 4) * .14, .21, .10) }),
     }
 
     /** Aviso do Painel (porta aberta, reserva): faixa de ponta a ponta ou cartão no meio. */

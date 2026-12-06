@@ -17,10 +17,15 @@ class ScreenStylesTest {
     }
 
     @Test fun savedValues_andUnknownFallsBack() {
-        val s = ScreenStyles.fromPrefs(mapOf("drawer" to "Grupos", "shift" to "Barra", "welcome" to "Removido"))
-        assertEquals(ScreenStyles.Drawer.Grupos, s.drawer)
+        val s = ScreenStyles.fromPrefs(mapOf("drawer" to "Grade", "shift" to "Barra", "welcome" to "Removido"))
+        assertEquals(ScreenStyles.Drawer.Grade, s.drawer)
         assertEquals(ScreenStyles.Shift.Barra, s.shift)
         assertEquals(ScreenStyles.Welcome.Centro, s.welcome)
+    }
+
+    @Test fun droppedDrawerStyles_fallBackToDefault() {
+        assertEquals(ScreenStyles.Drawer.Atual, ScreenStyles.fromPrefs(mapOf("drawer" to "Grupos")).drawer)
+        assertEquals(ScreenStyles.Drawer.Atual, ScreenStyles.fromPrefs(mapOf("drawer" to "Pilulas")).drawer)
     }
 
     @Test fun everyScreenHasAKey_andPreviewsFitTheThumbnail() {
