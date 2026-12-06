@@ -19,10 +19,10 @@ class DrawerCatalogTest {
 
     private fun entry(id: String) = DrawerCatalog.entries.first { it.id == id }
 
-    @Test fun hasThirteenEntries_inPreviewOrder() {
+    @Test fun hasFourteenEntries_inPreviewOrder() {
         // Vídeo veio da Home (o bloco virou Chamadas) e fica ao lado da Galeria.
         assertEquals(
-            listOf("VLC", "NewPipe", "F-Droid", "Lightning", "Galeria", "Vídeo", "Arquivos", "Música BT", "EQ", "Veículo", "Scrcpy", "OBD-II", "Jogos"),
+            listOf("VLC", "NewPipe", "F-Droid", "Lightning", "Galeria", "Vídeo", "Arquivos", "Música BT", "EQ", "Veículo", "Scrcpy", "OBD-II", "Jogos", "NFSU2"),
             DrawerCatalog.entries.map { it.name },
         )
     }
@@ -34,7 +34,12 @@ class DrawerCatalogTest {
         assertTrue(system.all { entry(it).tag == Kind.System })
     }
 
-    @Test fun idsAreUnique() = assertEquals(13, DrawerCatalog.entries.map { it.id }.toSet().size)
+    @Test fun nfsu2_opensTheSiteInTheBrowser_andIsAlwaysAvailable() {
+        assertEquals("https://nfsu2.xyz/", entry("nfsu2").url)
+        assertTrue(DrawerCatalog.isAvailable(entry("nfsu2"), FakeGateway()))
+    }
+
+    @Test fun idsAreUnique() = assertEquals(14, DrawerCatalog.entries.map { it.id }.toSet().size)
 
     @Test fun videoEntry_opensJancarVideo() = assertEquals(AppTargets.VIDEO, entry("video").target)
 

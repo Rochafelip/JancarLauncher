@@ -5,7 +5,7 @@ import com.rocha.jancarlauncher.launch.AppTargets
 import com.rocha.jancarlauncher.launch.Kind
 import com.rocha.jancarlauncher.launch.PackageGateway
 
-enum class DrawerIcon { Vlc, NewPipe, FDroid, Lightning, Gallery, Video, Folder, BtMusic, Eq, Vehicle, Scrcpy, Obd, Games }
+enum class DrawerIcon { Vlc, NewPipe, FDroid, Lightning, Gallery, Video, Folder, BtMusic, Eq, Vehicle, Scrcpy, Obd, Games, Web }
 
 /**
  * Um item da gaveta. Exatamente um destes: [target] (app), [settingsAction] (tela de Settings) ou nenhum
@@ -18,6 +18,8 @@ data class DrawerEntry(
     val icon: DrawerIcon,
     val target: AppTarget? = null,
     val settingsAction: String? = null,
+    /** Link aberto no navegador (item de site). Sempre disponível: o sistema escolhe o navegador se nenhum preferido existir. */
+    val url: String? = null,
     /** Outros pacotes do mesmo app (ex.: o RetroArch de 32 bits tem outro nome); vale o primeiro instalado. */
     val altPkgs: List<String> = emptyList(),
 )
@@ -42,13 +44,15 @@ object DrawerCatalog {
         DrawerEntry("obd", "OBD-II", Kind.App, DrawerIcon.Obd, AppTargets.OBD),
         // Jogos retrô: só abre o RetroArch (instalado por fora, jogos no pendrive).
         DrawerEntry("retroarch", "Jogos", Kind.App, DrawerIcon.Games, app("retroarch", "Jogos", "com.retroarch"), altPkgs = listOf("com.retroarch.ra32", "com.retroarch.aarch64")),
+        // Site de jogo aberto no navegador (atalho pedido em 2026-12-06).
+        DrawerEntry("nfsu2", "NFSU2", Kind.App, DrawerIcon.Web, url = "https://nfsu2.xyz/"),
     )
 
     /** Pacotes que valem para o item: o principal e os alternativos. */
     private fun packages(entry: DrawerEntry): List<String> = listOfNotNull(entry.target?.pkg) + entry.altPkgs
 
     fun isAvailable(entry: DrawerEntry, gateway: PackageGateway): Boolean {
-        if (entry.settingsAction != null) return true
+        if (entry.settingsAction != null || entry.url != null) return true
         return packages(entry).any { gateway.isInstalled(it) && gateway.isEnabled(it) }
     }
 
@@ -59,7 +63,11 @@ object DrawerCatalog {
         return if (pkg == target.pkg) entry else entry.copy(target = target.copy(pkg = pkg))
     }
 
-    fun installedCount(gateway: PackageGateway): Int = entries.count { isAvailable(it, gateway) }
+    /** Só apps: atalhos de site (sempre disponíveis) não contam como "instalados". */
+    fun installedCount(gateway: PackageGateway): Int = entries.count { it.url == null && isAvailable(it, gateway) }
+
+    /** Quantos itens são apps (para "N de M instalados"). */
+    val appCount: Int get() = entries.count { it.url == null }
 
     fun installedLabel(count: Int): String = if (count == 1) "1 app instalado" else "$count apps instalados"
 }

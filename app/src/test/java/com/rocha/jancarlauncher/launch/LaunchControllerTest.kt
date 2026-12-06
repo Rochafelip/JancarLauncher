@@ -8,6 +8,7 @@ class LaunchControllerTest {
         val components = mutableListOf<Pair<String, String>>()
         override fun startComponent(pkg: String, activityClass: String) { components += pkg to activityClass }
         override fun startLaunchIntentFor(pkg: String) = true
+        override fun startView(url: String, pkg: String?) {}
     }
 
     private val allInstalled = object : PackageGateway {

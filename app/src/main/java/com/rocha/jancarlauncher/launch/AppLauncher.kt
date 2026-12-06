@@ -19,6 +19,9 @@ interface ActivityStarter {
 
     /** Abre a activity de lançamento do pacote; false se o pacote não tem uma. */
     fun startLaunchIntentFor(pkg: String): Boolean
+
+    /** Abre [url] (ACTION_VIEW) no navegador [pkg]; [pkg] nulo = o que o sistema escolher. Pode lançar. */
+    fun startView(url: String, pkg: String?)
 }
 
 /**
@@ -42,4 +45,18 @@ class AppLauncher(private val gateway: PackageGateway, private val starter: Acti
             LaunchResult.Failed(e)
         }
     }
+
+    /** Abre [url] no primeiro navegador de [browsers] instalado e ativo; sem nenhum, o sistema escolhe. */
+    fun openUrl(url: String, browsers: List<String> = PREFERRED_BROWSERS): LaunchResult {
+        val pkg = browsers.firstOrNull { gateway.isInstalled(it) && gateway.isEnabled(it) }
+        return try {
+            starter.startView(url, pkg)
+            LaunchResult.Started
+        } catch (e: RuntimeException) {
+            LaunchResult.Failed(e)
+        }
+    }
 }
+
+/** Navegadores preferidos para abrir links, em ordem: Chromium/Chrome primeiro, depois o Lightning da central. */
+val PREFERRED_BROWSERS = listOf("org.chromium.chrome", "com.android.chrome", "acr.browser.lightning")
