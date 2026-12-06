@@ -27,12 +27,6 @@ class BatteryRuleTest {
         assertNull(r.update(13.3f, 800f, 53_000L))
     }
 
-    @Test fun highWithEngineRunning_for20s_isHighVoltage() {
-        val r = BatteryRule()
-        r.feed(0, 30, 14.0f, 800f)
-        assertEquals(BatteryAlert.HighVoltage, r.feed(31, 51, 15.2f, 800f))
-    }
-
     @Test fun lowWithEngineOff_for20s_isWeak() {
         val r = BatteryRule()
         assertNull(r.feed(0, 19, 12.0f, 0f))

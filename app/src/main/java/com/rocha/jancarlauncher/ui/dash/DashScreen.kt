@@ -658,7 +658,6 @@ private fun AlertBanner(alerts: List<DashModel.Alert>, r: DashModel.Reading, hea
         DashModel.Alert.LowFuel -> Triple(JIcons.Fuel, "COMBUSTÍVEL NA RESERVA", "${DashModel.valueText(r.fuelLiters)} L no tanque")
         DashModel.Alert.Overheat -> Triple(JIcons.Thermometer, "MOTOR ESQUENTANDO", coolantText(health))
         DashModel.Alert.BatteryNotCharging -> Triple(JIcons.Battery, "BATERIA NÃO CARREGA", "${voltText(health)} com o motor ligado")
-        DashModel.Alert.BatteryHigh -> Triple(JIcons.Battery, "TENSÃO ALTA", voltText(health))
         DashModel.Alert.BatteryWeak -> Triple(JIcons.Battery, "BATERIA FRACA", voltText(health))
     }
     val bg = if (alert.red) ZoneRed else ZoneWarn
@@ -762,7 +761,6 @@ private fun AlertCard(alerts: List<DashModel.Alert>, r: DashModel.Reading, healt
         DashModel.Alert.Shift -> Triple(JIcons.Gauge, "SHIFT", "")
         DashModel.Alert.Overheat -> Triple(JIcons.Thermometer, "MOTOR QUENTE", coolantText(health))
         DashModel.Alert.BatteryNotCharging -> Triple(JIcons.Battery, "SEM CARGA", voltText(health))
-        DashModel.Alert.BatteryHigh -> Triple(JIcons.Battery, "TENSÃO ALTA", voltText(health))
         DashModel.Alert.BatteryWeak -> Triple(JIcons.Battery, "BATERIA FRACA", voltText(health))
     }
     val tone = if (alert.red) ZoneRed else ZoneWarn

@@ -238,7 +238,7 @@ object DashModel {
 
     /** Avisos do Painel; a faixa só aparece quando há algum. [red] = grave (vermelho), senão âmbar. */
     enum class Alert(val red: Boolean) {
-        Shift(true), Overheat(true), BatteryNotCharging(true), BatteryHigh(true), DoorOpen(true), LowFuel(false), BatteryWeak(false),
+        Shift(true), Overheat(true), BatteryNotCharging(true), DoorOpen(true), LowFuel(false), BatteryWeak(false),
     }
 
     /**
@@ -275,7 +275,6 @@ object DashModel {
         if (health.overheat) add(Alert.Overheat)
         when (health.battery) {
             BatteryAlert.NotCharging -> add(Alert.BatteryNotCharging)
-            BatteryAlert.HighVoltage -> add(Alert.BatteryHigh)
             else -> {}
         }
         if (r.doors.anyOpen && r.speed != null && r.speed >= DOOR_ALERT_KMH) add(Alert.DoorOpen)

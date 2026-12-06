@@ -372,6 +372,6 @@ class DashModelTest {
         )
         val weak = DashModel.alerts(reading(speed = 0f, fuel = 5f), daily, DashModel.Health(battery = com.rocha.jancarlauncher.obd.BatteryAlert.Weak))
         assertEquals(listOf(DashModel.Alert.LowFuel, DashModel.Alert.BatteryWeak), weak)
-        assertTrue(DashModel.Alert.Overheat.red && DashModel.Alert.BatteryHigh.red && !DashModel.Alert.BatteryWeak.red)
+        assertTrue(DashModel.Alert.Overheat.red && DashModel.Alert.BatteryNotCharging.red && !DashModel.Alert.BatteryWeak.red)
     }
 }

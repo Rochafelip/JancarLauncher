@@ -64,13 +64,13 @@ class DashPreviewActivity : ComponentActivity() {
         val obd = intent.getBooleanExtra("obd", false)
         // Aviso de velocidade: o alarme do app ouve a velocidade da prévia (só enquanto ela está aberta).
         (application as JancarApp).speedAlarm.debugSpeed = if (moving) 62f else 0f
-        // Avisos de saúde pelo OBD: --ez hot true (água 112 °C) / --es battery NotCharging|HighVoltage|Weak.
+        // Avisos de saúde pelo OBD: --ez hot true (água 112 °C) / --es battery NotCharging|Weak.
         val battery = intent.getStringExtra("battery")?.let { b -> BatteryAlert.entries.firstOrNull { it.name == b } }
         val health = DashModel.Health(
             battery = battery,
             overheat = intent.getBooleanExtra("hot", false),
             coolantC = 112f,
-            batteryV = when (battery) { BatteryAlert.HighVoltage -> 15.2f; BatteryAlert.Weak -> 12.0f; else -> 12.4f },
+            batteryV = when (battery) { BatteryAlert.Weak -> 12.0f; else -> 12.4f },
         )
         if (intent.getBooleanExtra("demo", false)) {
             setContent { JancarTheme(dark = !light) { DemoDash(mode) { finish() } } }
