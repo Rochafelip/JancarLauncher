@@ -316,20 +316,27 @@ fun DashScreen(
             Spacer(Modifier.height(14.dp))
             Box(Modifier.card(cards)) { RpmBar(r.rpm, mode, blink, label = if (shiftOnBar) shiftLabel(gearHint) else null) }
 
+            // A velocidade acompanha a altura que sobra (com faixa de aviso e Tamanho Extra ela encolhe; antes a faixa
+            // cobria o número e o "km/h"). 156 sp quando há folga, como sempre foi.
+            BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+            val areaHeight = maxHeight
+            val speedArea = SpeedArea.of(areaHeight.value, cards)
+            val speedSp = speedArea.speedSp
+            val rpmSp = (areaHeight.value - 34f).coerceIn(56f, 84f).toInt() // 34 = rótulo "rpm"
             Row(
-                Modifier.fillMaxWidth().weight(1f),
+                Modifier.fillMaxSize(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(Modifier.weight(1.4f).card(cards), verticalAlignment = Alignment.CenterVertically) {
                     // Acelerador à esquerda da velocidade, como no HUD do Gran Turismo (some se o carro não informa o pedal).
                     if (hasThrottle) {
-                        ThrottleBar(obdLive.throttlePct, Modifier.height(150.dp))
+                        ThrottleBar(obdLive.throttlePct, Modifier.height(minOf(150.dp, areaHeight - 8.dp)))
                         Spacer(Modifier.width(16.dp))
                     }
-                    Column {
+                    val speedNumber: @Composable () -> Unit = {
                         BasicText(
                             DashModel.speedText(r.speed),
-                            style = digits(156, FontWeight.W600).copy(
+                            style = digits(speedSp, FontWeight.W600).copy(
                                 color = when {
                                     r.speed == null -> c.faint
                                     SpeedAlertRule.over(r.speed, speedLimit) -> p.red
@@ -337,10 +344,25 @@ fun DashScreen(
                                 },
                             ),
                         )
+                    }
+                    val kmhAndGear: @Composable () -> Unit = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             BasicText("km/h", style = JancarType.tileLabel.copy(color = c.muted))
                             Spacer(Modifier.width(18.dp))
                             GearBadge(gear, gearHint, stage)
+                        }
+                    }
+                    // Sem altura para os dois empilhados (Extra com faixa de aviso/SHIFT): "km/h" e marcha ao lado do número.
+                    if (speedArea.gearBeside) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            speedNumber()
+                            Spacer(Modifier.width(12.dp))
+                            kmhAndGear()
+                        }
+                    } else {
+                        Column {
+                            speedNumber()
+                            kmhAndGear()
                         }
                     }
                 }
@@ -363,17 +385,18 @@ fun DashScreen(
                     }
                     BasicText(
                         DashModel.rpmText(r.rpm),
-                        style = digits(84, FontWeight.W500).copy(color = rpmColor),
+                        style = digits(rpmSp, FontWeight.W500).copy(color = rpmColor),
                         modifier = Modifier.blinking(blink),
                     )
                     BasicText("rpm", style = JancarType.tileLabel.copy(color = c.muted))
                     // Últimos 30 s do pé no acelerador (telemetria estilo Gran Turismo).
-                    if (hasThrottle) {
+                    if (hasThrottle && areaHeight > 150.dp) { // sem folga (faixa de aviso + Extra) o gráfico sai
                         Spacer(Modifier.height(10.dp))
                         ThrottleTrace(throttleHistory.points(traceNow), Modifier.fillMaxWidth().weight(1f).heightIn(min = 20.dp, max = 64.dp))
                         BasicText("acelerador · 30 s", style = JancarType.appTag.copy(color = c.faint))
                     }
                 }
+            }
             }
 
             // Faixa de aviso: só existe quando algo acontece.

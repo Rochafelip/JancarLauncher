@@ -7,10 +7,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ThemePresetTest {
-    @Test fun tenPresets_oneHomeEach() {
-        assertEquals(10, ThemePreset.entries.size)
+    @Test fun sixPresets_oneHomeEach() {
+        assertEquals(6, ThemePreset.entries.size)
         assertEquals(HomeLayout.entries.toSet(), ThemePreset.entries.map { it.layout }.toSet())
-        assertEquals(10, ThemePreset.entries.map { it.layout }.distinct().size)
+        assertEquals(6,ThemePreset.entries.map { it.layout }.distinct().size)
     }
 
     @Test fun of_returnsThePresetOfThatHome() {
@@ -29,10 +29,10 @@ class ThemePresetTest {
         assertEquals(ScreenStyles.Set(), ThemePreset.of(HomeLayout.Atual).styles)
         assertEquals(
             ScreenStyles.Set(
-                ScreenStyles.Welcome.Faixa, ScreenStyles.Drawer.Pilulas, ScreenStyles.Alert.Cartao,
-                ScreenStyles.Shift.Barra, ScreenStyles.Empty.Unico, ScreenStyles.LightDash.Foto,
+                ScreenStyles.Welcome.Topo, ScreenStyles.Drawer.Grade, ScreenStyles.Alert.Cartao,
+                ScreenStyles.Shift.Barra, ScreenStyles.Empty.Unico, ScreenStyles.LightDash.Cartoes,
             ),
-            ThemePreset.of(HomeLayout.Pilulas).styles,
+            ThemePreset.of(HomeLayout.Carro).styles,
         )
     }
 

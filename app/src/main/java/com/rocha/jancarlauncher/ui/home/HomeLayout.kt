@@ -12,20 +12,30 @@ package com.rocha.jancarlauncher.ui.home
 enum class HomeLayout(val letter: String, val label: String, val preview: List<Block>) {
     Atual("A", "Atual", listOf(b(.06, .08, .30, .14), b(.60, .08, .34, .10), b(.06, .27, .50, .18), b(.06, .52, .50, .08), b(.06, .66, .88, .24))),
     Dock("B", "Dock", listOf(b(.06, .08, .26, .12), b(.06, .30, .50, .18), b(.64, .08, .30, .09), b(.04, .80, .92, .15))),
-    Coluna("C", "Coluna", listOf(b(0.0, 0.0, .40, 1.0, dark = true), b(.06, .08, .28, .12), b(.06, .30, .28, .40), b(.62, .06, .32, .09), b(.04, .86, .45, .10))),
     Tocando("D", "Tocando", listOf(b(.06, .08, .26, .12), b(.06, .34, .56, .20), b(.06, .72, .88, .18))),
     Central("E", "Central", listOf(b(.35, .06, .30, .16), b(.27, .62, .47, .11), b(.18, .78, .64, .14))),
     Carro("F", "Carro", listOf(b(.06, .08, .28, .13), b(.06, .30, .42, .18), b(.58, .20, .36, .22), b(.06, .72, .88, .18))),
-    Grade("G", "Grade", listOf(b(.04, .74, .34, .16), b(.60, .18, .36, .64), b(.03, .16, .41, .18))),
-    Widgets("I", "Widgets", listOf(b(.04, .14, .92, .22), b(.04, .74, .92, .18))),
-    Pilulas("K", "Pílulas", listOf(b(.04, .08, .30, .14), b(.04, .28, .41, .11), b(.66, .16, .30, .64))),
-    Vitrine("L", "Vitrine", listOf(b(.04, .06, .24, .09), b(.27, .70, .47, .10), b(.26, .82, .48, .12)));
+    Grade("G", "Grade", listOf(b(.04, .74, .34, .16), b(.60, .18, .36, .64), b(.03, .16, .41, .18)));
 
     data class Block(val x: Float, val y: Float, val w: Float, val h: Float, val dark: Boolean = false)
 
     companion object {
-        /** Tema salvo; ausente ou desconhecido = o de sempre (A). */
-        fun fromName(name: String?): HomeLayout = entries.firstOrNull { it.name == name } ?: Atual
+        /**
+         * Tema que substitui um nome salvo que não existe mais (pedido do dono, 2026-12-06: "diminuir pra 6 temas";
+         * Trilho e Oito saíram antes); `null` = o nome é válido, ausente ou desconhecido.
+         */
+        fun removedTarget(name: String?): HomeLayout? = when (name) {
+            "Coluna" -> Dock
+            "Widgets" -> Grade
+            "Pilulas" -> Atual
+            "Vitrine" -> Central
+            "Trilho", "Oito" -> Atual
+            else -> null
+        }
+
+        /** Tema salvo; tema removido = o parecido; ausente ou desconhecido = o de sempre (A). */
+        fun fromName(name: String?): HomeLayout =
+            removedTarget(name) ?: entries.firstOrNull { it.name == name } ?: Atual
     }
 }
 

@@ -5,9 +5,24 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HomeLayoutTest {
-    @Test fun tenThemes_lettersWithoutHandJ() {
-        assertEquals(10, HomeLayout.entries.size)
-        assertEquals("ABCDEFGIKL".map { it.toString() }, HomeLayout.entries.map { it.letter })
+    @Test fun sixThemes_lettersABDEFG() {
+        assertEquals(6, HomeLayout.entries.size)
+        assertEquals("ABDEFG".map { it.toString() }, HomeLayout.entries.map { it.letter })
+    }
+
+    @Test fun removedNames_mapToNearest() {
+        assertEquals(HomeLayout.Dock, HomeLayout.fromName("Coluna"))
+        assertEquals(HomeLayout.Grade, HomeLayout.fromName("Widgets"))
+        assertEquals(HomeLayout.Atual, HomeLayout.fromName("Pilulas"))
+        assertEquals(HomeLayout.Central, HomeLayout.fromName("Vitrine"))
+    }
+
+    @Test fun removedTarget_isNullForValidOrUnknown() {
+        assertEquals(null, HomeLayout.removedTarget("Dock"))
+        assertEquals(null, HomeLayout.removedTarget(null))
+        assertEquals(null, HomeLayout.removedTarget("Qualquer"))
+        assertEquals(HomeLayout.Dock, HomeLayout.removedTarget("Coluna"))
+        assertEquals(HomeLayout.Atual, HomeLayout.removedTarget("Trilho"))
     }
 
     @Test fun removedNames_fallBackToA() {

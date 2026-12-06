@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -37,7 +38,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.rocha.jancarlauncher.R
@@ -48,7 +48,7 @@ import com.rocha.jancarlauncher.ui.theme.JancarType
 import com.rocha.jancarlauncher.ui.theme.ScreenStyles
 
 /**
- * Galeria "Escolher tema": abre segurando o botão de tema da Home ou pelo painel de brilho. São 10 **pacotes** prontos
+ * Galeria "Escolher tema": abre segurando o botão de tema da Home ou pelo painel de brilho. São 6 **pacotes** prontos
  * (pedido do dono, 2026-12-05: "no máximo 10 combinações pré-setadas, não quero ficar mudando cada tela"): cada um traz o
  * Home e as variações de Boas-vindas, Gaveta, Painel combinando. Miniatura = a foto do carro com o esquema do Home por
  * cima; toque aplica tudo na hora e fica salvo.
@@ -83,18 +83,19 @@ fun ThemePicker(
                 }
             }
             Spacer(Modifier.height(18.dp))
-            ThemePreset.entries.chunked(5).forEach { row ->
-                Row(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            // 6 pacotes em 2 fileiras de 3 (2026-12-06): as fileiras dividem a altura que sobra, então a miniatura
+            // cresce ou encolhe com a tela e com o Tamanho da interface, sem estourar.
+            ThemePreset.entries.chunked(3).forEach { row ->
+                Row(Modifier.fillMaxWidth().weight(1f).padding(bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     row.forEach { preset ->
                         ChoiceCard(
                             preset.layout.letter, preset.layout.label,
                             preset.layout.preview.map { ScreenStyles.Block(it.x, it.y, it.w, it.h, it.dark) },
-                            preset == current, true, photo, Modifier.weight(1f), thumb = 96.dp,
+                            preset == current, true, photo, Modifier.weight(1f).fillMaxHeight(),
                         ) { onPick(preset) }
                     }
                 }
             }
-            Spacer(Modifier.weight(1f))
             Row(Modifier.fillMaxWidth()) {
                 BasicText("Tema: ", style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp))
                 BasicText("${current.layout.letter} · ${current.layout.label}", style = JancarType.appTag.copy(color = c.accent, fontSize = 14.sp, fontWeight = FontWeight.W600))
@@ -116,7 +117,6 @@ private fun ChoiceCard(
     ready: Boolean,
     photo: Painter,
     modifier: Modifier,
-    thumb: Dp,
     onClick: () -> Unit,
 ) {
     val c = JTheme.colors
@@ -129,7 +129,7 @@ private fun ChoiceCard(
             .clickable(enabled = ready, role = Role.Button, onClickLabel = "Usar: $label", onClick = onClick)
             .alpha(if (ready) 1f else 0.45f),
     ) {
-        Box(Modifier.fillMaxWidth().height(thumb)) {
+        Box(Modifier.fillMaxWidth().weight(1f)) {
             Image(photo, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             Box(Modifier.fillMaxSize().background(Color(0x730A0B0F)))
             Canvas(Modifier.fillMaxSize()) {

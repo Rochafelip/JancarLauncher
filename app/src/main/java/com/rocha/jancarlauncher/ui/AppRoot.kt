@@ -179,6 +179,15 @@ fun AppRoot(
             settings.applyPreset(preset.layout.name, preset.styleMap())
         }
     }
+    // Tema removido (2026-12-06, "diminuir pra 6 temas"): quem o tinha salvo recebe o pacote inteiro do parecido
+    // (Home + 6 estilos), senão a Home cairia num arranjo com a Gaveta/Boas-vindas de outro pacote. Roda de novo sem
+    // efeito: depois de regravar o nome é válido.
+    LaunchedEffect(Unit) {
+        com.rocha.jancarlauncher.ui.home.HomeLayout.removedTarget(settings.homeLayout.first())?.let {
+            val preset = com.rocha.jancarlauncher.ui.home.ThemePreset.of(it)
+            settings.applyPreset(preset.layout.name, preset.styleMap())
+        }
+    }
     // Brilho: só reaplica o que o usuário escolheu; sem escolha, não mexe no brilho da central.
     LaunchedEffect(Unit) {
         settings.userBrightness.first()?.let {
