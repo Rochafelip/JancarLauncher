@@ -44,20 +44,22 @@ import com.rocha.jancarlauncher.ui.theme.Dimens
 import com.rocha.jancarlauncher.ui.theme.JTheme
 import com.rocha.jancarlauncher.ui.theme.JancarType
 
-/** Abas da tela OBD. */
-enum class ObdTab(val label: String) { Viagens("VIAGENS"), Falhas("FALHAS") }
+/** Abas da tela OBD (uma tela só desde a 1.17.0: antes eram OBD, OBD Cliente e Sensores ao vivo). */
+enum class ObdTab(val label: String) { Conexao("CONEXÃO"), Sensores("SENSORES"), Viagens("VIAGENS"), Falhas("FALHAS") }
 
 /**
- * Diagnóstico pelo OBD (aberta pelo botão de chave inglesa do Painel): viagens anteriores e scanner de falhas.
- * Estilo do Painel: foto escurecida, cartões translúcidos, tema claro/escuro.
+ * Tudo do OBD numa tela (aberta pela chave inglesa da Home e por Ajustes › Carro › OBD): conexão do adaptador, sensores
+ * ao vivo, viagens anteriores e scanner de falhas. Estilo do Painel: foto escurecida, cartões translúcidos.
+ * Cada aba é um composable à parte: só a aberta fica composta (a leitura dos sensores para ao trocar de aba).
  */
 @Composable
 fun ObdScreen(
     onBack: () -> Unit,
+    connectionTab: @Composable () -> Unit,
+    sensorsTab: @Composable () -> Unit,
     tripsTab: @Composable () -> Unit,
     faultsTab: @Composable () -> Unit,
-    initialTab: ObdTab = ObdTab.Falhas,
-    onOpenConnection: () -> Unit = {},
+    initialTab: ObdTab = ObdTab.Conexao,
 ) {
     val c = JTheme.colors
     var tab by rememberSaveable { mutableStateOf(initialTab) }
@@ -66,14 +68,12 @@ fun ObdScreen(
         OnPhotoSurfaces {
             Column(Modifier.fillMaxSize().padding(start = 48.dp, end = 48.dp, top = 28.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    JIconButton(JIcons.Back, "Voltar para o Painel", onBack, size = 52.dp, iconSize = 22.dp)
+                    JIconButton(JIcons.Back, "Voltar", onBack, size = 52.dp, iconSize = 22.dp)
                     Spacer(Modifier.width(16.dp))
                     BasicText("OBD", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
                     Spacer(Modifier.weight(1f))
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         ObdTab.entries.forEach { t -> TabChip(t.label, t == tab) { tab = t } }
-                        // Abre a tela OBD Cliente (escolher/parear o adaptador, sensores, erros).
-                        TabChip("CONEXÃO", false, onOpenConnection)
                     }
                 }
                 Column(
@@ -81,6 +81,8 @@ fun ObdScreen(
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     when (tab) {
+                        ObdTab.Conexao -> connectionTab()
+                        ObdTab.Sensores -> sensorsTab()
                         ObdTab.Viagens -> tripsTab()
                         ObdTab.Falhas -> faultsTab()
                     }
@@ -99,7 +101,7 @@ private fun TabChip(label: String, selected: Boolean, onClick: () -> Unit) {
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(if (selected) c.accent.copy(alpha = 0.25f) else c.surface)
             .clickable(role = Role.Tab, onClick = onClick)
-            .padding(horizontal = 22.dp),
+            .padding(horizontal = 18.dp),
         contentAlignment = Alignment.Center,
     ) {
         BasicText(label, style = JancarType.chip.copy(color = if (selected) c.fg else c.muted, letterSpacing = 1.sp))
@@ -108,7 +110,7 @@ private fun TabChip(label: String, selected: Boolean, onClick: () -> Unit) {
 
 /** Rota da tela OBD: lê do `JancarApp` (OBD, histórico, tabela de códigos). */
 @Composable
-fun ObdRoute(onBack: () -> Unit, onOpenConnection: () -> Unit = {}) {
+fun ObdRoute(onBack: () -> Unit) {
     val app = androidx.compose.ui.platform.LocalContext.current.applicationContext as com.rocha.jancarlauncher.JancarApp
     val live by app.obd.live.collectAsState()
     var scanning by remember { mutableStateOf(false) }
@@ -124,7 +126,8 @@ fun ObdRoute(onBack: () -> Unit, onOpenConnection: () -> Unit = {}) {
     LaunchedEffect(Unit) { history = withContext(Dispatchers.IO) { app.scanHistory.list() } }
     ObdScreen(
         onBack = onBack,
-        onOpenConnection = onOpenConnection,
+        connectionTab = { com.rocha.jancarlauncher.ui.obdclient.ObdConnectionTab() },
+        sensorsTab = { com.rocha.jancarlauncher.ui.obdclient.ObdSensorsTab() },
         tripsTab = { TripsTab(currentTrip, trips, gasCents, ethCents, System.currentTimeMillis()) },
         faultsTab = {
             FaultsTab(

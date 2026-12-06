@@ -45,6 +45,7 @@ class ObdPreviewActivity : ComponentActivity() {
             JancarTheme(dark = !light) {
                 ObdScreen(
                     onBack = { finish() },
+                    connectionTab = {}, sensorsTab = {},
                     tripsTab = { TripsTab(currentTrip, trips, 619, 429, now) },
                     faultsTab = {
                         FaultsTab(

@@ -54,11 +54,11 @@ import com.rocha.jancarlauncher.ui.theme.JTheme
 import com.rocha.jancarlauncher.ui.theme.JancarType
 
 /**
- * Rota da tela OBD Cliente: liga o [ObdClient] e o [AdapterFinder] ao desenho ([ObdClientContent]).
+ * Aba Conexão da tela OBD: liga o [ObdClient] e o [AdapterFinder] ao desenho ([ObdConnectionBody]).
  * Só lê o estado do OBD; o socket é do [ObdClient] (o ELM327 aceita uma conexão só).
  */
 @Composable
-fun ObdClientRoute(onBack: () -> Unit, onOpenFaults: () -> Unit, onOpenSensors: () -> Unit = {}) {
+fun ObdConnectionTab() {
     val context = LocalContext.current
     val app = context.applicationContext as JancarApp
     val live by app.obd.live.collectAsState()
@@ -82,14 +82,13 @@ fun ObdClientRoute(onBack: () -> Unit, onOpenFaults: () -> Unit, onOpenSensors: 
     // Linhas do registro: relidas quando o estado do OBD muda (conectou, caiu, escolheu...).
     val logLines = remember(live.status, live.problem, chosen, finderState.message) { ObdLogLines.recent(app.log.lines()) }
 
-    ObdClientContent(
+    ObdConnectionBody(
         live = live,
         chosenAddress = chosen?.first,
         bonded = bonded,
         finder = finderState,
         canSearch = AdapterChoice.canSearch(live.speedKmh),
         logLines = logLines,
-        onBack = onBack,
         onReconnect = { app.obd.reconnectNow() },
         onForget = { app.obd.forget() },
         onChoose = { app.obd.choose(it.address, it.name) },
@@ -99,56 +98,31 @@ fun ObdClientRoute(onBack: () -> Unit, onOpenFaults: () -> Unit, onOpenSensors: 
             try { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             catch (_: ActivityNotFoundException) { }
         },
-        onOpenFaults = onOpenFaults,
-        onOpenSensors = onOpenSensors,
     )
 }
 
-/** O desenho da tela, sem dependência do app (a prévia de debug o usa com estados falsos). */
+/** O desenho da aba, sem dependência do app (a prévia de debug o usa com estados falsos). */
 @Composable
-fun ObdClientContent(
+fun ObdConnectionBody(
     live: ObdClient.Live,
     chosenAddress: String?,
     bonded: List<Found>,
     finder: AdapterFinder.State,
     canSearch: Boolean,
     logLines: List<String>,
-    onBack: () -> Unit,
     onReconnect: () -> Unit,
     onForget: () -> Unit,
     onChoose: (Found) -> Unit,
     onSearch: () -> Unit,
     onPair: (Found) -> Unit,
     onBluetoothSettings: () -> Unit,
-    onOpenFaults: () -> Unit,
-    onOpenSensors: () -> Unit = {},
 ) {
-    val c = JTheme.colors
-    val connected = live.status == ObdClient.Status.Connected || live.status == ObdClient.Status.NoFuelData
-    Box(Modifier.fillMaxSize().background(c.bg)) {
-        PhotoBackdrop(dim = 0.86f)
-        OnPhotoSurfaces {
-            Column(Modifier.fillMaxSize().padding(start = 48.dp, end = 48.dp, top = 28.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    JIconButton(JIcons.Back, "Voltar", onBack, size = 52.dp, iconSize = 22.dp)
-                    Spacer(Modifier.width(16.dp))
-                    BasicText("OBD Cliente", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
-                }
-                Column(
-                    Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 18.dp, bottom = 28.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    ConnectionCard(live, chosenAddress, bonded, finder, canSearch, onReconnect, onForget, onChoose, onSearch, onPair, onBluetoothSettings)
-                    SensorsCard(live, connected, onOpenSensors)
-                    ErrorsCard(logLines, onOpenFaults)
-                }
-            }
-        }
-    }
+    ConnectionCard(live, chosenAddress, bonded, finder, canSearch, onReconnect, onForget, onChoose, onSearch, onPair, onBluetoothSettings)
+    EventsCard(logLines)
 }
 
 @Composable
-private fun Card(title: String, content: @Composable () -> Unit) {
+internal fun Card(title: String, content: @Composable () -> Unit) {
     val c = JTheme.colors
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(Dimens.RadiusButton)).background(c.surface).padding(20.dp),
@@ -223,7 +197,7 @@ private fun DeviceRow(f: Found, chosen: Boolean, label: String?, onClick: () -> 
 }
 
 @Composable
-private fun SensorsCard(live: ObdClient.Live, connected: Boolean, onOpenSensors: () -> Unit) {
+internal fun SensorsCard(live: ObdClient.Live, connected: Boolean) {
     val c = JTheme.colors
     Card("SENSORES (o que o app usa)") {
         SensorChecklist.rows(live.supported, connected, live.batteryV).forEach { row ->
@@ -238,16 +212,13 @@ private fun SensorsCard(live: ObdClient.Live, connected: Boolean, onOpenSensors:
             }
         }
         BasicText(SensorChecklist.consumptionSummary(live.supported, connected), style = JancarType.body.copy(color = c.muted))
-        Btn("Ver todos os sensores ao vivo", connected, onOpenSensors)
     }
 }
 
 @Composable
-private fun ErrorsCard(logLines: List<String>, onOpenFaults: () -> Unit) {
+private fun EventsCard(logLines: List<String>) {
     val c = JTheme.colors
-    Card("ERROS") {
-        Btn("Ler falhas do carro", true, onOpenFaults)
-        BasicText("ÚLTIMOS EVENTOS DO OBD", style = JancarType.caption.copy(color = c.faint, fontSize = 12.sp))
+    Card("ÚLTIMOS EVENTOS DO OBD") {
         if (logLines.isEmpty()) BasicText("Sem eventos", style = JancarType.body.copy(color = c.muted))
         logLines.forEach { BasicText(it, style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp)) }
     }

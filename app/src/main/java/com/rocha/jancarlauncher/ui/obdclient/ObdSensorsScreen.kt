@@ -43,12 +43,13 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 
 /**
- * Sensores ao vivo (pedido do dono, 2026-12-05: "traga todos os sensores que consegue ler"): todos os PIDs padrão do
- * modo 01 que o carro disse suportar e que a norma permite mostrar em número ([PidCatalog]), lidos um de cada vez pela
- * porta do [ObdClient] (o Painel continua atualizando entre uma leitura e outra). Só leitura.
+ * Aba Sensores da tela OBD (pedido do dono, 2026-12-05: "traga todos os sensores que consegue ler"): o que o app usa
+ * (✓/✗) e todos os PIDs padrão do modo 01 que o carro disse suportar e que a norma permite mostrar em número
+ * ([PidCatalog]), lidos um de cada vez pela porta do [ObdClient] (o Painel continua atualizando entre uma leitura e
+ * outra). A leitura só roda enquanto a aba está aberta. Só leitura.
  */
 @Composable
-fun ObdSensorsRoute(onBack: () -> Unit) {
+fun ObdSensorsTab() {
     val app = LocalContext.current.applicationContext as JancarApp
     val live by app.obd.live.collectAsState()
     val connected = live.status == ObdClient.Status.Connected || live.status == ObdClient.Status.NoFuelData
@@ -61,58 +62,42 @@ fun ObdSensorsRoute(onBack: () -> Unit) {
             delay(200)
         }
     }
-    ObdSensorsContent(connected, known, other, values, onBack)
+    ObdSensorsBody(live, connected, known, other, values)
 }
 
-/** O desenho da tela, sem dependência do app. */
+/** O desenho da aba, sem dependência do app. */
 @Composable
-fun ObdSensorsContent(
+fun ObdSensorsBody(
+    live: ObdClient.Live,
     connected: Boolean,
     known: List<PidInfo>,
     other: List<Int>,
     values: Map<Int, Float?>,
-    onBack: () -> Unit,
 ) {
     val c = JTheme.colors
     val answering = known.count { values[it.pid] != null }
-    Box(Modifier.fillMaxSize().background(c.bg)) {
-        PhotoBackdrop(dim = 0.86f)
-        OnPhotoSurfaces {
-            Column(Modifier.fillMaxSize().padding(start = 48.dp, end = 48.dp, top = 28.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    JIconButton(JIcons.Back, "Voltar", onBack, size = 52.dp, iconSize = 22.dp)
-                    Spacer(Modifier.width(16.dp))
-                    Column {
-                        BasicText("Sensores ao vivo", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
-                        BasicText(
-                            when {
-                                !connected -> "Adaptador desconectado. Conecte em OBD Cliente."
-                                known.isEmpty() -> "O carro não informou nenhum sensor com leitura numérica."
-                                else -> "$answering respondendo de ${known.size} que o carro informa"
-                            },
-                            style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp),
-                        )
-                    }
-                }
-                Column(
-                    Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 16.dp, bottom = 28.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    known.chunked(2).forEach { row ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            row.forEach { SensorCell(it, values[it.pid], Modifier.weight(1f)) }
-                            if (row.size == 1) Spacer(Modifier.weight(1f))
-                        }
-                    }
-                    if (other.isNotEmpty()) {
-                        BasicText(
-                            "Também informados, sem leitura numérica aqui: " + other.joinToString(", ") { "%02X".format(it) },
-                            style = JancarType.appTag.copy(color = c.faint, fontSize = 13.sp),
-                            modifier = Modifier.padding(top = 6.dp),
-                        )
-                    }
-                }
+    SensorsCard(live, connected)
+    BasicText(
+        when {
+            !connected -> "Adaptador desconectado. Conecte na aba Conexão."
+            known.isEmpty() -> "O carro não informou nenhum sensor com leitura numérica."
+            else -> "$answering respondendo de ${known.size} que o carro informa"
+        },
+        style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp),
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        known.chunked(2).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { SensorCell(it, values[it.pid], Modifier.weight(1f)) }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
             }
+        }
+        if (other.isNotEmpty()) {
+            BasicText(
+                "Também informados, sem leitura numérica aqui: " + other.joinToString(", ") { "%02X".format(it) },
+                style = JancarType.appTag.copy(color = c.faint, fontSize = 13.sp),
+                modifier = Modifier.padding(top = 6.dp),
+            )
         }
     }
 }

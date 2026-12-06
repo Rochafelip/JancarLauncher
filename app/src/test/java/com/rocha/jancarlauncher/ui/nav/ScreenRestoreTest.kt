@@ -49,14 +49,9 @@ class ScreenRestoreTest {
     @Test fun obdRestoresToHome() {
         assertEquals(Screen.Home, ScreenRestore.restore("Obd"))
     }
-
-    @Test fun obdClient_isNeverRestored_goesHome() {
-        assertEquals(Screen.Home, ScreenRestore.restore("ObdClient"))
-        assertEquals(Screen.Home, ScreenRestore.onRestore(Screen.ObdClient))
-    }
-
-    @Test fun obdSensors_isNeverRestored_goesHome() {
-        assertEquals(Screen.Home, ScreenRestore.restore("ObdSensors"))
-        assertEquals(Screen.Home, ScreenRestore.onRestore(Screen.ObdSensors))
+    @Test fun removedObdScreens_areIgnored_theLaunchDecides() {
+        // OBD Cliente e Sensores viraram abas da tela OBD (1.17.0): um estado salvo com esses nomes não pode quebrar.
+        assertEquals(null, ScreenRestore.restore("ObdClient"))
+        assertEquals(null, ScreenRestore.restore("ObdSensors"))
     }
 }

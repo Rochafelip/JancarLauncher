@@ -7,7 +7,10 @@ import com.rocha.jancarlauncher.obd.AdapterFinder
 import com.rocha.jancarlauncher.obd.Found
 import com.rocha.jancarlauncher.obd.ObdClient
 import com.rocha.jancarlauncher.obd.ObdProblem
-import com.rocha.jancarlauncher.ui.obdclient.ObdClientContent
+import com.rocha.jancarlauncher.ui.obd.ObdScreen
+import com.rocha.jancarlauncher.ui.obd.ObdTab
+import com.rocha.jancarlauncher.ui.obdclient.ObdConnectionBody
+import com.rocha.jancarlauncher.ui.obdclient.ObdSensorsBody
 import com.rocha.jancarlauncher.ui.theme.JancarTheme
 
 /**
@@ -44,15 +47,26 @@ class ObdClientPreviewActivity : ComponentActivity() {
         )
         setContent {
             JancarTheme(dark = !light) {
-                ObdClientContent(
-                    live = live,
-                    chosenAddress = if (state == "connected") vlink.address else null,
-                    bonded = bonded,
-                    finder = AdapterFinder.State(found = found, message = if (state == "noperm") "Sem permissão de localização: veja docs/INSTALL.md §5.1" else null),
-                    canSearch = true,
-                    logLines = if (state == "connected" || state == "connecting") log else emptyList(),
-                    onBack = { finish() }, onReconnect = {}, onForget = {}, onChoose = {}, onSearch = {},
-                    onPair = {}, onBluetoothSettings = {}, onOpenFaults = {},
+                ObdScreen(
+                    onBack = { finish() },
+                    initialTab = ObdTab.entries.firstOrNull { it.name == intent.getStringExtra("tab") } ?: ObdTab.Conexao,
+                    connectionTab = {
+                        ObdConnectionBody(
+                            live = live,
+                            chosenAddress = if (state == "connected") vlink.address else null,
+                            bonded = bonded,
+                            finder = AdapterFinder.State(found = found, message = if (state == "noperm") "Sem permissão de localização: veja docs/INSTALL.md §5.1" else null),
+                            canSearch = true,
+                            logLines = if (state == "connected" || state == "connecting") log else emptyList(),
+                            onReconnect = {}, onForget = {}, onChoose = {}, onSearch = {},
+                            onPair = {}, onBluetoothSettings = {},
+                        )
+                    },
+                    sensorsTab = {
+                        val connected = live.status == ObdClient.Status.Connected || live.status == ObdClient.Status.NoFuelData
+                        ObdSensorsBody(live, connected, emptyList(), emptyList(), emptyMap())
+                    },
+                    tripsTab = {}, faultsTab = {},
                 )
             }
         }

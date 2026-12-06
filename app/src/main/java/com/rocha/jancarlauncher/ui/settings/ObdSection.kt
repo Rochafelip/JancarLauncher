@@ -11,11 +11,11 @@ import com.rocha.jancarlauncher.ui.theme.JTheme
 import com.rocha.jancarlauncher.ui.theme.JancarType
 
 /**
- * Ajustes › OBD (pedido do dono, 2026-12-05: "toda configuração de OBD não seria bom ficar na tela de Painel"): o
- * adaptador (escolher, parear, sensores, erros) e a tela de Viagens e Falhas ficam aqui; o Painel só mostra leituras.
+ * Ajustes › Carro › OBD (pedido do dono, 2026-12-05: "toda configuração de OBD não seria bom ficar na tela de Painel"): a tela OBD
+ * (abas Conexão, Sensores, Viagens e Falhas) abre daqui; o Painel só mostra leituras.
  */
 @Composable
-fun ObdSection(onOpenConnection: () -> Unit, onOpenTripsAndFaults: () -> Unit) {
+fun ObdSection(onOpen: () -> Unit) {
     val app = LocalContext.current.applicationContext as JancarApp
     val c = JTheme.colors
     val live by app.obd.live.collectAsState()
@@ -24,7 +24,6 @@ fun ObdSection(onOpenConnection: () -> Unit, onOpenTripsAndFaults: () -> Unit) {
             ConsumptionText.status(live) ?: "Adaptador conectado.",
             style = JancarType.body.copy(color = c.muted),
         )
-        SettingsButton("Conexão do adaptador · sensores · erros", accent = true, onClick = onOpenConnection)
-        SettingsButton("Viagens e falhas do carro", onClick = onOpenTripsAndFaults)
+        SettingsButton("Abrir OBD · conexão, sensores, viagens e falhas", accent = true, onClick = onOpen)
     }
 }
