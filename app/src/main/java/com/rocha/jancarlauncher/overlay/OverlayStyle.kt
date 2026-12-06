@@ -16,8 +16,8 @@ enum class OverlayStyle {
 
     companion object {
         fun of(layout: HomeLayout): OverlayStyle = when (layout) {
-            HomeLayout.Atual, HomeLayout.Coluna, HomeLayout.Tocando, HomeLayout.Carro -> Cartao
-            HomeLayout.Dock, HomeLayout.Widgets, HomeLayout.Pilulas, HomeLayout.Vitrine -> Barra
+            HomeLayout.Atual, HomeLayout.Tocando, HomeLayout.Carro -> Cartao
+            HomeLayout.Dock -> Barra
             HomeLayout.Central, HomeLayout.Grade -> Compacto
         }
 

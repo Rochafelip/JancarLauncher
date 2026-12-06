@@ -248,14 +248,10 @@ private fun Bar(modifier: Modifier = Modifier, radius: Dp = 26.dp, content: @Com
 /** Véu de cada tema por cima da foto (alfas de cima para baixo), para o texto ficar legível onde ele está. */
 fun HomeLayout.veil(): List<Pair<Float, Float>> = when (this) {
     HomeLayout.Dock -> listOf(0f to .78f, .30f to .15f, .50f to 0f, .72f to .15f, 1f to .80f)
-    HomeLayout.Vitrine -> listOf(0f to .85f, .14f to .55f, .26f to 0f, .74f to 0f, 1f to .62f)
-    HomeLayout.Coluna -> listOf(0f to .45f, .25f to .10f, 1f to .45f)
     HomeLayout.Tocando -> listOf(0f to .80f, .35f to .45f, .60f to .35f, 1f to .80f)
     HomeLayout.Central -> listOf(0f to .80f, .34f to .30f, .55f to .10f, 1f to .78f)
     HomeLayout.Carro -> listOf(0f to .82f, .34f to .50f, .55f to .30f, 1f to .80f)
     HomeLayout.Grade -> listOf(0f to .55f, .30f to .10f, .65f to .25f, 1f to .88f)
-    HomeLayout.Widgets -> listOf(0f to .75f, .40f to .30f, .65f to .20f, 1f to .80f)
-    HomeLayout.Pilulas -> listOf(0f to .78f, .36f to .52f, .55f to .15f, .70f to .15f, 1f to .78f)
     HomeLayout.Atual -> listOf(0f to .82f, .32f to .66f, .55f to .40f, 1f to .75f)
 }
 
@@ -265,14 +261,10 @@ fun BoxScope.HomeArrangement(layout: HomeLayout, p: HomeParts) {
     when (layout) {
         HomeLayout.Atual -> LayoutAtual(p)
         HomeLayout.Dock -> LayoutDock(p)
-        HomeLayout.Coluna -> LayoutColuna(p)
         HomeLayout.Tocando -> LayoutTocando(p)
         HomeLayout.Central -> LayoutCentral(p)
         HomeLayout.Carro -> LayoutCarro(p)
         HomeLayout.Grade -> LayoutGrade(p)
-        HomeLayout.Widgets -> LayoutWidgets(p)
-        HomeLayout.Pilulas -> LayoutPilulas(p)
-        HomeLayout.Vitrine -> LayoutVitrine(p)
     }
 }
 
@@ -321,42 +313,7 @@ private fun BoxScope.LayoutDock(p: HomeParts) {
     }
 }
 
-/** L · vitrine: o carro em tela cheia, só relógio pequeno em cima e um dock flutuante com tudo. */
-@Composable
-private fun BoxScope.LayoutVitrine(p: HomeParts) {
-    val c = JTheme.colors
-    Row(
-        Modifier.fillMaxWidth().align(Alignment.TopStart).padding(start = 36.dp, end = 36.dp, top = 24.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        BasicText(p.clock.time, style = JancarType.clockLarge.copy(color = c.fg, fontSize = 56.sp, lineHeight = 56.sp))
-        Spacer(Modifier.width(16.dp))
-        BasicText(p.clock.date, style = JancarType.date.copy(color = c.muted), modifier = Modifier.weight(1f))
-        p.StatusLine(showLabel = false)
-    }
-    // Player logo acima do dock (o dock tem 84dp + 20 de margem).
-    p.Player(card = false, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 118.dp).width(480.dp))
-    Bar(Modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp), radius = 28.dp) {
-        Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            val square = RoundedCornerShape(20.dp)
-            p.apps.forEach { app ->
-                JIconButton(app.icon, app.label, app.onClick, size = 64.dp, iconSize = 28.dp, shape = square)
-            }
-            Divider(length = 40.dp)
-            JIconButton(JIcons.Gauge, "Painel de velocidade", p.onOpenDash, size = 64.dp, iconSize = 26.dp, shape = square)
-            JIconButton(JIcons.Grid, "Ver todos os apps", p.onOpenDrawer, size = 64.dp, iconSize = 26.dp, shape = square)
-            JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", p.onOpenObd, size = 64.dp, iconSize = 24.dp, shape = square)
-            JIconButton(
-                JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme,
-                size = 64.dp, iconSize = 24.dp, shape = square, onLongClick = p.onOpenThemes,
-            )
-            JIconButton(JIcons.Brightness, "Ajustar brilho", p.onToggleBrightness, size = 64.dp, iconSize = 24.dp, shape = square)
-            JIconButton(JIcons.Power, "Apagar tela", p.onScreenOff, size = 64.dp, iconSize = 24.dp, shape = square)
-        }
-    }
-}
-
-// ---------- Peças dos temas C–K ----------
+// ---------- Peças dos temas ----------
 
 /** Bloco compacto (ícone + nome), altura escolhida pelo tema; [topLeft] = ícone em cima à esquerda, nome embaixo. */
 @Composable
@@ -390,18 +347,6 @@ fun BigRound(item: HomeItem, size: Dp = 92.dp) {
     }
 }
 
-/** Pílula comprida (tema K). */
-@Composable
-fun Pill(item: HomeItem, width: Dp = 300.dp, height: Dp = 76.dp) {
-    val c = JTheme.colors
-    Pressable(onClick = item.onClick, shape = CircleShape, modifier = Modifier.width(width).height(height), description = item.label) { pressed, focused ->
-        Row(Modifier.fillMaxWidth().padding(horizontal = 26.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            JIcon(item.icon, if (pressed || focused) c.accent else c.icon, 30.dp)
-            BasicText(item.label, style = JancarType.tileLabel.copy(color = c.fg, fontSize = 21.sp))
-        }
-    }
-}
-
 /** Faixa escura lateral (temas com coluna/grade/pílulas): escurece só o lado onde ficam os botões. */
 @Composable
 private fun BoxScope.SideScrim(left: Boolean, from: Float, to: Float) {
@@ -412,7 +357,7 @@ private fun BoxScope.SideScrim(left: Boolean, from: Float, to: Float) {
 }
 
 /**
- * Resumo do carro (temas F e I): combustível, temperatura externa, km, portas e média da viagem, dos mesmos dados do
+ * Resumo do carro (tema F): combustível, temperatura externa, km, portas e média da viagem, dos mesmos dados do
  * Painel (CAN contado + OBD). Toque abre o Painel. Sem dado = "—".
  */
 @Composable
@@ -466,30 +411,7 @@ private fun Stat(value: String, unit: String) {
 @Composable
 private fun <T> kotlinx.coroutines.flow.StateFlow<T>.collectAsStateValue() = collectAsState()
 
-// ---------- Temas C–K ----------
-
-/** C · coluna à esquerda: relógio, apps 2×2 e atalhos numa coluna escura; o carro fica à direita. */
-@Composable
-private fun BoxScope.LayoutColuna(p: HomeParts) {
-    SideScrim(left = true, from = .36f, to = .56f)
-    Column(Modifier.align(Alignment.TopStart).width(368.dp).padding(start = 40.dp, top = 30.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        p.Clock(timeSize = 64)
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            p.apps.chunked(2).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { row.forEach { CompactTile(it, Modifier.weight(1f), height = 92.dp, topLeft = true) } }
-            }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            p.shortcuts.forEach { RoundIcon(it) }
-        }
-    }
-    // Player embaixo da coluna, um pouco mais largo que ela (a coluna é estreita para a Barra).
-    p.Player(card = false, modifier = Modifier.align(Alignment.BottomStart).padding(start = 40.dp, bottom = 18.dp).width(460.dp))
-    Column(Modifier.align(Alignment.TopEnd).padding(end = 32.dp, top = 30.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        p.TopButtons(size = 56.dp, iconSize = 22.dp)
-        p.StatusLine(showLabel = false)
-    }
-}
+// ---------- Temas ----------
 
 /** D · "Tocando agora" em destaque no meio, atalhos ao lado e os 4 apps mais baixos embaixo. */
 @Composable
@@ -578,64 +500,6 @@ private fun BoxScope.LayoutGrade(p: HomeParts) {
         p.TopButtons(size = 52.dp, iconSize = 20.dp)
         p.apps.chunked(2).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) { row.forEach { CompactTile(it, Modifier.weight(1f), height = 150.dp, iconSize = 34.dp, topLeft = true) } }
-        }
-    }
-}
-
-/** I · widgets em cima (relógio, música, carro) e os apps embaixo. */
-@Composable
-private fun BoxScope.LayoutWidgets(p: HomeParts) {
-    val c = JTheme.colors
-    Row(Modifier.align(Alignment.TopStart).fillMaxWidth().padding(start = 32.dp, end = 32.dp, top = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        p.StatusLine(showLabel = false)
-        Spacer(Modifier.weight(1f))
-        p.shortcuts.forEach { RoundIcon(it, size = 48.dp, iconSize = 20.dp) }
-        Divider(length = 28.dp)
-        p.TopButtons(size = 48.dp, iconSize = 20.dp)
-    }
-    // 150dp de altura: o player empilha (botões embaixo) nesta célula estreita.
-    Row(Modifier.align(Alignment.TopStart).fillMaxWidth().padding(start = 32.dp, end = 32.dp, top = 80.dp).height(150.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        Pressable(onClick = p.onToggleBrightness, shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(0.9f).fillMaxHeight(), description = "Relógio") { _, _ ->
-            Column(Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 14.dp), verticalArrangement = Arrangement.SpaceBetween) {
-                BasicText(p.clock.time, style = JancarType.clockLarge.copy(color = c.fg, fontSize = 58.sp, lineHeight = 58.sp))
-                // Uma linha só (antes quebrava em duas e encostava na borda).
-                BasicText(p.clock.date, style = JancarType.appTag.copy(color = c.muted, fontSize = 13.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-        }
-        Box(Modifier.weight(1.4f).fillMaxHeight(), contentAlignment = Alignment.Center) { p.Player(card = true, modifier = Modifier.fillMaxSize()) }
-        CarSummaryCard(p.onOpenDash, Modifier.weight(1f).fillMaxHeight(), compact = true)
-    }
-    Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 32.dp, end = 32.dp, bottom = 26.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        p.apps.forEach { CompactTile(it, Modifier.weight(1f), height = 112.dp) }
-    }
-}
-
-/** K · apps em pílulas empilhadas à direita; atalhos em pílulas pequenas embaixo à esquerda. */
-@Composable
-private fun BoxScope.LayoutPilulas(p: HomeParts) {
-    SideScrim(left = false, from = .34f, to = .58f)
-    Box(Modifier.align(Alignment.TopStart).padding(start = 44.dp, top = 30.dp)) { p.Clock(timeSize = 84) }
-    // Player à esquerda, embaixo do relógio (as pílulas ficam à direita).
-    p.Player(card = false, modifier = Modifier.align(Alignment.TopStart).padding(start = 44.dp, top = 190.dp).width(400.dp))
-    Column(Modifier.align(Alignment.TopEnd).padding(end = 32.dp, top = 20.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", p.onOpenObd, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
-            JIconButton(JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme, size = 52.dp, iconSize = 20.dp, onLongClick = p.onOpenThemes, shape = CircleShape)
-            JIconButton(JIcons.Brightness, "Ajustar brilho", p.onToggleBrightness, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
-            JIconButton(JIcons.Grid, "Ver todos os apps", p.onOpenDrawer, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
-            JIconButton(JIcons.Gauge, "Painel de velocidade", p.onOpenDash, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
-            JIconButton(JIcons.Power, "Apagar tela", p.onScreenOff, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
-        }
-        p.apps.forEach { Pill(it, width = 260.dp, height = 58.dp) }
-    }
-    Row(Modifier.align(Alignment.BottomStart).padding(start = 44.dp, bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        p.shortcuts.forEach { item ->
-            Pressable(onClick = item.onClick, shape = CircleShape, modifier = Modifier.height(48.dp), description = item.label) { _, _ ->
-                Row(Modifier.padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    JIcon(item.icon, JTheme.colors.icon, 18.dp)
-                    BasicText(if (item.key == "wifi" && p.wifi.connected) p.wifi.ssid ?: item.label else item.label, style = JancarType.chip.copy(color = JTheme.colors.fg), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 110.dp))
-                }
-            }
         }
     }
 }
