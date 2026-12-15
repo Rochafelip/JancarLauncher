@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.rocha.jancarlauncher.obd.TripPeriod
 import com.rocha.jancarlauncher.obd.TripRecord
+import com.rocha.jancarlauncher.obd.TripStats
 import com.rocha.jancarlauncher.obd.TripSummary
 import com.rocha.jancarlauncher.obd.TripText
 import com.rocha.jancarlauncher.ui.components.focusRing
@@ -55,12 +56,18 @@ fun TripsTab(current: TripRecord?, trips: List<TripRecord>, gasCents: Int?, ethC
         return
     }
     SummaryCard(all, gasCents, ethCents, now)
+    TripStats.bestWorst(all)?.let { (best, worst) ->
+        BasicText(
+            String.format(java.util.Locale.forLanguageTag("pt-BR"), "Melhor: %.1f km/L · Pior: %.1f km/L", best.kmPerLiter, worst.kmPerLiter),
+            style = JancarType.body.copy(color = c.muted, fontSize = 15.sp),
+        )
+    }
     current?.let {
         TripCard("VIAGEM ATUAL", it, trips, gasCents, ethCents, now, live = true)
     }
     if (trips.isNotEmpty()) {
         BasicText("ANTERIORES", style = JancarType.caption.copy(color = c.muted), modifier = Modifier.padding(top = 4.dp))
-        trips.forEach { TripCard(null, it, all.filter { o -> o !== it }, gasCents, ethCents, now) }
+        trips.forEachIndexed { i, t -> TripCard(null, t, all.filter { o -> o !== t }, gasCents, ethCents, now, previous = trips.getOrNull(i + 1)) }
     }
 }
 
@@ -120,6 +127,7 @@ private fun CardBox(highlight: Boolean, modifier: Modifier = Modifier, content: 
 @Composable
 private fun TripCard(
     label: String?, r: TripRecord, others: List<TripRecord>, gasCents: Int?, ethCents: Int?, now: Long, live: Boolean = false,
+    previous: TripRecord? = null,
 ) {
     val c = JTheme.colors
     var open by rememberSaveable(r.startWallMs) { mutableStateOf(false) }
@@ -129,7 +137,7 @@ private fun TripCard(
         TripText.stopsAndEngine(r),
         TripText.segments(r),
     )
-    val hints = TripText.hints(r, others)
+    val hints = TripText.hints(r, others) + listOfNotNull(previous?.let { TripStats.deltaText(TripStats.compare(it, r)) })
     val canOpen = !live && (extra.isNotEmpty() || hints.isNotEmpty())
     val modifier = if (canOpen) Modifier.focusRing().clickable(role = Role.Button) { open = !open } else Modifier
     CardBox(highlight = live, modifier = modifier) {
