@@ -16,7 +16,7 @@ class DtcCatalogTest {
         val codes = o.keys().asSequence().toList()
         assertTrue("só ${codes.size} códigos", codes.size >= 120)
         for (code in codes) {
-            assertTrue(code, Regex("^P0[0-9A-F]{3}$").matches(code))
+            assertTrue(code, Regex("^[PBCU][0-3][0-9A-F]{3}$").matches(code))
             val e = o.getJSONObject(code)
             assertTrue(code, e.getString("t").isNotBlank())
             assertTrue(code, e.getString("s") in setOf("baixa", "media", "alta"))

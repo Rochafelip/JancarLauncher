@@ -64,6 +64,182 @@
    "Conferir o sincronismo do motor"
   ]
  },
+ "P0030": {
+  "t": "Aquecedor da sonda lambda, banco 1 sensor 1: circuito de controle",
+  "s": "media",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0031": {
+  "t": "Aquecedor da sonda lambda, banco 1 sensor 1: sinal baixo",
+  "s": "media",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0032": {
+  "t": "Aquecedor da sonda lambda, banco 1 sensor 1: sinal alto",
+  "s": "media",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0036": {
+  "t": "Aquecedor da sonda lambda, banco 1 sensor 2: circuito de controle",
+  "s": "baixa",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0037": {
+  "t": "Aquecedor da sonda lambda, banco 1 sensor 2: sinal baixo",
+  "s": "baixa",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0038": {
+  "t": "Aquecedor da sonda lambda, banco 1 sensor 2: sinal alto",
+  "s": "baixa",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0050": {
+  "t": "Aquecedor da sonda lambda, banco 2 sensor 1: circuito de controle",
+  "s": "media",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0051": {
+  "t": "Aquecedor da sonda lambda, banco 2 sensor 1: sinal baixo",
+  "s": "media",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0052": {
+  "t": "Aquecedor da sonda lambda, banco 2 sensor 1: sinal alto",
+  "s": "media",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0053": {
+  "t": "Resistência do aquecedor da sonda, banco 1 sensor 1, fora do normal",
+  "s": "media",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0054": {
+  "t": "Resistência do aquecedor da sonda, banco 1 sensor 2, fora do normal",
+  "s": "baixa",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
  "P0100": {
   "t": "Circuito do sensor de fluxo de ar (MAF) com falha",
   "s": "media",
@@ -115,6 +291,22 @@
    "Conferir mangueiras e braçadeiras entre o filtro e a borboleta",
    "Limpar o sensor com produto próprio e testar de novo"
   ]
+ },
+ "P0104": {
+  "t": "Sensor de fluxo de ar (MAF): intermitente",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
  },
  "P0105": {
   "t": "Circuito do sensor de pressão do coletor (MAP) com falha",
@@ -168,6 +360,22 @@
    "Procurar vazamento de vácuo com o motor ligado"
   ]
  },
+ "P0109": {
+  "t": "Sensor de pressão do coletor (MAP): intermitente",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
  "P0110": {
   "t": "Circuito do sensor de temperatura do ar admitido com falha",
   "s": "baixa",
@@ -216,6 +424,22 @@
    "Conferir o conector e o chicote do sensor"
   ]
  },
+ "P0114": {
+  "t": "Sensor de temperatura do ar admitido: intermitente",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
  "P0115": {
   "t": "Circuito do sensor de temperatura do motor com falha",
   "s": "media",
@@ -263,6 +487,22 @@
    "Com o motor frio, comparar a leitura com a temperatura ambiente",
    "Conferir o conector e o chicote do sensor"
   ]
+ },
+ "P0119": {
+  "t": "Sensor de temperatura da água: intermitente",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
  },
  "P0120": {
   "t": "Circuito do sensor de posição da borboleta com falha",
@@ -315,6 +555,22 @@
    "Ver se a % do acelerador sobe suave, sem saltos, ao pisar devagar",
    "Limpar o corpo de borboleta e fazer o reaprendizado"
   ]
+ },
+ "P0124": {
+  "t": "Sensor de posição da borboleta A: intermitente",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
  },
  "P0125": {
   "t": "Motor demora para chegar à temperatura de controle da mistura",
@@ -470,6 +726,38 @@
    "Ver se o sinal da sonda oscila em marcha lenta acelerada"
   ]
  },
+ "P013A": {
+  "t": "Sonda lambda banco 1 sensor 2: sem atividade",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P013B": {
+  "t": "Sonda lambda banco 1 sensor 2: aquecedor, circuito",
+  "s": "baixa",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
  "P0140": {
   "t": "Sonda lambda traseira (banco 1) sem atividade",
   "s": "baixa",
@@ -495,6 +783,390 @@
    "Conferir o fusível do aquecimento da sonda",
    "Medir a resistência do aquecedor da sonda"
   ]
+ },
+ "P0142": {
+  "t": "Sonda lambda banco 1 sensor 3: circuito",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0143": {
+  "t": "Sonda lambda banco 1 sensor 3: sinal baixo",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0144": {
+  "t": "Sonda lambda banco 1 sensor 3: sinal alto",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0145": {
+  "t": "Sonda lambda banco 1 sensor 3: resposta lenta",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0146": {
+  "t": "Sonda lambda banco 1 sensor 3: sem atividade",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0147": {
+  "t": "Sonda lambda banco 1 sensor 3: aquecedor, circuito",
+  "s": "baixa",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0150": {
+  "t": "Sonda lambda banco 2 sensor 1: circuito",
+  "s": "media",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0151": {
+  "t": "Sonda lambda banco 2 sensor 1: sinal baixo",
+  "s": "media",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0152": {
+  "t": "Sonda lambda banco 2 sensor 1: sinal alto",
+  "s": "media",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0153": {
+  "t": "Sonda lambda banco 2 sensor 1: resposta lenta",
+  "s": "media",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0154": {
+  "t": "Sonda lambda banco 2 sensor 1: sem atividade",
+  "s": "media",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0155": {
+  "t": "Sonda lambda banco 2 sensor 1: aquecedor, circuito",
+  "s": "media",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0156": {
+  "t": "Sonda lambda banco 2 sensor 2: circuito",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0157": {
+  "t": "Sonda lambda banco 2 sensor 2: sinal baixo",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0158": {
+  "t": "Sonda lambda banco 2 sensor 2: sinal alto",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0159": {
+  "t": "Sonda lambda banco 2 sensor 2: resposta lenta",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P015A": {
+  "t": "Sonda lambda banco 2 sensor 2: sem atividade",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P015B": {
+  "t": "Sonda lambda banco 2 sensor 2: aquecedor, circuito",
+  "s": "baixa",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0162": {
+  "t": "Sonda lambda banco 2 sensor 3: circuito",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0163": {
+  "t": "Sonda lambda banco 2 sensor 3: sinal baixo",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0164": {
+  "t": "Sonda lambda banco 2 sensor 3: sinal alto",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0165": {
+  "t": "Sonda lambda banco 2 sensor 3: resposta lenta",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0166": {
+  "t": "Sonda lambda banco 2 sensor 3: sem atividade",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0167": {
+  "t": "Sonda lambda banco 2 sensor 3: aquecedor, circuito",
+  "s": "baixa",
+  "c": [
+   "Aquecedor da sonda queimado",
+   "Fusível ou relé do aquecedor",
+   "Chicote em curto ou interrompido"
+  ],
+  "v": [
+   "Medir a resistência do aquecedor da sonda",
+   "Conferir fusível e alimentação",
+   "Trocar a sonda se o aquecedor estiver aberto"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
  },
  "P0170": {
   "t": "Correção de combustível (banco 1) fora do limite",
@@ -578,6 +1250,134 @@
    "Ver se a temperatura do motor sobe normalmente no OBD"
   ]
  },
+ "P0176": {
+  "t": "Sensor de composição do combustível: circuito",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0177": {
+  "t": "Sensor de composição do combustível: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0178": {
+  "t": "Sensor de composição do combustível: sinal baixo",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0179": {
+  "t": "Sensor de composição do combustível: sinal alto",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0180": {
+  "t": "Sensor de temperatura do combustível A: circuito",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0181": {
+  "t": "Sensor de temperatura do combustível A: faixa ou desempenho",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0182": {
+  "t": "Sensor de temperatura do combustível A: sinal baixo",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0183": {
+  "t": "Sensor de temperatura do combustível A: sinal alto",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
  "P0190": {
   "t": "Circuito do sensor de pressão de combustível com falha",
   "s": "media",
@@ -629,6 +1429,102 @@
    "Medir a pressão de combustível em oficina",
    "Conferir o conector do sensor de pressão"
   ]
+ },
+ "P0194": {
+  "t": "Sensor de pressão da galeria de combustível: intermitente",
+  "s": "alta",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0195": {
+  "t": "Sensor de temperatura do óleo: circuito",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0196": {
+  "t": "Sensor de temperatura do óleo: faixa ou desempenho",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0197": {
+  "t": "Sensor de temperatura do óleo: sinal baixo",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0198": {
+  "t": "Sensor de temperatura do óleo: sinal alto",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0199": {
+  "t": "Sensor de temperatura do óleo: intermitente",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
  },
  "P0200": {
   "t": "Circuito dos bicos injetores com falha",
@@ -695,6 +1591,38 @@
    "Medir a resistência do bico e comparar com os outros"
   ]
  },
+ "P0205": {
+  "t": "Bico injetor cilindro 5: circuito",
+  "s": "alta",
+  "c": [
+   "Bico injetor com defeito",
+   "Chicote ou conector do bico",
+   "Módulo de injeção"
+  ],
+  "v": [
+   "Medir a resistência do bico",
+   "Conferir o pulso de injeção",
+   "Inspecionar o conector"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0206": {
+  "t": "Bico injetor cilindro 6: circuito",
+  "s": "alta",
+  "c": [
+   "Bico injetor com defeito",
+   "Chicote ou conector do bico",
+   "Módulo de injeção"
+  ],
+  "v": [
+   "Medir a resistência do bico",
+   "Conferir o pulso de injeção",
+   "Inspecionar o conector"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
  "P0217": {
   "t": "Superaquecimento do motor detectado",
   "s": "alta",
@@ -710,6 +1638,22 @@
    "Ver se o ventilador liga"
   ]
  },
+ "P0218": {
+  "t": "Câmbio superaquecido",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
+ },
  "P0219": {
   "t": "Rotação do motor passou do limite",
   "s": "media",
@@ -721,6 +1665,166 @@
    "Evitar reduzir marcha em velocidade alta",
    "Conferir o sensor de rotação e o conector"
   ]
+ },
+ "P0220": {
+  "t": "Sensor de posição da borboleta B: circuito",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0221": {
+  "t": "Sensor de posição da borboleta B: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0222": {
+  "t": "Sensor de posição da borboleta B: sinal baixo",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0223": {
+  "t": "Sensor de posição da borboleta B: sinal alto",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0224": {
+  "t": "Sensor de posição da borboleta B: intermitente",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0225": {
+  "t": "Sensor de posição da borboleta C: circuito",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0226": {
+  "t": "Sensor de posição da borboleta C: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0227": {
+  "t": "Sensor de posição da borboleta C: sinal baixo",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0228": {
+  "t": "Sensor de posição da borboleta C: sinal alto",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0229": {
+  "t": "Sensor de posição da borboleta C: intermitente",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
  },
  "P0230": {
   "t": "Circuito do relé da bomba de combustível com falha",
@@ -734,6 +1838,182 @@
    "Conferir relé e fusível da bomba",
    "Ouvir se a bomba liga ao dar a ignição"
   ]
+ },
+ "P0231": {
+  "t": "Circuito secundário da bomba de combustível: sinal baixo",
+  "s": "alta",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0232": {
+  "t": "Circuito secundário da bomba de combustível: sinal alto",
+  "s": "alta",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0234": {
+  "t": "Pressão do turbo acima do esperado",
+  "s": "alta",
+  "c": [
+   "Mangueira ou intercooler com vazamento de ar",
+   "Válvula wastegate ou solenoide",
+   "Turbina com folga ou desgaste"
+  ],
+  "v": [
+   "Procurar vazamentos de ar pressurizado",
+   "Testar o solenoide da wastegate",
+   "Medir a pressão de turbo com scanner"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0235": {
+  "t": "Sensor de pressão do turbo A: circuito",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0236": {
+  "t": "Sensor de pressão do turbo A: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0237": {
+  "t": "Sensor de pressão do turbo A: sinal baixo",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0238": {
+  "t": "Sensor de pressão do turbo A: sinal alto",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0243": {
+  "t": "Solenoide da wastegate A: circuito",
+  "s": "media",
+  "c": [
+   "Mangueira ou intercooler com vazamento de ar",
+   "Válvula wastegate ou solenoide",
+   "Turbina com folga ou desgaste"
+  ],
+  "v": [
+   "Procurar vazamentos de ar pressurizado",
+   "Testar o solenoide da wastegate",
+   "Medir a pressão de turbo com scanner"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0244": {
+  "t": "Solenoide da wastegate A: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Mangueira ou intercooler com vazamento de ar",
+   "Válvula wastegate ou solenoide",
+   "Turbina com folga ou desgaste"
+  ],
+  "v": [
+   "Procurar vazamentos de ar pressurizado",
+   "Testar o solenoide da wastegate",
+   "Medir a pressão de turbo com scanner"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0245": {
+  "t": "Solenoide da wastegate A: sinal baixo",
+  "s": "media",
+  "c": [
+   "Mangueira ou intercooler com vazamento de ar",
+   "Válvula wastegate ou solenoide",
+   "Turbina com folga ou desgaste"
+  ],
+  "v": [
+   "Procurar vazamentos de ar pressurizado",
+   "Testar o solenoide da wastegate",
+   "Medir a pressão de turbo com scanner"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0246": {
+  "t": "Solenoide da wastegate A: sinal alto",
+  "s": "media",
+  "c": [
+   "Mangueira ou intercooler com vazamento de ar",
+   "Válvula wastegate ou solenoide",
+   "Turbina com folga ou desgaste"
+  ],
+  "v": [
+   "Procurar vazamentos de ar pressurizado",
+   "Testar o solenoide da wastegate",
+   "Medir a pressão de turbo com scanner"
+  ],
+  "sy": "Motor",
+  "u": "ok"
  },
  "P0261": {
   "t": "Bico injetor do cilindro 1 com circuito em nível baixo",
@@ -838,6 +2118,22 @@
    "Conferir o conector do bico e o chicote",
    "Medir a resistência do bico e comparar com os outros"
   ]
+ },
+ "P0299": {
+  "t": "Pressão do turbo abaixo do esperado",
+  "s": "media",
+  "c": [
+   "Mangueira ou intercooler com vazamento de ar",
+   "Válvula wastegate ou solenoide",
+   "Turbina com folga ou desgaste"
+  ],
+  "v": [
+   "Procurar vazamentos de ar pressurizado",
+   "Testar o solenoide da wastegate",
+   "Medir a pressão de turbo com scanner"
+  ],
+  "sy": "Motor",
+  "u": "ok"
  },
  "P0300": {
   "t": "Falhas de combustão em cilindros variados",
@@ -965,6 +2261,102 @@
    "Conferir o aperto e o conector do sensor de detonação",
    "Abastecer em posto de confiança e observar"
   ]
+ },
+ "P0329": {
+  "t": "Sensor de detonação 1 (banco 1): intermitente",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0330": {
+  "t": "Sensor de detonação 2 (banco 2): circuito",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0331": {
+  "t": "Sensor de detonação 2 (banco 2): faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0332": {
+  "t": "Sensor de detonação 2 (banco 2): sinal baixo",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0333": {
+  "t": "Sensor de detonação 2 (banco 2): sinal alto",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0334": {
+  "t": "Sensor de detonação 2 (banco 2): intermitente",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
  },
  "P0335": {
   "t": "Circuito do sensor de rotação (virabrequim) com falha",
@@ -1101,6 +2493,102 @@
    "Inspecionar o sensor e o conector"
   ]
  },
+ "P0345": {
+  "t": "Sensor de fase (comando) A, banco 2: circuito",
+  "s": "alta",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0346": {
+  "t": "Sensor de fase (comando) A, banco 2: faixa ou desempenho",
+  "s": "alta",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0347": {
+  "t": "Sensor de fase (comando) A, banco 2: sinal baixo",
+  "s": "alta",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0348": {
+  "t": "Sensor de fase (comando) A, banco 2: sinal alto",
+  "s": "alta",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0349": {
+  "t": "Sensor de fase (comando) A, banco 2: intermitente",
+  "s": "alta",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0350": {
+  "t": "Circuito primário ou secundário da bobina de ignição",
+  "s": "alta",
+  "c": [
+   "Bobina de ignição com defeito",
+   "Vela gasta ou suja",
+   "Chicote ou conector da bobina"
+  ],
+  "v": [
+   "Trocar bobina e vela de cilindro para ver se a falha acompanha",
+   "Conferir folga e estado das velas",
+   "Medir a resistência da bobina"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
  "P0351": {
   "t": "Circuito da bobina de ignição A com falha",
   "s": "alta",
@@ -1153,6 +2641,198 @@
    "Trocar a bobina de posição e ver se o código acompanha"
   ]
  },
+ "P0365": {
+  "t": "Sensor de fase (comando) B, banco 1: circuito",
+  "s": "media",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0366": {
+  "t": "Sensor de fase (comando) B, banco 1: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0367": {
+  "t": "Sensor de fase (comando) B, banco 1: sinal baixo",
+  "s": "media",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0368": {
+  "t": "Sensor de fase (comando) B, banco 1: sinal alto",
+  "s": "media",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0369": {
+  "t": "Sensor de fase (comando) B, banco 1: intermitente",
+  "s": "media",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0380": {
+  "t": "Circuito da vela aquecedora (diesel)",
+  "s": "media",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0381": {
+  "t": "Luz indicadora da vela aquecedora: circuito",
+  "s": "baixa",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0385": {
+  "t": "Sensor de rotação (virabrequim) B: circuito",
+  "s": "alta",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0386": {
+  "t": "Sensor de rotação (virabrequim) B: faixa ou desempenho",
+  "s": "alta",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0387": {
+  "t": "Sensor de rotação (virabrequim) B: sinal baixo",
+  "s": "alta",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0388": {
+  "t": "Sensor de rotação (virabrequim) B: sinal alto",
+  "s": "alta",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0389": {
+  "t": "Sensor de rotação (virabrequim) B: intermitente",
+  "s": "alta",
+  "c": [
+   "Sensor de velocidade ou rotação com defeito",
+   "Roda fônica danificada ou suja",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir sensor e folga",
+   "Inspecionar a roda fônica",
+   "Medir o sinal com osciloscópio ou scanner"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
  "P0400": {
   "t": "Fluxo da válvula EGR com falha",
   "s": "media",
@@ -1192,6 +2872,118 @@
    "Conferir o conector da válvula"
   ]
  },
+ "P0403": {
+  "t": "Circuito de controle da EGR",
+  "s": "media",
+  "c": [
+   "Válvula EGR presa ou suja",
+   "Passagem de gases entupida",
+   "Solenoide ou sensor da EGR"
+  ],
+  "v": [
+   "Limpar a válvula e as passagens",
+   "Testar o solenoide",
+   "Conferir mangueiras de vácuo"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0404": {
+  "t": "Controle da EGR: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Válvula EGR presa ou suja",
+   "Passagem de gases entupida",
+   "Solenoide ou sensor da EGR"
+  ],
+  "v": [
+   "Limpar a válvula e as passagens",
+   "Testar o solenoide",
+   "Conferir mangueiras de vácuo"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0405": {
+  "t": "Sensor de posição da EGR A: sinal baixo",
+  "s": "media",
+  "c": [
+   "Válvula EGR presa ou suja",
+   "Passagem de gases entupida",
+   "Solenoide ou sensor da EGR"
+  ],
+  "v": [
+   "Limpar a válvula e as passagens",
+   "Testar o solenoide",
+   "Conferir mangueiras de vácuo"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0406": {
+  "t": "Sensor de posição da EGR A: sinal alto",
+  "s": "media",
+  "c": [
+   "Válvula EGR presa ou suja",
+   "Passagem de gases entupida",
+   "Solenoide ou sensor da EGR"
+  ],
+  "v": [
+   "Limpar a válvula e as passagens",
+   "Testar o solenoide",
+   "Conferir mangueiras de vácuo"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0410": {
+  "t": "Sistema de ar secundário",
+  "s": "baixa",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0411": {
+  "t": "Fluxo incorreto no sistema de ar secundário",
+  "s": "baixa",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P0412": {
+  "t": "Válvula de ar secundário A: circuito",
+  "s": "baixa",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
  "P0420": {
   "t": "Eficiência do catalisador abaixo do limite (banco 1)",
   "s": "media",
@@ -1230,6 +3022,22 @@
    "Resolver primeiro códigos de falha de combustão ou de mistura",
    "Conferir a sonda traseira antes de trocar o catalisador"
   ]
+ },
+ "P0431": {
+  "t": "Eficiência do catalisador de aquecimento, banco 2, abaixo do limite",
+  "s": "media",
+  "c": [
+   "Catalisador envelhecido ou contaminado",
+   "Sonda lambda com defeito",
+   "Vazamento no escapamento"
+  ],
+  "v": [
+   "Comparar o sinal das sondas antes e depois do catalisador",
+   "Procurar vazamento no escapamento",
+   "Corrigir falhas de ignição antes de condenar o catalisador"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
  },
  "P0440": {
   "t": "Sistema de emissões evaporativas (EVAP) com falha",
@@ -1287,6 +3095,38 @@
    "Teste de fumaça em oficina"
   ]
  },
+ "P0444": {
+  "t": "Válvula de purga do EVAP: circuito aberto",
+  "s": "baixa",
+  "c": [
+   "Tampa do tanque mal fechada ou vedação gasta",
+   "Mangueira do sistema de vapores rachada",
+   "Válvula de purga ou de ventilação defeituosa"
+  ],
+  "v": [
+   "Apertar ou trocar a tampa do tanque",
+   "Procurar mangueiras rachadas",
+   "Testar a válvula de purga"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0445": {
+  "t": "Válvula de purga do EVAP: curto",
+  "s": "baixa",
+  "c": [
+   "Tampa do tanque mal fechada ou vedação gasta",
+   "Mangueira do sistema de vapores rachada",
+   "Válvula de purga ou de ventilação defeituosa"
+  ],
+  "v": [
+   "Apertar ou trocar a tampa do tanque",
+   "Procurar mangueiras rachadas",
+   "Testar a válvula de purga"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
  "P0446": {
   "t": "Circuito de ventilação do EVAP com falha",
   "s": "baixa",
@@ -1300,6 +3140,38 @@
    "Inspecionar as mangueiras do cânister",
    "Teste de fumaça em oficina"
   ]
+ },
+ "P0447": {
+  "t": "Válvula de ventilação do EVAP: circuito aberto",
+  "s": "baixa",
+  "c": [
+   "Tampa do tanque mal fechada ou vedação gasta",
+   "Mangueira do sistema de vapores rachada",
+   "Válvula de purga ou de ventilação defeituosa"
+  ],
+  "v": [
+   "Apertar ou trocar a tampa do tanque",
+   "Procurar mangueiras rachadas",
+   "Testar a válvula de purga"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0448": {
+  "t": "Válvula de ventilação do EVAP: curto",
+  "s": "baixa",
+  "c": [
+   "Tampa do tanque mal fechada ou vedação gasta",
+   "Mangueira do sistema de vapores rachada",
+   "Válvula de purga ou de ventilação defeituosa"
+  ],
+  "v": [
+   "Apertar ou trocar a tampa do tanque",
+   "Procurar mangueiras rachadas",
+   "Testar a válvula de purga"
+  ],
+  "sy": "Motor",
+  "u": "ok"
  },
  "P0449": {
   "t": "Válvula de ventilação do EVAP com falha",
@@ -1315,6 +3187,22 @@
    "Teste de fumaça em oficina"
   ]
  },
+ "P0450": {
+  "t": "Sensor de pressão do sistema de vapores (EVAP): circuito",
+  "s": "baixa",
+  "c": [
+   "Tampa do tanque mal fechada ou vedação gasta",
+   "Mangueira do sistema de vapores rachada",
+   "Válvula de purga ou de ventilação defeituosa"
+  ],
+  "v": [
+   "Apertar ou trocar a tampa do tanque",
+   "Procurar mangueiras rachadas",
+   "Testar a válvula de purga"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
  "P0451": {
   "t": "Sensor de pressão do tanque com leitura fora do esperado",
   "s": "baixa",
@@ -1328,6 +3216,54 @@
    "Inspecionar as mangueiras do cânister",
    "Teste de fumaça em oficina"
   ]
+ },
+ "P0452": {
+  "t": "Sensor de pressão do sistema de vapores (EVAP): sinal baixo",
+  "s": "baixa",
+  "c": [
+   "Tampa do tanque mal fechada ou vedação gasta",
+   "Mangueira do sistema de vapores rachada",
+   "Válvula de purga ou de ventilação defeituosa"
+  ],
+  "v": [
+   "Apertar ou trocar a tampa do tanque",
+   "Procurar mangueiras rachadas",
+   "Testar a válvula de purga"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0453": {
+  "t": "Sensor de pressão do sistema de vapores (EVAP): sinal alto",
+  "s": "baixa",
+  "c": [
+   "Tampa do tanque mal fechada ou vedação gasta",
+   "Mangueira do sistema de vapores rachada",
+   "Válvula de purga ou de ventilação defeituosa"
+  ],
+  "v": [
+   "Apertar ou trocar a tampa do tanque",
+   "Procurar mangueiras rachadas",
+   "Testar a válvula de purga"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0454": {
+  "t": "Sensor de pressão do sistema de vapores (EVAP): intermitente",
+  "s": "baixa",
+  "c": [
+   "Tampa do tanque mal fechada ou vedação gasta",
+   "Mangueira do sistema de vapores rachada",
+   "Válvula de purga ou de ventilação defeituosa"
+  ],
+  "v": [
+   "Apertar ou trocar a tampa do tanque",
+   "Procurar mangueiras rachadas",
+   "Testar a válvula de purga"
+  ],
+  "sy": "Motor",
+  "u": "ok"
  },
  "P0455": {
   "t": "Grande vazamento no sistema EVAP",
@@ -1357,6 +3293,102 @@
    "Teste de fumaça em oficina"
   ]
  },
+ "P0457": {
+  "t": "Vazamento no EVAP: tampa do tanque solta ou ausente",
+  "s": "baixa",
+  "c": [
+   "Tampa do tanque mal fechada ou vedação gasta",
+   "Mangueira do sistema de vapores rachada",
+   "Válvula de purga ou de ventilação defeituosa"
+  ],
+  "v": [
+   "Apertar ou trocar a tampa do tanque",
+   "Procurar mangueiras rachadas",
+   "Testar a válvula de purga"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0460": {
+  "t": "Sensor de nível de combustível: circuito",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Carroceria",
+  "u": "ok"
+ },
+ "P0461": {
+  "t": "Sensor de nível de combustível: faixa ou desempenho",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Carroceria",
+  "u": "ok"
+ },
+ "P0462": {
+  "t": "Sensor de nível de combustível: sinal baixo",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Carroceria",
+  "u": "ok"
+ },
+ "P0463": {
+  "t": "Sensor de nível de combustível: sinal alto",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Carroceria",
+  "u": "ok"
+ },
+ "P0464": {
+  "t": "Sensor de nível de combustível: intermitente",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Carroceria",
+  "u": "ok"
+ },
  "P0480": {
   "t": "Circuito do eletroventilador 1 com falha",
   "s": "alta",
@@ -1384,6 +3416,70 @@
    "Ver se o ventilador liga com o motor quente",
    "Acompanhar a temperatura da água"
   ]
+ },
+ "P0482": {
+  "t": "Ventoinha 3: circuito de controle",
+  "s": "media",
+  "c": [
+   "Ventoinha ou relé com defeito",
+   "Fusível queimado",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Testar a ventoinha com alimentação direta",
+   "Conferir relé e fusível",
+   "Inspecionar o conector"
+  ],
+  "sy": "Arrefecimento",
+  "u": "ok"
+ },
+ "P0483": {
+  "t": "Ventoinha: verificação de funcionamento",
+  "s": "media",
+  "c": [
+   "Ventoinha ou relé com defeito",
+   "Fusível queimado",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Testar a ventoinha com alimentação direta",
+   "Conferir relé e fusível",
+   "Inspecionar o conector"
+  ],
+  "sy": "Arrefecimento",
+  "u": "ok"
+ },
+ "P0484": {
+  "t": "Ventoinha: sobrecorrente",
+  "s": "media",
+  "c": [
+   "Ventoinha ou relé com defeito",
+   "Fusível queimado",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Testar a ventoinha com alimentação direta",
+   "Conferir relé e fusível",
+   "Inspecionar o conector"
+  ],
+  "sy": "Arrefecimento",
+  "u": "ok"
+ },
+ "P0485": {
+  "t": "Ventoinha: alimentação ou terra",
+  "s": "media",
+  "c": [
+   "Ventoinha ou relé com defeito",
+   "Fusível queimado",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Testar a ventoinha com alimentação direta",
+   "Conferir relé e fusível",
+   "Inspecionar o conector"
+  ],
+  "sy": "Arrefecimento",
+  "u": "ok"
  },
  "P0500": {
   "t": "Sensor de velocidade do veículo com falha",
@@ -1479,6 +3575,86 @@
    "Procurar vazamento de vácuo"
   ]
  },
+ "P0508": {
+  "t": "Controle de marcha lenta: sinal baixo",
+  "s": "media",
+  "c": [
+   "Corpo de borboleta ou atuador de marcha lenta sujo",
+   "Entrada de ar falsa",
+   "Sensor de posição"
+  ],
+  "v": [
+   "Limpar o corpo de borboleta",
+   "Fazer a adaptação da marcha lenta",
+   "Procurar mangueiras soltas ou rachadas"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0509": {
+  "t": "Controle de marcha lenta: sinal alto",
+  "s": "media",
+  "c": [
+   "Corpo de borboleta ou atuador de marcha lenta sujo",
+   "Entrada de ar falsa",
+   "Sensor de posição"
+  ],
+  "v": [
+   "Limpar o corpo de borboleta",
+   "Fazer a adaptação da marcha lenta",
+   "Procurar mangueiras soltas ou rachadas"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0510": {
+  "t": "Chave de posição da borboleta fechada",
+  "s": "baixa",
+  "c": [
+   "Corpo de borboleta ou atuador de marcha lenta sujo",
+   "Entrada de ar falsa",
+   "Sensor de posição"
+  ],
+  "v": [
+   "Limpar o corpo de borboleta",
+   "Fazer a adaptação da marcha lenta",
+   "Procurar mangueiras soltas ou rachadas"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0512": {
+  "t": "Circuito do pedido de partida",
+  "s": "media",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P0513": {
+  "t": "Chave imobilizadora incorreta",
+  "s": "alta",
+  "c": [
+   "Falha interna do módulo",
+   "Alimentação ou terra do módulo fraca",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Ler os códigos com scanner completo",
+   "Procurar diagnóstico com a marca"
+  ],
+  "sy": "Carroceria",
+  "u": "evite"
+ },
  "P0520": {
   "t": "Circuito do sensor de pressão do óleo com falha",
   "s": "media",
@@ -1521,6 +3697,22 @@
    "Medir a pressão com manômetro em oficina"
   ]
  },
+ "P0523": {
+  "t": "Sensor de pressão do óleo: sinal alto",
+  "s": "alta",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
  "P0524": {
   "t": "Pressão do óleo do motor muito baixa",
   "s": "alta",
@@ -1548,6 +3740,150 @@
    "Verificar a carga do ar-condicionado em oficina"
   ]
  },
+ "P0531": {
+  "t": "Sensor de pressão do ar-condicionado: faixa ou desempenho",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Climatização",
+  "u": "ok"
+ },
+ "P0532": {
+  "t": "Sensor de pressão do ar-condicionado: sinal baixo",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Climatização",
+  "u": "ok"
+ },
+ "P0533": {
+  "t": "Sensor de pressão do ar-condicionado: sinal alto",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Climatização",
+  "u": "ok"
+ },
+ "P0534": {
+  "t": "Perda de gás refrigerante do ar-condicionado",
+  "s": "baixa",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Climatização",
+  "u": "ok"
+ },
+ "P0550": {
+  "t": "Sensor de pressão da direção hidráulica: circuito",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Direção",
+  "u": "ok"
+ },
+ "P0551": {
+  "t": "Sensor de pressão da direção hidráulica: faixa ou desempenho",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Direção",
+  "u": "ok"
+ },
+ "P0552": {
+  "t": "Sensor de pressão da direção hidráulica: sinal baixo",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Direção",
+  "u": "ok"
+ },
+ "P0553": {
+  "t": "Sensor de pressão da direção hidráulica: sinal alto",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Direção",
+  "u": "ok"
+ },
+ "P0554": {
+  "t": "Sensor de pressão da direção hidráulica: intermitente",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Direção",
+  "u": "ok"
+ },
  "P0560": {
   "t": "Tensão do sistema com falha",
   "s": "media",
@@ -1560,6 +3896,22 @@
    "Medir a tensão com o motor desligado (≈12,6 V) e ligado (≈13,8 a 14,6 V)",
    "Limpar e apertar os terminais da bateria"
   ]
+ },
+ "P0561": {
+  "t": "Tensão do sistema instável",
+  "s": "media",
+  "c": [
+   "Bateria fraca ou descarregada",
+   "Alternador ou regulador com defeito",
+   "Cabos e terras oxidados"
+  ],
+  "v": [
+   "Medir a tensão com motor desligado e ligado",
+   "Testar o alternador",
+   "Limpar polos e terras"
+  ],
+  "sy": "Elétrica",
+  "u": "ok"
  },
  "P0562": {
   "t": "Tensão do sistema baixa",
@@ -1586,6 +3938,70 @@
    "Medir a tensão com o motor desligado (≈12,6 V) e ligado (≈13,8 a 14,6 V)",
    "Limpar e apertar os terminais da bateria"
   ]
+ },
+ "P0564": {
+  "t": "Controle de velocidade: entrada A",
+  "s": "baixa",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Controle de cruzeiro",
+  "u": "ok"
+ },
+ "P0571": {
+  "t": "Interruptor do freio A (controle de cruzeiro): circuito",
+  "s": "media",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Controle de cruzeiro",
+  "u": "ok"
+ },
+ "P0572": {
+  "t": "Interruptor do freio A: sinal baixo",
+  "s": "media",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Controle de cruzeiro",
+  "u": "ok"
+ },
+ "P0573": {
+  "t": "Interruptor do freio A: sinal alto",
+  "s": "media",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Controle de cruzeiro",
+  "u": "ok"
  },
  "P0600": {
   "t": "Falha na comunicação serial do módulo de injeção",
@@ -1678,6 +4094,54 @@
    "Levar a uma oficina com equipamento da marca"
   ]
  },
+ "P0607": {
+  "t": "Desempenho do módulo de controle",
+  "s": "alta",
+  "c": [
+   "Falha interna do módulo",
+   "Alimentação ou terra do módulo fraca",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Ler os códigos com scanner completo",
+   "Procurar diagnóstico com a marca"
+  ],
+  "sy": "Módulo",
+  "u": "evite"
+ },
+ "P0610": {
+  "t": "Opções do veículo no módulo: erro",
+  "s": "media",
+  "c": [
+   "Falha interna do módulo",
+   "Alimentação ou terra do módulo fraca",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Ler os códigos com scanner completo",
+   "Procurar diagnóstico com a marca"
+  ],
+  "sy": "Módulo",
+  "u": "ok"
+ },
+ "P0615": {
+  "t": "Relé de partida: circuito",
+  "s": "media",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Elétrica",
+  "u": "ok"
+ },
  "P0620": {
   "t": "Circuito de controle do alternador com falha",
   "s": "media",
@@ -1691,6 +4155,22 @@
    "Conferir o conector do alternador"
   ]
  },
+ "P0621": {
+  "t": "Luz do alternador: circuito",
+  "s": "baixa",
+  "c": [
+   "Bateria fraca ou descarregada",
+   "Alternador ou regulador com defeito",
+   "Cabos e terras oxidados"
+  ],
+  "v": [
+   "Medir a tensão com motor desligado e ligado",
+   "Testar o alternador",
+   "Limpar polos e terras"
+  ],
+  "sy": "Elétrica",
+  "u": "ok"
+ },
  "P0622": {
   "t": "Circuito de campo do alternador com falha",
   "s": "media",
@@ -1703,6 +4183,86 @@
    "Medir a tensão de carga com o motor ligado",
    "Conferir o conector do alternador"
   ]
+ },
+ "P0627": {
+  "t": "Bomba de combustível A: circuito aberto",
+  "s": "alta",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0628": {
+  "t": "Bomba de combustível A: sinal baixo",
+  "s": "alta",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0629": {
+  "t": "Bomba de combustível A: sinal alto",
+  "s": "alta",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P0630": {
+  "t": "VIN não programado ou incompatível",
+  "s": "media",
+  "c": [
+   "Falha interna do módulo",
+   "Alimentação ou terra do módulo fraca",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Ler os códigos com scanner completo",
+   "Procurar diagnóstico com a marca"
+  ],
+  "sy": "Módulo",
+  "u": "ok"
+ },
+ "P0633": {
+  "t": "Chave imobilizadora não programada",
+  "s": "alta",
+  "c": [
+   "Falha interna do módulo",
+   "Alimentação ou terra do módulo fraca",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Ler os códigos com scanner completo",
+   "Procurar diagnóstico com a marca"
+  ],
+  "sy": "Carroceria",
+  "u": "evite"
  },
  "P0638": {
   "t": "Atuador do corpo de borboleta fora do esperado",
@@ -1731,6 +4291,86 @@
    "Inspecionar o chicote do motor"
   ]
  },
+ "P0642": {
+  "t": "Tensão de referência de sensores A: baixa",
+  "s": "media",
+  "c": [
+   "Bateria fraca ou descarregada",
+   "Alternador ou regulador com defeito",
+   "Cabos e terras oxidados"
+  ],
+  "v": [
+   "Medir a tensão com motor desligado e ligado",
+   "Testar o alternador",
+   "Limpar polos e terras"
+  ],
+  "sy": "Elétrica",
+  "u": "ok"
+ },
+ "P0643": {
+  "t": "Tensão de referência de sensores A: alta",
+  "s": "media",
+  "c": [
+   "Bateria fraca ou descarregada",
+   "Alternador ou regulador com defeito",
+   "Cabos e terras oxidados"
+  ],
+  "v": [
+   "Medir a tensão com motor desligado e ligado",
+   "Testar o alternador",
+   "Limpar polos e terras"
+  ],
+  "sy": "Elétrica",
+  "u": "ok"
+ },
+ "P0645": {
+  "t": "Relé da embreagem do ar-condicionado: circuito",
+  "s": "baixa",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Climatização",
+  "u": "ok"
+ },
+ "P0650": {
+  "t": "Luz de injeção (MIL): circuito de controle",
+  "s": "baixa",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Painel",
+  "u": "ok"
+ },
+ "P0651": {
+  "t": "Tensão de referência de sensores B: circuito",
+  "s": "media",
+  "c": [
+   "Bateria fraca ou descarregada",
+   "Alternador ou regulador com defeito",
+   "Cabos e terras oxidados"
+  ],
+  "v": [
+   "Medir a tensão com motor desligado e ligado",
+   "Testar o alternador",
+   "Limpar polos e terras"
+  ],
+  "sy": "Elétrica",
+  "u": "ok"
+ },
  "P0700": {
   "t": "Módulo da transmissão registrou uma falha",
   "s": "media",
@@ -1741,5 +4381,1029 @@
   "v": [
    "Ler os códigos do módulo da transmissão com equipamento da marca"
   ]
+ },
+ "P0701": {
+  "t": "Controle do câmbio: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0702": {
+  "t": "Controle do câmbio: falha elétrica",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0703": {
+  "t": "Interruptor do freio B: circuito",
+  "s": "media",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0704": {
+  "t": "Interruptor da embreagem: circuito",
+  "s": "baixa",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0705": {
+  "t": "Sensor de faixa do câmbio (P/R/N/D): circuito",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0706": {
+  "t": "Sensor de faixa do câmbio (P/R/N/D): faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0707": {
+  "t": "Sensor de faixa do câmbio (P/R/N/D): sinal baixo",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0708": {
+  "t": "Sensor de faixa do câmbio (P/R/N/D): sinal alto",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0709": {
+  "t": "Sensor de faixa do câmbio (P/R/N/D): intermitente",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0710": {
+  "t": "Sensor de temperatura do óleo do câmbio: circuito",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0711": {
+  "t": "Sensor de temperatura do óleo do câmbio: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0712": {
+  "t": "Sensor de temperatura do óleo do câmbio: sinal baixo",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0713": {
+  "t": "Sensor de temperatura do óleo do câmbio: sinal alto",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0714": {
+  "t": "Sensor de temperatura do óleo do câmbio: intermitente",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0715": {
+  "t": "Sensor de velocidade de entrada do câmbio: circuito",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0716": {
+  "t": "Sensor de velocidade de entrada do câmbio: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0717": {
+  "t": "Sensor de velocidade de entrada do câmbio: sinal baixo",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0718": {
+  "t": "Sensor de velocidade de entrada do câmbio: sinal alto",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0720": {
+  "t": "Sensor de velocidade de saída do câmbio: circuito",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0721": {
+  "t": "Sensor de velocidade de saída do câmbio: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0722": {
+  "t": "Sensor de velocidade de saída do câmbio: sinal baixo",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0723": {
+  "t": "Sensor de velocidade de saída do câmbio: sinal alto",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0725": {
+  "t": "Sinal de rotação do motor para o câmbio: circuito",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0730": {
+  "t": "Relação de marcha incorreta",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
+ },
+ "P0731": {
+  "t": "Relação incorreta na 1ª marcha",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
+ },
+ "P0732": {
+  "t": "Relação incorreta na 2ª marcha",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
+ },
+ "P0733": {
+  "t": "Relação incorreta na 3ª marcha",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
+ },
+ "P0734": {
+  "t": "Relação incorreta na 4ª marcha",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
+ },
+ "P0735": {
+  "t": "Relação incorreta na 5ª marcha",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
+ },
+ "P0736": {
+  "t": "Relação incorreta na marcha à ré",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
+ },
+ "P0741": {
+  "t": "Conversor de torque (TCC): circuito",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0742": {
+  "t": "Conversor de torque (TCC): desempenho ou preso desligado",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0743": {
+  "t": "Conversor de torque (TCC): preso ligado",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0744": {
+  "t": "Conversor de torque (TCC): falha elétrica",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0745": {
+  "t": "Conversor de torque (TCC): intermitente",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0746": {
+  "t": "Solenoide de pressão A: desempenho ou preso desligado",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0747": {
+  "t": "Solenoide de pressão A: preso ligado",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0748": {
+  "t": "Solenoide de pressão A: falha elétrica",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0749": {
+  "t": "Solenoide de pressão A: intermitente",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0750": {
+  "t": "Solenoide de mudança A: circuito",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0751": {
+  "t": "Solenoide de mudança A: desempenho ou preso desligado",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0752": {
+  "t": "Solenoide de mudança A: preso ligado",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0753": {
+  "t": "Solenoide de mudança A: falha elétrica",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0754": {
+  "t": "Solenoide de mudança A: intermitente",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0755": {
+  "t": "Solenoide de mudança B: circuito",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0756": {
+  "t": "Solenoide de mudança B: desempenho ou preso desligado",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0757": {
+  "t": "Solenoide de mudança B: preso ligado",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0758": {
+  "t": "Solenoide de mudança B: falha elétrica",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0759": {
+  "t": "Solenoide de mudança B: intermitente",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0760": {
+  "t": "Solenoide de mudança C: circuito",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0761": {
+  "t": "Solenoide de mudança C: desempenho ou preso desligado",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0762": {
+  "t": "Solenoide de mudança C: preso ligado",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0763": {
+  "t": "Solenoide de mudança C: falha elétrica",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0764": {
+  "t": "Solenoide de mudança C: intermitente",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0765": {
+  "t": "Solenoide de mudança D: circuito",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0766": {
+  "t": "Solenoide de mudança D: desempenho ou preso desligado",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0767": {
+  "t": "Solenoide de mudança D: preso ligado",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0768": {
+  "t": "Solenoide de mudança D: falha elétrica",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0769": {
+  "t": "Solenoide de mudança D: intermitente",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0780": {
+  "t": "Falha na mudança de marcha",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
+ },
+ "P0781": {
+  "t": "Falha na mudança 1ª para 2ª",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
+ },
+ "P0782": {
+  "t": "Falha na mudança 2ª para 3ª",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
+ },
+ "P0783": {
+  "t": "Falha na mudança 3ª para 4ª",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
+ },
+ "P0784": {
+  "t": "Falha na mudança 4ª para 5ª",
+  "s": "alta",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "evite"
  }
 }
