@@ -76,6 +76,7 @@ fun AppRoot(
     var obdReturn by remember { mutableStateOf<Screen>(Screen.Settings) }
     // Ajustes › Escolher tema: volta à Home e abre a galeria (consumido pela Home).
     var themesRequest by remember { mutableStateOf(false) }
+    var setupRequest by remember { mutableStateOf(false) }
     var brightnessPercent by remember { mutableIntStateOf(brightness.currentSystemPercent()) }
     val scope = rememberCoroutineScope()
     val clock by rememberClock()
@@ -303,6 +304,7 @@ fun AppRoot(
         }
     }
 
+    val setupSkipped by settings.setupSkipped.collectAsState(initial = true)
     val activeProfile by (androidx.compose.ui.platform.LocalContext.current.applicationContext as com.rocha.jancarlauncher.JancarApp).activeProfile.collectAsState()
     val isDark = dark
     val current = screen
@@ -317,7 +319,12 @@ fun AppRoot(
     JancarTheme(isDark) {
     androidx.compose.runtime.CompositionLocalProvider(com.rocha.jancarlauncher.ui.theme.LocalScreenStyles provides screenStyles) {
         val toggleTheme: () -> Unit = { scope.launch { settings.setDark(!isDark) } }
-        AnimatedContent(
+        // Primeira abertura (sem perfil e sem ter pulado) ou "Refazer o assistente" nos Ajustes.
+        val showSetup = setupRequest || (activeProfile == null && !setupSkipped)
+        if (showSetup) com.rocha.jancarlauncher.ui.setup.SetupScreen(
+            onDone = { setupRequest = false },
+            onSkip = { setupRequest = false; scope.launch { settings.setSetupSkipped(true) } },
+        ) else AnimatedContent(
             targetState = current,
             transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(180)) },
             label = "screen",
@@ -378,6 +385,7 @@ fun AppRoot(
                     { com.rocha.jancarlauncher.ui.settings.ObdSection(onOpen = { obdReturn = Screen.Settings; screen = Screen.Obd }) },
                     { com.rocha.jancarlauncher.ui.settings.MusicResumeSection() },
                     { com.rocha.jancarlauncher.ui.settings.AaSafeModeSection() },
+                    { com.rocha.jancarlauncher.ui.settings.SetupSection(onOpen = { setupRequest = true }) },
                     { com.rocha.jancarlauncher.ui.settings.WheelKeysSection() },
                     { com.rocha.jancarlauncher.ui.settings.SettingsGroup("Sistema") },
                     { com.rocha.jancarlauncher.ui.settings.AndroidSettingsSection(onOpen = { actions.openSettings(SettingsActions.MAIN) }) },

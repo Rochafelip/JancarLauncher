@@ -23,11 +23,16 @@ class ProfileStore(private val dir: File) {
     /** O id vira nome de arquivo: tudo fora de [A-Za-z0-9_-] é trocado por `_`, então `../` não escapa da pasta. */
     private fun file(id: String) = File(dir, "profile-" + id.replace(Regex("[^A-Za-z0-9_-]"), "_") + ".json")
 
-    private fun read(f: File): CarProfile? = runCatching {
-        val o = JSONObject(f.readText())
+    private fun read(f: File): CarProfile? = runCatching { parse(f.readText()) }.getOrNull()
+
+    /** Texto JSON de um perfil; `null` se estragado, vazio ou de versão futura. */
+    fun parse(text: String): CarProfile? = runCatching {
+        val o = JSONObject(text)
         if (o.getInt("version") > KNOWN_VERSION) return null
         fromJson(o)
     }.getOrNull()
+
+    fun toText(p: CarProfile): String = toJson(p).toString()
 
     private fun toJson(p: CarProfile) = JSONObject().apply {
         put("version", p.version)

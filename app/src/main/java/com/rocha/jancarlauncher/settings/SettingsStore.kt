@@ -105,6 +105,7 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     private val aaSafeModeKey = booleanPreferencesKey("aa_safe_mode")
     private val activeProfileKey = stringPreferencesKey("active_profile")
     private val profileMigratedKey = booleanPreferencesKey("profile_migrated")
+    private val setupSkippedKey = booleanPreferencesKey("setup_skipped")
     private val sensorLimitsKey = stringPreferencesKey("sensor_limits")
 
     /** Limites de alerta por sensor, texto de [com.rocha.jancarlauncher.obd.SensorLimits]. */
@@ -112,6 +113,10 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     suspend fun setSensorLimits(s: String) { ds.edit { it[sensorLimitsKey] = s } }
 
     /** Modo seguro do Android Auto: sem faixa por cima e consulta lenta enquanto ele está na frente. Padrão ligado. */
+    /** O dono tocou em "Configurar depois" no assistente: não abrir de novo sozinho. */
+    val setupSkipped: Flow<Boolean> = ds.data.map { it[setupSkippedKey] ?: false }
+    suspend fun setSetupSkipped(v: Boolean) { ds.edit { it[setupSkippedKey] = v } }
+
     val profileMigrated: Flow<Boolean> = ds.data.map { it[profileMigratedKey] ?: false }
     suspend fun setProfileMigrated() { ds.edit { it[profileMigratedKey] = true } }
 
