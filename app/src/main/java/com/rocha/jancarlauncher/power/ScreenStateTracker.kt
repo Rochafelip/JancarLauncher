@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.util.Log
 import com.rocha.jancarlauncher.MainActivity
+import com.rocha.jancarlauncher.overlay.AaEvents
 
 /**
  * Liga os broadcasts de tela ao [WakeWelcomeTracker]: tela acendeu depois de ≥ 10 min apagada → pede a Boas-vindas.
@@ -17,8 +18,11 @@ class ScreenStateTracker(private val app: Application, private val tracker: Wake
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
-                Intent.ACTION_SCREEN_OFF -> tracker.onScreenOff()
-                Intent.ACTION_SCREEN_ON -> if (tracker.onScreenOn()) showWelcome()
+                Intent.ACTION_SCREEN_OFF -> { (app as? com.rocha.jancarlauncher.JancarApp)?.log?.add("aa", AaEvents.screen(false)); tracker.onScreenOff() }
+                Intent.ACTION_SCREEN_ON -> {
+                    (app as? com.rocha.jancarlauncher.JancarApp)?.log?.add("aa", AaEvents.screen(true))
+                    if (tracker.onScreenOn()) { (app as? com.rocha.jancarlauncher.JancarApp)?.log?.add("aa", AaEvents.homeOpened("boas-vindas (tela acordou)")); showWelcome() }
+                }
             }
         }
     }

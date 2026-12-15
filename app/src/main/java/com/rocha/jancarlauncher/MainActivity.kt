@@ -1,6 +1,7 @@
 package com.rocha.jancarlauncher
 
 import android.content.Intent
+import com.rocha.jancarlauncher.overlay.AaEvents
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -20,6 +21,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val app = application as JancarApp
+        app.log.add("aa", AaEvents.homeOpened(if (savedInstanceState == null) "launcher (início)" else "launcher (recriada)"))
         val bootCount = Settings.Global.getInt(contentResolver, Settings.Global.BOOT_COUNT, -1)
         val actions = UiActions(this, app.launchController, SystemSettingsOpener(ContextSettingsStarter(this)))
         val gateway = AndroidPackageGateway(packageManager)
@@ -43,6 +45,10 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        (application as JancarApp).log.add(
+            "aa",
+            AaEvents.homeOpened(if (intent.getBooleanExtra(EXTRA_SHOW_WELCOME, false)) "boas-vindas" else "botão Home"),
+        )
         when {
             intent.getBooleanExtra(EXTRA_SHOW_WELCOME, false) -> events.tryEmit(Screen.Welcome)
             Intent.CATEGORY_HOME in (intent.categories ?: emptySet()) -> events.tryEmit(Screen.Home)

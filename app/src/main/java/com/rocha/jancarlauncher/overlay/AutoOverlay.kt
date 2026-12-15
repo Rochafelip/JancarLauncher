@@ -169,6 +169,7 @@ class AutoOverlay(private val app: JancarApp) {
         lastQuery = now
         if (foreground != loggedForeground) {
             Log.i(TAG, "app na frente: $foreground")
+            AaEvents.foregroundChange(loggedForeground, foreground)?.let { app.log.add("aa", it) }
             loggedForeground = foreground
         }
     }
@@ -182,6 +183,7 @@ class AutoOverlay(private val app: JancarApp) {
 
     private fun showView(): CardView {
         view?.let { return it }
+        app.log.add("aa", AaEvents.overlay(true))
         val v = CardView(app)
         val d = app.resources.displayMetrics.density
         // Posição salva = distância da borda direita (x) e do topo (y); padrão: canto superior direito.
@@ -224,6 +226,7 @@ class AutoOverlay(private val app: JancarApp) {
 
     private fun hideView() {
         val v = view ?: return
+        app.log.add("aa", AaEvents.overlay(false))
         view = null
         params = null
         runCatching { app.getSystemService(WindowManager::class.java).removeView(v) }
