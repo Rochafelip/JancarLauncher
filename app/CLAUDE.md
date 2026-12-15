@@ -263,3 +263,11 @@ Relato do dono: com o Waze no Android Auto (Motorola), ~2 min depois ele saía n
 - **`overlay/AaGuard`**: crash com o AA/CarPlay na frente não reabre a Home e não gasta o limite de 3/min; **modo seguro** (Ajustes › Carro, `SettingsStore.aaSafeMode`, padrão ligado): sem faixa sobre o AA e consulta de primeiro plano a cada 5 s.
 - **Logs**: `RingLog` com níveis (I/W/E) e `sink` para `system/FileLog` (`filesDir/log`, 3 arquivos × 256 KB, sobrevive ao reinício). **Ajustes › Sistema › Relatório de erros › Exportar para suporte** grava `jancar-suporte-<data>.txt` em `Android/data/<app>/files/suporte/` (`system/SupportReport`).
 - **Não testado no carro**: se o modo seguro resolve a queda do Waze; o que o registro `aa` mostra quando acontece.
+
+## Apagar códigos e biblioteca de erros (2026-12-15, 1.19.0)
+
+Spec/plano: fase 3 de `docs/superpowers/plans/2026-12-15-produto-multicarro.md`. **Muda a regra antiga "scanner só leitura, nunca 04"**: agora o modo 04 existe, mas só por `obd/ClearDtc`, com cinco guardas.
+
+- **Fluxo** (aba Falhas › "Apagar códigos"): `ClearGate` (sem adaptador/ignição/andando = bloqueado; motor em giro = aviso) → confirmação (`ClearText.confirmBody`: luz volta, monitores de emissões zerados, permanentes não saem) → **relatório salvo antes** (`ClearStore`, `filesDir/obd/clears.json`, com quadro congelado do modo 02, `FreezeFrame`) → 04 → releitura 03/07/0A. Só diz "apagado" se a releitura vier sem confirmados nem pendentes; sem resposta ou erro = "o carro não respondeu", nunca "apagado"; permanentes (0A) ficam fora da comparação.
+- **Biblioteca** `assets/obd/dtc_pt.json`: 132 → 473 códigos (P0 362, P2 65, U 46), campos opcionais `sy` (sistema) e `u` (`ok`/`evite`). Gerada por famílias de sensores (script fora do repo); o JSON é a fonte. **Sem P1 por marca e sem B/C**: não há fonte confiável aqui, e inventar o significado de um código de fabricante é pior que "sem descrição" (o aviso do fallback é neutro: "depende da marca e do modelo"). Pendente: documentação de VW/GM/Fiat/Hyundai.
+- **Não testado no carro**: resposta real ao modo 04 e ao modo 02 do adaptador e do Fox; se o carro aceita apagar com a ignição ligada e motor desligado; a releitura logo depois (`settleMs` = 1,5 s pode precisar de ajuste).
