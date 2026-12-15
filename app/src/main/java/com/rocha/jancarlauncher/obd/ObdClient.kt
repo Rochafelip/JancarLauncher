@@ -331,12 +331,8 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
      * Apaga os códigos (modo 04) na porta exclusiva: lê o quadro congelado, avisa [onBefore] (grava o relatório ANTES
      * de apagar), apaga e relê. Desconectado = `null`. O desfecho vai para o registro (tag `obd`).
      */
-    suspend fun clearCodes(onBefore: (FreezeFrame?) -> Unit): ClearOutcome? {
-        val outcome = exclusive { link ->
-            val freeze = FreezeFrame.read(link)
-            onBefore(freeze)
-            ClearDtc.run(link, System.currentTimeMillis())
-        }
+    suspend fun clearCodes(gate: () -> ClearGate, onBefore: (FreezeFrame?) -> Unit): ClearOutcome? {
+        val outcome = exclusive { link -> ClearDtc.runGuarded(link, System.currentTimeMillis(), gate, onBefore) }
         log?.add("obd", "apagar códigos: ${outcome?.let { it::class.simpleName } ?: "sem conexão"}")
         return outcome
     }

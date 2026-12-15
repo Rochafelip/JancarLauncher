@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -120,10 +121,15 @@ fun FaultsTab(
         }
     }
 
+    // O desfecho fica fora do cartão de apagar: depois de apagar de verdade o cartão some (a leitura veio limpa).
+    clearMessage?.let { Card { BasicText(it, style = JancarType.body.copy(color = c.fg)) } }
+
+    // Se o carro passa a andar (ou o adaptador cai) com a confirmação aberta, ela fecha sozinha.
+    LaunchedEffect(clearGate is ClearGate.Blocked) { if (clearGate is ClearGate.Blocked) confirming = false }
+
     result?.takeIf { it.error == null && (it.confirmed.isNotEmpty() || it.pending.isNotEmpty() || it.mil?.milOn == true) }?.let { r ->
         Card {
             BasicText("APAGAR CÓDIGOS", style = JancarType.caption.copy(color = c.muted))
-            clearMessage?.let { BasicText(it, style = JancarType.body.copy(color = c.fg)) }
             when {
                 clearing -> BasicText("Apagando e conferindo…", style = JancarType.body.copy(color = c.fg))
                 confirming -> {

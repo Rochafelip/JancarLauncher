@@ -94,6 +94,7 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     when (step) {
                         SetupStep.Nome -> SettingsCard("Como se chama o seu carro?") {
+                            BasicText("Se a central não tiver teclado, toque em Próximo: o nome fica \"Meu carro\" e dá para mudar depois.", style = JancarType.body.copy(color = c.muted))
                             BasicTextField(
                                 value = name, onValueChange = { name = it.take(30) }, singleLine = true,
                                 textStyle = JancarType.body.copy(color = c.fg, fontSize = 22.sp), cursorBrush = SolidColor(c.accent),
@@ -111,9 +112,10 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
                         }
                         SetupStep.Foto -> SettingsCard("Foto do seu carro") {
                             BasicText("Ela vira o fundo da tela inicial. Uma foto de lado ou de 3/4, com o carro no meio, fica melhor.", style = JancarType.body.copy(color = c.muted))
-                            photoFile?.let { f -> BitmapFactory.decodeFile(f.path)?.let { b ->
-                                Image(b.asImageBitmap(), null, Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(12.dp)), contentScale = ContentScale.Crop)
-                            } }
+                            val preview = remember(photoFile) { photoFile?.let { f -> BitmapFactory.decodeFile(f.path)?.asImageBitmap() } }
+                            preview?.let { b ->
+                                Image(b, null, Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(12.dp)), contentScale = ContentScale.Crop)
+                            }
                             PhotoPickerSheet(id, onPicked = { f -> photoFile = f; palette = null; builtInPhoto = null })
                         }
                         SetupStep.Paleta -> SettingsCard("Cor de destaque") {
@@ -148,7 +150,12 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
                         }
                         SetupStep.Permissoes -> SettingsCard("Permissões") {
                             BasicText("Para a faixa sobre o Android Auto e a música na Home. Cada botão abre a tela do Android.", style = JancarType.body.copy(color = c.muted))
-                            fun open(i: Intent) { runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
+                            fun open(i: Intent) {
+                                // Sem essa tela no firmware: cai nos Ajustes gerais (mesmo caminho dos chips da Home).
+                                runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure {
+                                    com.rocha.jancarlauncher.launch.SystemSettingsOpener(com.rocha.jancarlauncher.launch.ContextSettingsStarter(ctx)).open(com.rocha.jancarlauncher.launch.SettingsActions.MAIN)
+                                }
+                            }
                             SettingsButton("Uso de apps (saber o app da frente)", onClick = { open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) })
                             SettingsButton("Aparecer sobre outros apps", onClick = { open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${ctx.packageName}"))) })
                             SettingsButton("Acesso às notificações (música do celular)", onClick = { open(Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")) })
@@ -170,7 +177,7 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
                             scope.launch { app.activateProfile(p); onDone() }
                         })
                     } else {
-                        SettingsButton("Próximo", accent = true, enabled = step != SetupStep.Nome || name.isNotBlank(), onClick = { go(flow.next()) })
+                        SettingsButton("Próximo", accent = true, onClick = { go(flow.next()) })
                     }
                 }
             }

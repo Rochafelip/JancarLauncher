@@ -112,7 +112,6 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     val sensorLimits: Flow<String> = ds.data.map { it[sensorLimitsKey] ?: "" }
     suspend fun setSensorLimits(s: String) { ds.edit { it[sensorLimitsKey] = s } }
 
-    /** Modo seguro do Android Auto: sem faixa por cima e consulta lenta enquanto ele está na frente. Padrão ligado. */
     /** O dono tocou em "Configurar depois" no assistente: não abrir de novo sozinho. */
     val setupSkipped: Flow<Boolean> = ds.data.map { it[setupSkippedKey] ?: false }
     suspend fun setSetupSkipped(v: Boolean) { ds.edit { it[setupSkippedKey] = v } }
@@ -126,6 +125,7 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     }
     val activeProfileId: Flow<String?> = ds.data.map { it[activeProfileKey] }
     suspend fun setActiveProfileId(id: String?) { ds.edit { if (id == null) it.remove(activeProfileKey) else it[activeProfileKey] = id } }
+    /** Modo seguro do Android Auto: sem faixa por cima e consulta lenta enquanto ele está na frente. Padrão ligado. */
     val aaSafeMode: Flow<Boolean> = ds.data.map { it[aaSafeModeKey] ?: true }
     suspend fun setAaSafeMode(on: Boolean) { ds.edit { it[aaSafeModeKey] = on } }
 

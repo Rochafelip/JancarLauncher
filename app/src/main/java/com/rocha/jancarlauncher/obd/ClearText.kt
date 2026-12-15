@@ -17,6 +17,8 @@ object ClearText {
         is ClearOutcome.Cleared -> "Códigos apagados. Releitura sem códigos."
         is ClearOutcome.StillThere -> "A releitura ainda mostra ${o.codes.joinToString(", ")}: o defeito continua ou voltou."
         ClearOutcome.NotAccepted -> "O carro recusou o pedido. Tente com a ignição ligada e o motor desligado."
+        is ClearOutcome.Refused -> "Nada foi apagado. " + o.text
+        ClearOutcome.NotSaved -> "Não consegui gravar o relatório antes de apagar, então nada foi apagado. Verifique o espaço na memória."
         ClearOutcome.NoAnswer -> "O carro não respondeu. Não dá para afirmar que os códigos saíram; leia as falhas de novo."
     }
 }

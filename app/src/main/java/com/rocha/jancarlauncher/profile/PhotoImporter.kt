@@ -3,6 +3,8 @@ package com.rocha.jancarlauncher.profile
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.net.Uri
 import java.io.File
 
@@ -16,16 +18,29 @@ object PhotoImporter {
         return maxOf(1, (w * f).toInt()) to maxOf(1, (h * f).toInt())
     }
 
+    /** Graus a girar para a foto ficar em pé, pela etiqueta EXIF de orientação (3 = 180°, 6 = 90°, 8 = 270°; o resto = 0). */
+    fun rotationDegrees(exifOrientation: Int): Int = when (exifOrientation) { 3 -> 180; 6 -> 90; 8 -> 270; else -> 0 }
+
     /** Grava JPEG q85 em `filesDir/profile/photo-<id>.jpg`; `null` em qualquer falha (arquivo ruim, sem memória). */
     fun import(context: Context, uri: Uri, id: String): File? = runCatching {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-        val (tw, th) = targetSize(bounds.outWidth, bounds.outHeight)
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+        val degrees = rotationDegrees(
+            context.contentResolver.openInputStream(uri)?.use {
+                runCatching { ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1) }.getOrDefault(1)
+            } ?: 1,
+        )
+        // Tamanho final já com a foto em pé (girada 90/270 troca largura e altura).
+        val swap = degrees == 90 || degrees == 270
+        val (tw, th) = if (swap) targetSize(bounds.outHeight, bounds.outWidth) else targetSize(bounds.outWidth, bounds.outHeight)
+        val bw = if (swap) bounds.outHeight else bounds.outWidth
+        val bh = if (swap) bounds.outWidth else bounds.outHeight
         var sample = 1
-        while (bounds.outWidth / (sample * 2) >= tw && bounds.outHeight / (sample * 2) >= th) sample *= 2
+        while (bw / (sample * 2) >= tw && bh / (sample * 2) >= th) sample *= 2
         val opts = BitmapFactory.Options().apply { inSampleSize = sample }
-        val decoded = context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) } ?: return null
+        val raw = context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) } ?: return null
+        val decoded = if (degrees == 0) raw else Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, Matrix().apply { postRotate(degrees.toFloat()) }, true)
         val scaled = if (decoded.width > tw || decoded.height > th) Bitmap.createScaledBitmap(decoded, tw, th, true) else decoded
         val dir = File(context.filesDir, "profile").apply { mkdirs() }
         val out = File(dir, "photo-" + id.replace(Regex("[^A-Za-z0-9_-]"), "_") + ".jpg")

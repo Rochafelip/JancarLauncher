@@ -155,8 +155,19 @@ fun ObdRoute(onBack: () -> Unit) {
                     scope.launch {
                         clearing = true
                         clearMessage = null
-                        val profile: String? = null // vira o nome do perfil do carro na Fase 5
-                        val outcome = app.obd.clearCodes { freeze ->
+                        val profile: String? = app.activeProfile.value?.name
+                        // Confere de novo na hora de enviar (o carro pode ter andado com a confirmação aberta).
+                        val gate = {
+                            val l = app.obd.live.value
+                            ClearGate.check(
+                                connected = l.status == com.rocha.jancarlauncher.obd.ObdClient.Status.Connected ||
+                                    l.status == com.rocha.jancarlauncher.obd.ObdClient.Status.NoFuelData,
+                                milAnswered = before.mil != null, speedKmh = l.speedKmh, rpm = l.rpm,
+                            )
+                        }
+                        var frozen: com.rocha.jancarlauncher.obd.FreezeFrame? = null
+                        val outcome = app.obd.clearCodes(gate) { freeze ->
+                            frozen = freeze
                             app.clearStore.add(com.rocha.jancarlauncher.obd.ClearRecord(
                                 System.currentTimeMillis(), profile, before, freeze, "Iniciado",
                             ))
@@ -165,7 +176,7 @@ fun ObdRoute(onBack: () -> Unit) {
                             clearMessage = "OBD não conectado."
                         } else {
                             app.clearStore.add(com.rocha.jancarlauncher.obd.ClearRecord(
-                                System.currentTimeMillis(), profile, before, null, outcome::class.simpleName ?: "?",
+                                System.currentTimeMillis(), profile, before, frozen, outcome::class.simpleName ?: "?",
                             ))
                             clearMessage = ClearText.outcomeLine(outcome)
                             val after = when (outcome) {

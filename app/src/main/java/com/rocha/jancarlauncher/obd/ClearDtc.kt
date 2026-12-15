@@ -12,6 +12,12 @@ sealed interface ClearOutcome {
 
     /** Sem resposta útil ao 04 ou à releitura: não se sabe se apagou. Nunca tratado como apagado. */
     object NoAnswer : ClearOutcome
+
+    /** A barreira (carro andando, adaptador caiu…) fechou antes de enviar o 04: nada foi apagado. */
+    data class Refused(val text: String) : ClearOutcome
+
+    /** O relatório de antes não pôde ser gravado (disco cheio…): o 04 não foi enviado. */
+    object NotSaved : ClearOutcome
 }
 
 /**
@@ -20,6 +26,25 @@ sealed interface ClearOutcome {
  */
 object ClearDtc {
     private const val TIMEOUT_MS = 6_000L
+
+    /**
+     * Fluxo completo com as barreiras: confere [gate] antes de tudo e de novo logo antes do 04, lê o quadro congelado e
+     * entrega a [onBefore] (grava o relatório); se ela falhar, o 04 não vai. O 04 só sai com o relatório gravado.
+     */
+    fun runGuarded(
+        link: ElmLink,
+        nowMs: Long,
+        gate: () -> ClearGate,
+        onBefore: (FreezeFrame?) -> Unit,
+        settleMs: Long = 1_500,
+        sleep: (Long) -> Unit = Thread::sleep,
+    ): ClearOutcome {
+        (gate() as? ClearGate.Blocked)?.let { return ClearOutcome.Refused(it.text) }
+        val freeze = FreezeFrame.read(link)
+        try { onBefore(freeze) } catch (_: Exception) { return ClearOutcome.NotSaved }
+        (gate() as? ClearGate.Blocked)?.let { return ClearOutcome.Refused(it.text) }
+        return run(link, nowMs, settleMs, sleep)
+    }
 
     fun run(link: ElmLink, nowMs: Long, settleMs: Long = 1_500, sleep: (Long) -> Unit = Thread::sleep): ClearOutcome {
         val accepted = try {

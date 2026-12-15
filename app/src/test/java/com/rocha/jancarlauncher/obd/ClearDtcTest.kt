@@ -66,4 +66,33 @@ class ClearDtcTest {
         assertEquals(ClearGate.Ok, ClearGate.check(true, true, 0f, 0f))
         assertEquals(ClearGate.Ok, ClearGate.check(true, true, null, null))
     }
+
+    private fun guarded(car: Car, gate: () -> ClearGate, onBefore: (FreezeFrame?) -> Unit = {}) =
+        ClearDtc.runGuarded(car, 1L, gate, onBefore, settleMs = 0, sleep = {})
+
+    @Test fun guarded_blockedAtTheLastMoment_neverSends04() {
+        val car = Car("44")
+        val o = guarded(car, { ClearGate.Blocked("Só é possível apagar com o carro parado.") })
+        assertTrue(o is ClearOutcome.Refused)
+        assertTrue("04" !in car.sent)
+    }
+
+    @Test fun guarded_gateTurnsBlockedAfterReportSaved_neverSends04() {
+        val car = Car("44")
+        var moving = false
+        val o = guarded(car, { if (moving) ClearGate.Blocked("andando") else ClearGate.Ok }, onBefore = { moving = true })
+        assertTrue(o is ClearOutcome.Refused)
+        assertTrue("04" !in car.sent)
+    }
+
+    @Test fun guarded_reportCannotBeSaved_neverSends04() {
+        val car = Car("44")
+        val o = guarded(car, { ClearGate.Ok }, onBefore = { throw IOException("disco cheio") })
+        assertEquals(ClearOutcome.NotSaved, o)
+        assertTrue("04" !in car.sent)
+    }
+
+    @Test fun guarded_ok_clears() {
+        assertTrue(guarded(Car("44"), { ClearGate.Ok }) is ClearOutcome.Cleared)
+    }
 }

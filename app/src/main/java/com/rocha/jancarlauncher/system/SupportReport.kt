@@ -5,7 +5,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** Texto único para mandar ao suporte: versão, perfil, adaptador, log, erros e leituras de falhas. Sem dados pessoais. */
+/** Texto único para mandar ao suporte: versão, perfil, adaptador, log, erros e leituras de falhas. Sem nome, e-mail ou localização; traz o endereço do adaptador OBD e o registro de eventos (inclui títulos de músicas/estações), então confira antes de enviar. */
 object SupportReport {
     fun build(
         version: String,

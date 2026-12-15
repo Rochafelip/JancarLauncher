@@ -149,11 +149,19 @@ class CanBusClient(context: Context, private val log: com.rocha.jancarlauncher.s
         }
     }
 
-    /** Falso quando o perfil do carro não usa o CAN (só OBD): `connect()` não faz nada. */
-    @Volatile var enabled: Boolean = true
+    @Volatile private var enabledNow = true
+    @Volatile private var enabledWanted = true
+
+    /**
+     * Falso quando o perfil do carro não usa o CAN (só OBD): `connect()` não faz nada. Mudar com a conexão em uso só
+     * vale quando o último `disconnect()` zera a contagem, senão um `disconnect()` sem `connect()` derrubaria quem usa.
+     */
+    var enabled: Boolean
+        get() = enabledWanted
+        set(v) { enabledWanted = v; if (users == 0) enabledNow = v }
 
     fun connect() {
-        if (!enabled) return
+        if (!enabledNow) return
         if (users++ > 0) return
         wantConnected = true
         val intent = Intent(ACTION).setComponent(ComponentName(PKG, SERVICE))
@@ -164,6 +172,7 @@ class CanBusClient(context: Context, private val log: com.rocha.jancarlauncher.s
 
     fun disconnect() {
         if (users == 0 || --users > 0) return
+        enabledNow = enabledWanted
         wantConnected = false
         main.removeCallbacksAndMessages(null)
         bg.post { runCatching { transact(T_UNREGISTER_LISTENER) { it.writeStrongBinder(listener) }?.recycle() } }
