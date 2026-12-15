@@ -73,6 +73,7 @@ class JancarApp : Application() {
 
     // Scanner de falhas: últimas leituras e a tabela própria de códigos em português.
     val scanHistory: ScanHistory by lazy { ScanHistory(File(filesDir, "obd")) }
+    val clearStore: com.rocha.jancarlauncher.obd.ClearStore by lazy { com.rocha.jancarlauncher.obd.ClearStore(File(filesDir, "obd")) }
     val dtcCatalog: DtcCatalog by lazy {
         DtcCatalog(runCatching { assets.open("obd/dtc_pt.json").bufferedReader().use { it.readText() } }.getOrDefault("{}"))
     }
