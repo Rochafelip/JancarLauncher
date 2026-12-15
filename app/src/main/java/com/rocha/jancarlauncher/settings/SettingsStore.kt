@@ -103,6 +103,11 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     suspend fun setResumeMusic(on: Boolean) { ds.edit { it[resumeMusicKey] = on } }
     private val resumeMusicKey = booleanPreferencesKey("resume_music")
     private val aaSafeModeKey = booleanPreferencesKey("aa_safe_mode")
+    private val sensorLimitsKey = stringPreferencesKey("sensor_limits")
+
+    /** Limites de alerta por sensor, texto de [com.rocha.jancarlauncher.obd.SensorLimits]. */
+    val sensorLimits: Flow<String> = ds.data.map { it[sensorLimitsKey] ?: "" }
+    suspend fun setSensorLimits(s: String) { ds.edit { it[sensorLimitsKey] = s } }
 
     /** Modo seguro do Android Auto: sem faixa por cima e consulta lenta enquanto ele está na frente. Padrão ligado. */
     val aaSafeMode: Flow<Boolean> = ds.data.map { it[aaSafeModeKey] ?: true }
