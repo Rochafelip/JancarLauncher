@@ -327,6 +327,20 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
 
     suspend fun <T> exclusive(block: (ElmLink) -> T): T? = kotlinx.coroutines.withContext(Dispatchers.IO) { gate.use(block) }
 
+    /**
+     * Apaga os códigos (modo 04) na porta exclusiva: lê o quadro congelado, avisa [onBefore] (grava o relatório ANTES
+     * de apagar), apaga e relê. Desconectado = `null`. O desfecho vai para o registro (tag `obd`).
+     */
+    suspend fun clearCodes(onBefore: (FreezeFrame?) -> Unit): ClearOutcome? {
+        val outcome = exclusive { link ->
+            val freeze = FreezeFrame.read(link)
+            onBefore(freeze)
+            ClearDtc.run(link, System.currentTimeMillis())
+        }
+        log?.add("obd", "apagar códigos: ${outcome?.let { it::class.simpleName } ?: "sem conexão"}")
+        return outcome
+    }
+
     /** Lê as falhas do carro (só leitura). Desconectado = resultado com erro, sem códigos. */
     suspend fun scan(): ScanResult {
         val now = System.currentTimeMillis()

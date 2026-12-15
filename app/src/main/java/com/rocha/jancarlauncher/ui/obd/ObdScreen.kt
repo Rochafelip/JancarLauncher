@@ -23,6 +23,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import com.rocha.jancarlauncher.obd.ScanGate
+import com.rocha.jancarlauncher.obd.ClearGate
+import com.rocha.jancarlauncher.obd.ClearOutcome
+import com.rocha.jancarlauncher.obd.ClearText
 import com.rocha.jancarlauncher.obd.ScanResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -115,6 +118,8 @@ fun ObdRoute(onBack: () -> Unit) {
     val app = androidx.compose.ui.platform.LocalContext.current.applicationContext as com.rocha.jancarlauncher.JancarApp
     val live by app.obd.live.collectAsState()
     var scanning by remember { mutableStateOf(false) }
+    var clearing by remember { mutableStateOf(false) }
+    var clearMessage by remember { mutableStateOf<String?>(null) }
     var result by remember { mutableStateOf<ScanResult?>(null) }
     var history by remember { mutableStateOf(emptyList<ScanResult>()) }
     val scope = rememberCoroutineScope()
@@ -136,6 +141,46 @@ fun ObdRoute(onBack: () -> Unit) {
                 scanning = scanning,
                 result = result,
                 history = history,
+                clearGate = ClearGate.check(
+                    connected = live.status == com.rocha.jancarlauncher.obd.ObdClient.Status.Connected ||
+                        live.status == com.rocha.jancarlauncher.obd.ObdClient.Status.NoFuelData,
+                    milAnswered = result?.mil != null,
+                    speedKmh = live.speedKmh,
+                    rpm = live.rpm,
+                ),
+                clearing = clearing,
+                clearMessage = clearMessage,
+                onClear = {
+                    val before = result ?: return@FaultsTab
+                    scope.launch {
+                        clearing = true
+                        clearMessage = null
+                        val profile: String? = null // vira o nome do perfil do carro na Fase 5
+                        val outcome = app.obd.clearCodes { freeze ->
+                            app.clearStore.add(com.rocha.jancarlauncher.obd.ClearRecord(
+                                System.currentTimeMillis(), profile, before, freeze, "Iniciado",
+                            ))
+                        }
+                        if (outcome == null) {
+                            clearMessage = "OBD não conectado."
+                        } else {
+                            app.clearStore.add(com.rocha.jancarlauncher.obd.ClearRecord(
+                                System.currentTimeMillis(), profile, before, null, outcome::class.simpleName ?: "?",
+                            ))
+                            clearMessage = ClearText.outcomeLine(outcome)
+                            val after = when (outcome) {
+                                is ClearOutcome.Cleared -> outcome.after
+                                is ClearOutcome.StillThere -> outcome.after
+                                else -> null
+                            }
+                            if (after != null) {
+                                history = withContext(Dispatchers.IO) { app.scanHistory.add(after); app.scanHistory.list() }
+                                result = after
+                            }
+                        }
+                        clearing = false
+                    }
+                },
                 catalog = app.dtcCatalog,
                 onScan = {
                     scope.launch {

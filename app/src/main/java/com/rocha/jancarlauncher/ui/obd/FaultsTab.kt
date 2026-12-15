@@ -31,6 +31,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.rocha.jancarlauncher.obd.ClearGate
+import com.rocha.jancarlauncher.obd.ClearText
 import com.rocha.jancarlauncher.obd.DtcCatalog
 import com.rocha.jancarlauncher.obd.ScanResult
 import com.rocha.jancarlauncher.obd.Severity
@@ -53,9 +55,14 @@ fun FaultsTab(
     history: List<ScanResult>,
     catalog: DtcCatalog,
     onScan: () -> Unit,
+    clearGate: ClearGate = ClearGate.Blocked(""),
+    clearing: Boolean = false,
+    clearMessage: String? = null,
+    onClear: () -> Unit = {},
 ) {
     val c = JTheme.colors
     var open by remember { mutableStateOf<String?>(null) }
+    var confirming by remember { mutableStateOf(false) }
 
     Card {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -108,6 +115,31 @@ fun FaultsTab(
                 }
             }
             Small("Um código indica a condição que a central detectou; não confirma que uma peça está com defeito.")
+        }
+    }
+
+    result?.takeIf { it.error == null && (it.confirmed.isNotEmpty() || it.pending.isNotEmpty() || it.mil?.milOn == true) }?.let { r ->
+        Card {
+            BasicText("APAGAR CÓDIGOS", style = JancarType.caption.copy(color = c.muted))
+            clearMessage?.let { BasicText(it, style = JancarType.body.copy(color = c.fg)) }
+            when {
+                clearing -> BasicText("Apagando e conferindo…", style = JancarType.body.copy(color = c.fg))
+                confirming -> {
+                    BasicText(
+                        ClearText.confirmBody(r.confirmed.size, r.pending.size, r.permanent?.size ?: 0),
+                        style = JancarType.body.copy(color = c.fg, fontSize = 15.sp),
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        ActionButton("CANCELAR", true) { confirming = false }
+                        ActionButton("APAGAR", true, danger = true) { confirming = false; onClear() }
+                    }
+                }
+                else -> {
+                    (clearGate as? ClearGate.Blocked)?.text?.takeIf { it.isNotEmpty() }?.let { Small(it) }
+                    (clearGate as? ClearGate.Warn)?.let { Small(it.text) }
+                    ActionButton("APAGAR CÓDIGOS", clearGate !is ClearGate.Blocked) { confirming = true }
+                }
+            }
         }
     }
 
@@ -190,4 +222,20 @@ private fun Small(text: String, strong: Boolean = false) {
             fontWeight = if (strong) FontWeight.W600 else FontWeight.W400,
         ),
     )
+}
+
+@Composable
+private fun ActionButton(label: String, enabled: Boolean, danger: Boolean = false, onClick: () -> Unit) {
+    val c = JTheme.colors
+    Box(
+        Modifier
+            .heightIn(min = 60.dp)
+            .clip(RoundedCornerShape(Dimens.RadiusButton))
+            .background(if (!enabled) c.surfaceHover else if (danger) SevHigh.copy(alpha = 0.35f) else c.accent.copy(alpha = 0.28f))
+            .focusRing().clickable(enabled = enabled, role = Role.Button, onClickLabel = label, onClick = onClick)
+            .padding(horizontal = 26.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        BasicText(label, style = JancarType.chip.copy(color = if (enabled) c.fg else c.faint, letterSpacing = 1.sp))
+    }
 }
