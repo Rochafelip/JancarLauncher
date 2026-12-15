@@ -34,3 +34,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 5. 1.18.0 no carro: Waze 10 min no Motorola com o modo seguro do Android Auto ligado e desligado; exportar o relatório (Relatório de erros › Exportar para suporte) e ler as linhas `aa`.
 
 6. 1.19.0 no carro: ler falhas, apagar um código de teste (ignição ligada, motor desligado, carro parado), conferir o relatório salvo e a releitura; ver as linhas `obd` do log.
+
+7. 1.20.0 no carro: abrir Viagens (melhor/pior, vs. anterior, exportar CSV e abrir no celular/PC) e Sensores (mín/máx, gráfico, definir alerta e ver a borda vermelha); conferir a fluidez da aba.
