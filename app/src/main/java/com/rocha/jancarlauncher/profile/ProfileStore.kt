@@ -1,0 +1,57 @@
+package com.rocha.jancarlauncher.profile
+
+import org.json.JSONObject
+import java.io.File
+
+/** Perfis em `dir/profile-<id>.json`. Arquivo estragado, vazio ou de versão futura = ignorado, nunca lança. */
+class ProfileStore(private val dir: File) {
+
+    @Synchronized
+    fun save(p: CarProfile) {
+        dir.mkdirs()
+        file(p.id).writeText(toJson(p).toString())
+    }
+
+    @Synchronized
+    fun load(id: String): CarProfile? = read(file(id))
+
+    @Synchronized
+    fun list(): List<CarProfile> =
+        dir.listFiles { f -> f.name.startsWith("profile-") && f.name.endsWith(".json") }
+            ?.sortedBy { it.name }?.mapNotNull(::read).orEmpty()
+
+    /** O id vira nome de arquivo: tudo fora de [A-Za-z0-9_-] é trocado por `_`, então `../` não escapa da pasta. */
+    private fun file(id: String) = File(dir, "profile-" + id.replace(Regex("[^A-Za-z0-9_-]"), "_") + ".json")
+
+    private fun read(f: File): CarProfile? = runCatching {
+        val o = JSONObject(f.readText())
+        if (o.getInt("version") > KNOWN_VERSION) return null
+        fromJson(o)
+    }.getOrNull()
+
+    private fun toJson(p: CarProfile) = JSONObject().apply {
+        put("version", p.version)
+        put("id", p.id); put("name", p.name)
+        p.brand?.let { put("brand", it) }; p.model?.let { put("model", it) }
+        p.year?.let { put("year", it) }; p.photo?.let { put("photo", it) }
+        p.palette?.let { put("palette", JSONObject().put("p", it.primary).put("b", it.background).put("a", it.accent)) }
+        p.tankLiters?.let { put("tank", it.toDouble()) }; p.displacementL?.let { put("disp", it.toDouble()) }
+        put("flex", p.flex); put("source", p.source.name); put("mask", p.hasPaintMask)
+    }
+
+    private fun fromJson(o: JSONObject) = CarProfile(
+        id = o.getString("id"), name = o.getString("name"),
+        brand = o.optString("brand").ifEmpty { null }, model = o.optString("model").ifEmpty { null },
+        year = if (o.has("year")) o.getInt("year") else null,
+        photo = o.optString("photo").ifEmpty { null },
+        palette = o.optJSONObject("palette")?.let { Palette(it.getInt("p"), it.getInt("b"), it.getInt("a")) },
+        tankLiters = if (o.has("tank")) o.getDouble("tank").toFloat() else null,
+        displacementL = if (o.has("disp")) o.getDouble("disp").toFloat() else null,
+        flex = o.optBoolean("flex", false),
+        source = DataSource.valueOf(o.getString("source")),
+        hasPaintMask = o.optBoolean("mask", false),
+        version = o.optInt("version", 1),
+    )
+
+    private companion object { const val KNOWN_VERSION = 1 }
+}
