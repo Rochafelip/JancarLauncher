@@ -4,6 +4,9 @@ import org.json.JSONObject
 
 enum class Severity { Baixa, Media, Alta }
 
+/** Se dá para seguir rodando com o código ativo (campo opcional `u` da tabela: "ok" ou "evite"). */
+enum class Urgency { PodeRodar, EviteRodar }
+
 /** O que mostrar de um código: título, gravidade, possíveis causas e o que conferir. [known] = está na tabela. */
 data class DtcInfo(
     val code: String,
@@ -12,6 +15,9 @@ data class DtcInfo(
     val causes: List<String>,
     val checks: List<String>,
     val known: Boolean,
+    /** Sistema do carro (motor, câmbio, ABS…), campo opcional `sy`. */
+    val system: String? = null,
+    val urgency: Urgency? = null,
 )
 
 /**
@@ -30,6 +36,8 @@ class DtcCatalog(json: String) {
                 causes = e.getJSONArray("c").let { a -> List(a.length()) { a.getString(it) } },
                 checks = e.getJSONArray("v").let { a -> List(a.length()) { a.getString(it) } },
                 known = true,
+                system = e.optString("sy").ifBlank { null },
+                urgency = when (e.optString("u")) { "ok" -> Urgency.PodeRodar; "evite" -> Urgency.EviteRodar; else -> null },
             )
         }
     }.getOrDefault(emptyMap())

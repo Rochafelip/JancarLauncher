@@ -107,6 +107,8 @@ fun FaultsTab(
                         if (kind == "PENDENTE") {
                             Small("Pendente: a central notou a condição, mas ainda não confirmou. Pode sumir sozinho se não se repetir.")
                         }
+                        info.system?.let { Small("Sistema: $it") }
+                        info.urgency?.let { Small(if (it == com.rocha.jancarlauncher.obd.Urgency.EviteRodar) "Evite rodar até verificar." else "Em geral dá para rodar, mas confira.", strong = true) }
                         Small("Possíveis causas", strong = true)
                         info.causes.forEach { Small("• $it") }
                         Small("O que conferir", strong = true)
