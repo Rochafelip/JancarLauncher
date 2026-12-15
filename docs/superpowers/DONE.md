@@ -36,3 +36,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 6. 1.19.0 no carro: ler falhas, apagar um código de teste (ignição ligada, motor desligado, carro parado), conferir o relatório salvo e a releitura; ver as linhas `obd` do log.
 
 7. 1.20.0 no carro: abrir Viagens (melhor/pior, vs. anterior, exportar CSV e abrir no celular/PC) e Sensores (mín/máx, gráfico, definir alerta e ver a borda vermelha); conferir a fluidez da aba.
+
+8. 2.0.0: instalar **sobre** a 1.20.0 e conferir que o Fox continua igual (foto, cores, tanque, cor do carro); numa instalação **limpa** (ou "Refazer o assistente") passar nome → foto (da Galeria e, se não houver, da pasta `fotos` por pendrive) → paleta → tanque → permissões e ver se o tema fica legível; testar um perfil "só OBD" (sem velocidade/portas pelo CAN) e reabrir o app.
