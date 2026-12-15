@@ -59,7 +59,7 @@ fun WelcomeScreen(clock: ClockInfo, onContinue: () -> Unit) {
             ),
     ) {
         Image(
-            painter = painterResource(R.drawable.home_wallpaper),
+            painter = com.rocha.jancarlauncher.profile.wallpaperPainter(),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,

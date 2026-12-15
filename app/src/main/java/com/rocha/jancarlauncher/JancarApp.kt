@@ -19,6 +19,7 @@ import com.rocha.jancarlauncher.power.ScreenStateTracker
 import com.rocha.jancarlauncher.power.SharedPrefsScreenOffStore
 import com.rocha.jancarlauncher.power.WakeWelcomeTracker
 import com.rocha.jancarlauncher.settings.SettingsStore
+import kotlinx.coroutines.flow.first
 import com.rocha.jancarlauncher.system.CrashStore
 import com.rocha.jancarlauncher.system.RingLog
 import com.rocha.jancarlauncher.system.SpeedAlarm
@@ -75,6 +76,25 @@ class JancarApp : Application() {
     val scanHistory: ScanHistory by lazy { ScanHistory(File(filesDir, "obd")) }
     val clearStore: com.rocha.jancarlauncher.obd.ClearStore by lazy { com.rocha.jancarlauncher.obd.ClearStore(File(filesDir, "obd")) }
     val profiles: com.rocha.jancarlauncher.profile.ProfileStore by lazy { com.rocha.jancarlauncher.profile.ProfileStore(File(filesDir, "profile")) }
+
+    private val _activeProfile = kotlinx.coroutines.flow.MutableStateFlow<com.rocha.jancarlauncher.profile.CarProfile?>(null)
+
+    /** Perfil do carro em uso (null = ainda sem perfil: o visual e os dados de sempre). */
+    val activeProfile: kotlinx.coroutines.flow.StateFlow<com.rocha.jancarlauncher.profile.CarProfile?> get() = _activeProfile
+
+    /** Grava o perfil, marca como ativo e aplica na hora o que não é tela (tanque, cilindrada, uso do CAN). */
+    suspend fun activateProfile(p: com.rocha.jancarlauncher.profile.CarProfile) {
+        profiles.save(p)
+        settings.setActiveProfileId(p.id)
+        applyProfile(p)
+    }
+
+    private fun applyProfile(p: com.rocha.jancarlauncher.profile.CarProfile?) {
+        com.rocha.jancarlauncher.obd.FuelModel.displacementL = p?.displacementL ?: com.rocha.jancarlauncher.obd.FuelModel.DISPLACEMENT_L
+        com.rocha.jancarlauncher.ui.car3d.FoxCluster.tankL = p?.tankLiters ?: com.rocha.jancarlauncher.ui.car3d.FoxCluster.FUEL_TANK_L
+        canBus.enabled = p?.source != com.rocha.jancarlauncher.profile.DataSource.Obd
+        _activeProfile.value = p
+    }
     val dtcCatalog: DtcCatalog by lazy {
         DtcCatalog(runCatching { assets.open("obd/dtc_pt.json").bufferedReader().use { it.readText() } }.getOrDefault("{}"))
     }
@@ -92,6 +112,11 @@ class JancarApp : Application() {
         speedAlarm.start()
         wheelKeys.register()
         // Antes de qualquer tela: o AppRoot grava o pacote de tema na 1ª abertura e isso já contaria como "instalação antiga".
-        runCatching { kotlinx.coroutines.runBlocking { com.rocha.jancarlauncher.profile.ProfileMigration.runOnce(profiles, settings) } }
+        runCatching {
+            kotlinx.coroutines.runBlocking {
+                com.rocha.jancarlauncher.profile.ProfileMigration.runOnce(profiles, settings)
+                applyProfile(settings.activeProfileId.first()?.let { profiles.load(it) })
+            }
+        }
     }
 }

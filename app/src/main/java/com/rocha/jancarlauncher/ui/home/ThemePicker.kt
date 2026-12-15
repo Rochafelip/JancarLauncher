@@ -63,7 +63,7 @@ fun ThemePicker(
     onClose: () -> Unit,
 ) {
     val c = JTheme.colors
-    val photo = painterResource(R.drawable.home_wallpaper)
+    val photo = com.rocha.jancarlauncher.profile.wallpaperPainter()
     // D-pad: ao abrir, o foco vai para o cartão do tema atual (sem isso nenhum elemento ficava focado).
     val currentFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     androidx.compose.runtime.LaunchedEffect(Unit) { currentFocus.requestFocus() }

@@ -149,7 +149,11 @@ class CanBusClient(context: Context, private val log: com.rocha.jancarlauncher.s
         }
     }
 
+    /** Falso quando o perfil do carro não usa o CAN (só OBD): `connect()` não faz nada. */
+    @Volatile var enabled: Boolean = true
+
     fun connect() {
+        if (!enabled) return
         if (users++ > 0) return
         wantConnected = true
         val intent = Intent(ACTION).setComponent(ComponentName(PKG, SERVICE))

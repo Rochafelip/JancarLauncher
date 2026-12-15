@@ -9,6 +9,9 @@ object FuelModel {
     /** Motor do Fox do dono: 1.0 8V Total Flex, 999 cm³ (informado por ele, 2026-11-13). */
     const val DISPLACEMENT_L = 0.999f
 
+    /** Cilindrada em uso: a do perfil do carro ativo (padrão = a do Fox). */
+    @Volatile var displacementL: Float = DISPLACEMENT_L
+
     /** Eficiência volumétrica típica de um 1.0 8V aspirado (só entra na conta pela pressão do coletor). */
     const val VOLUMETRIC_EFFICIENCY = 0.80f
 
@@ -46,7 +49,7 @@ object FuelModel {
      */
     fun airFromManifold(mapKpa: Float, intakeC: Float, rpm: Float): Float {
         val pa = mapKpa * 1000f
-        val volumeM3 = DISPLACEMENT_L / 1000f
+        val volumeM3 = displacementL / 1000f
         val kelvin = intakeC + 273.15f
         val kgPerCycle = pa * volumeM3 * VOLUMETRIC_EFFICIENCY / (287.05f * kelvin)
         return kgPerCycle * (rpm / 120f) * 1000f

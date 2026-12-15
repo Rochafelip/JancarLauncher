@@ -1,5 +1,7 @@
 package com.rocha.jancarlauncher.ui.theme
 
+import androidx.compose.ui.graphics.toArgb
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.dp
@@ -32,8 +34,15 @@ object Dimens {
 
 @Composable
 fun JancarTheme(dark: Boolean, content: @Composable () -> Unit) {
+    val profile = com.rocha.jancarlauncher.profile.LocalActiveProfile.current
+    val base = if (dark) DarkColors else LightColors
+    // Só o acento vem do perfil (ajustado ao contraste com o fundo do tema); fundo e superfícies seguem os tokens.
+    val colors = androidx.compose.runtime.remember(dark, profile) {
+        com.rocha.jancarlauncher.profile.ActiveProfile.accentFor(profile, base.bg.toArgb())
+            ?.let { base.copy(accent = androidx.compose.ui.graphics.Color(it)) } ?: base
+    }
     CompositionLocalProvider(
-        LocalJancarColors provides if (dark) DarkColors else LightColors,
+        LocalJancarColors provides colors,
         content = content,
     )
 }

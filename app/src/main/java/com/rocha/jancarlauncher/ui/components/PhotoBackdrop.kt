@@ -24,7 +24,7 @@ fun PhotoBackdrop(dim: Float, modifier: Modifier = Modifier) {
     val c = JTheme.colors
     val light = c.isLight
     Box(modifier.fillMaxSize()) {
-        Image(painterResource(R.drawable.home_wallpaper), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        Image(com.rocha.jancarlauncher.profile.wallpaperPainter(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         Box(Modifier.fillMaxSize().background(c.bg.copy(alpha = if (light) (0.40f + dim * 0.55f).coerceAtMost(0.95f) else dim)))
     }
 }

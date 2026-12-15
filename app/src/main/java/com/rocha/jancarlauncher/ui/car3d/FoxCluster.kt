@@ -70,6 +70,9 @@ object FoxCluster {
     /** Tanque do Fox (50 L, ficha técnica informada pelo dono). */
     const val FUEL_TANK_L = 50f
 
+    /** Tanque em uso: o do perfil do carro ativo (padrão = o do Fox). */
+    @Volatile var tankL: Float = FUEL_TANK_L
+
     /** Varredura dos relógios grandes, em graus a partir do meio-dia no sentido horário (simétrica, como no carro). */
     const val SWEEP_START = -125f
     const val SWEEP_END = 125f
@@ -77,7 +80,7 @@ object FoxCluster {
     fun angle(value: Float, min: Float, max: Float): Float =
         SWEEP_START + ((value - min) / (max - min)).coerceIn(0f, 1f) * (SWEEP_END - SWEEP_START)
 
-    fun fuelFraction(liters: Float?): Float? = liters?.let { (it / FUEL_TANK_L).coerceIn(0f, 1f) }
+    fun fuelFraction(liters: Float?): Float? = liters?.let { (it / tankL).coerceIn(0f, 1f) }
 
     /**
      * Shift light no aro do conta-giros (pedido do dono, 2026-11-14: "shift light somente no RPM, dependendo do modo"):

@@ -303,6 +303,7 @@ fun AppRoot(
         }
     }
 
+    val activeProfile by (androidx.compose.ui.platform.LocalContext.current.applicationContext as com.rocha.jancarlauncher.JancarApp).activeProfile.collectAsState()
     val isDark = dark
     val current = screen
     if (isDark == null || current == null) {
@@ -312,6 +313,7 @@ fun AppRoot(
     }
 
     com.rocha.jancarlauncher.ui.theme.UiScaleProvider(com.rocha.jancarlauncher.ui.theme.UiScale.Size.fromName(uiSizeName)) {
+    androidx.compose.runtime.CompositionLocalProvider(com.rocha.jancarlauncher.profile.LocalActiveProfile provides activeProfile) {
     JancarTheme(isDark) {
     androidx.compose.runtime.CompositionLocalProvider(com.rocha.jancarlauncher.ui.theme.LocalScreenStyles provides screenStyles) {
         val toggleTheme: () -> Unit = { scope.launch { settings.setDark(!isDark) } }
@@ -392,6 +394,7 @@ fun AppRoot(
             )
             }
         }
+    }
     }
     }
     }

@@ -205,7 +205,7 @@ private fun CarScreenContent(
                                 turnRightLit = right && lit,
                                 doors = r.doors,
                                 modifier = Modifier.fillMaxSize().clickable(
-                                    enabled = paintAvailable(ph.body),
+                                    enabled = paintAvailable(ph.body) && (com.rocha.jancarlauncher.profile.LocalActiveProfile.current?.hasPaintMask ?: true),
                                     onClickLabel = "Trocar a cor do carro",
                                     interactionSource = remember { MutableInteractionSource() },
                                     indication = null,
