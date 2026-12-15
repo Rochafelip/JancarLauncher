@@ -33,6 +33,7 @@ import com.rocha.jancarlauncher.ui.theme.Dimens
 import com.rocha.jancarlauncher.ui.theme.JTheme
 import com.rocha.jancarlauncher.ui.theme.JancarType
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -66,6 +67,7 @@ fun CrashReportSection() {
             }
             if (open != null) SettingsButton("Fechar", { open = null })
         }
+        SettingsButton("Exportar para suporte", { open = exportSupport(app) })
         open?.let { text ->
             BasicText(
                 text,
@@ -99,3 +101,22 @@ private fun CrashRow(e: CrashEntry, onClick: () -> Unit) {
         BasicText(e.firstLine, style = JancarType.body.copy(color = c.fg, fontSize = 15.sp), maxLines = 1)
     }
 }
+
+/** Grava o relatório para o suporte em `Android/data/<app>/files/suporte/` (sem permissão extra) e devolve o aviso. */
+private fun exportSupport(app: JancarApp): String = runCatching {
+    val now = System.currentTimeMillis()
+    val adapter = kotlinx.coroutines.runBlocking { app.settings.obdAdapter.first() }?.let { (addr, name) -> "${name ?: "?"} ($addr)" }
+    val text = com.rocha.jancarlauncher.system.SupportReport.build(
+        version = com.rocha.jancarlauncher.BuildConfig.VERSION_NAME,
+        profileName = null,
+        adapter = adapter,
+        log = app.fileLog.readAll().ifEmpty { app.log.lines() },
+        crashes = app.crashes.list().map { app.crashes.read(it) },
+        scans = app.scanHistory.list(),
+        nowMs = now,
+    )
+    val dir = java.io.File(app.getExternalFilesDir(null) ?: app.filesDir, "suporte").apply { mkdirs() }
+    val file = java.io.File(dir, "jancar-suporte-" + SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date(now)) + ".txt")
+    file.writeText(text)
+    "Relatório salvo em:\n${file.absolutePath}"
+}.getOrElse { "Não foi possível salvar o relatório: ${it.message}" }
