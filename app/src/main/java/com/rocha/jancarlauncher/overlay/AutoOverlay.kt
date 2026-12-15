@@ -59,6 +59,7 @@ class AutoOverlay(private val app: JancarApp) {
     private val gearEstimator = GearEstimator()
 
     @Volatile private var foreground: String? = null
+    @Volatile private var safeMode = true
 
     /** Último app que veio para a frente (eventos de uso; precisa do GET_USAGE_STATS). `null` = não sabe. */
     val foregroundPackage: String? get() = foreground
@@ -70,6 +71,7 @@ class AutoOverlay(private val app: JancarApp) {
         if (job?.isActive == true) return
         job = scope.launch {
             launch { app.settings.driveMode.collect { mode = DashModel.DriveMode.fromName(it) } }
+            launch { app.settings.aaSafeMode.collect { safeMode = it } }
             launch {
                 app.settings.homeLayout.collect {
                     style = OverlayStyle.of(com.rocha.jancarlauncher.ui.home.HomeLayout.fromName(it))
@@ -79,11 +81,12 @@ class AutoOverlay(private val app: JancarApp) {
             var lastCheck = 0L
             while (isActive) {
                 val now = SystemClock.elapsedRealtime()
-                if (now - lastCheck >= 1_000) {
+                if (now - lastCheck >= AaGuard.pollMs(safeMode, foreground)) {
                     lastCheck = now
                     updateForeground()
                 }
-                val show = OverlayPolicy.shouldShow(foreground, Settings.canDrawOverlays(app), debugTarget)
+                val show = OverlayPolicy.shouldShow(foreground, Settings.canDrawOverlays(app), debugTarget) &&
+                    AaGuard.overlayAllowed(safeMode, foreground)
                 val lines = if (show) currentLines() else null
                 if (lines != null && !lines.isEmpty) showView().apply { setStyle(debugStyle ?: style); update(lines) } else hideView()
                 delay(if (view != null) 250 else 1_000)

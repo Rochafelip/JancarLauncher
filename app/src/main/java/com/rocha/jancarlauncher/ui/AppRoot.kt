@@ -375,6 +375,7 @@ fun AppRoot(
                     { com.rocha.jancarlauncher.ui.settings.SettingsGroup("Carro") },
                     { com.rocha.jancarlauncher.ui.settings.ObdSection(onOpen = { obdReturn = Screen.Settings; screen = Screen.Obd }) },
                     { com.rocha.jancarlauncher.ui.settings.MusicResumeSection() },
+                    { com.rocha.jancarlauncher.ui.settings.AaSafeModeSection() },
                     { com.rocha.jancarlauncher.ui.settings.WheelKeysSection() },
                     { com.rocha.jancarlauncher.ui.settings.SettingsGroup("Sistema") },
                     { com.rocha.jancarlauncher.ui.settings.AndroidSettingsSection(onOpen = { actions.openSettings(SettingsActions.MAIN) }) },

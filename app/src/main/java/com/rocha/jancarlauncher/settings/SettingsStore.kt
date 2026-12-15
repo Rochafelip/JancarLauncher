@@ -102,6 +102,11 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     val resumeMusic: Flow<Boolean> = ds.data.map { it[resumeMusicKey] ?: false }
     suspend fun setResumeMusic(on: Boolean) { ds.edit { it[resumeMusicKey] = on } }
     private val resumeMusicKey = booleanPreferencesKey("resume_music")
+    private val aaSafeModeKey = booleanPreferencesKey("aa_safe_mode")
+
+    /** Modo seguro do Android Auto: sem faixa por cima e consulta lenta enquanto ele está na frente. Padrão ligado. */
+    val aaSafeMode: Flow<Boolean> = ds.data.map { it[aaSafeModeKey] ?: true }
+    suspend fun setAaSafeMode(on: Boolean) { ds.edit { it[aaSafeModeKey] = on } }
 
     /** Última fonte que estava tocando (`media/LastSource.encode`), para retomar ao ligar. */
     val lastSource: Flow<String?> = ds.data.map { it[lastSourceKey] }
