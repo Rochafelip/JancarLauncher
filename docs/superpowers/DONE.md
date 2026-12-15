@@ -30,3 +30,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 2. Repetir a lista de `docs/INSTALL.md` §9 na central e anotar o resultado.
 3. Conferir se desligar/ligar o carro dispara tela apagada/acesa (Boas-vindas ao acordar) e medir memória lá (`dumpsys meminfo com.rocha.jancarlauncher`).
 4. Testar "Apagar tela" na central: o backlight apaga de fato com brilho 0? Depois de alguns minutos apagada, o toque ainda acende (a central não suspendeu)?
+
+5. 1.18.0 no carro: Waze 10 min no Motorola com o modo seguro do Android Auto ligado e desligado; exportar o relatório (Relatório de erros › Exportar para suporte) e ler as linhas `aa`.

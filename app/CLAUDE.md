@@ -254,3 +254,12 @@ Pedido do dono: "temos conexão por D-pad? se tivermos pode implementar no app t
 - **Alcance** (TAB e setas, todos os elementos focáveis visíveis): Home (16/16), Ajustes (rola até o foco), OBD (8/8, 4 abas), Gaveta (14/14), Painel (5/5), galeria, painéis. OK ativa; voltar (`KEYCODE_BACK`) fecha painel/galeria e volta de tela. Boas-vindas: OK entra na Home.
 - **Segurar o sol/lua não existe no D-pad**: a galeria abre por Ajustes › Aparência › Escolher tema.
 - **Não conferido**: a central real (se há D-pad/botão giratório, se a tecla chega ao app como `KEYCODE_DPAD_*`); Painel e Gaveta com apps instalados; Carro (tela do Fox), Boas-vindas e tela apagada além do básico; ordem visual do foco em todos os 6 temas (só o tema Grade foi percorrido a fundo).
+
+## Android Auto estável e logs (2026-12-15, 1.18.0)
+
+Relato do dono: com o Waze no Android Auto (Motorola), ~2 min depois ele saía no celular e na central; sem log. Spec `docs/superpowers/specs/2026-12-15-produto-multicarro-design.md`, plano `docs/superpowers/plans/2026-12-15-produto-multicarro.md` (fases 1–2).
+
+- **Causa não confirmada.** Suspeitos: crash reabrindo a Home por cima do AA, faixa `AutoOverlay` sobre o AA, Home chamada ao ligar a tela. Registro com a tag `aa` (`overlay/AaEvents`): app que foi à frente, faixa mostrada/escondida, tela ligou/apagou, Home aberta e por quê, crash que não reabriu a Home.
+- **`overlay/AaGuard`**: crash com o AA/CarPlay na frente não reabre a Home e não gasta o limite de 3/min; **modo seguro** (Ajustes › Carro, `SettingsStore.aaSafeMode`, padrão ligado): sem faixa sobre o AA e consulta de primeiro plano a cada 5 s.
+- **Logs**: `RingLog` com níveis (I/W/E) e `sink` para `system/FileLog` (`filesDir/log`, 3 arquivos × 256 KB, sobrevive ao reinício). **Ajustes › Sistema › Relatório de erros › Exportar para suporte** grava `jancar-suporte-<data>.txt` em `Android/data/<app>/files/suporte/` (`system/SupportReport`).
+- **Não testado no carro**: se o modo seguro resolve a queda do Waze; o que o registro `aa` mostra quando acontece.
