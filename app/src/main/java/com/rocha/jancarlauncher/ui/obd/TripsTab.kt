@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.rocha.jancarlauncher.obd.TripCsv
 import com.rocha.jancarlauncher.obd.TripPeriod
 import com.rocha.jancarlauncher.obd.TripRecord
 import com.rocha.jancarlauncher.obd.TripStats
@@ -68,6 +69,19 @@ fun TripsTab(current: TripRecord?, trips: List<TripRecord>, gasCents: Int?, ethC
     if (trips.isNotEmpty()) {
         BasicText("ANTERIORES", style = JancarType.caption.copy(color = c.muted), modifier = Modifier.padding(top = 4.dp))
         trips.forEachIndexed { i, t -> TripCard(null, t, all.filter { o -> o !== t }, gasCents, ethCents, now, previous = trips.getOrNull(i + 1)) }
+    }
+    if (trips.isNotEmpty()) {
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        var exported by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
+        com.rocha.jancarlauncher.ui.settings.SettingsButton("Exportar viagens (CSV)", {
+            exported = runCatching {
+                val dir = java.io.File(ctx.getExternalFilesDir(null) ?: ctx.filesDir, "viagens").apply { mkdirs() }
+                val f = java.io.File(dir, "viagens-" + java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.US).format(java.util.Date()) + ".csv")
+                f.writeText(TripCsv.build(trips, gasCents, ethCents))
+                "Salvo em:\n${f.absolutePath}"
+            }.getOrElse { "Não foi possível salvar: ${it.message}" }
+        })
+        exported?.let { BasicText(it, style = JancarType.body.copy(color = c.muted, fontSize = 15.sp)) }
     }
 }
 
