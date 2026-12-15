@@ -37,6 +37,6 @@ class DtcCatalogTest {
         assertFalse(g.known)
         assertEquals("Código genérico sem descrição nesta versão", g.title)
         assertTrue(catalog.describe("P1234").title.contains("fabricante"))
-        assertFalse(catalog.describe("U0100").known)
+        assertFalse(catalog.describe("U0999").known)
     }
 }

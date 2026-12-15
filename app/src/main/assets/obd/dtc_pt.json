@@ -5421,5 +5421,1781 @@
   ],
   "sy": "Câmbio",
   "u": "evite"
+ },
+ "P2000": {
+  "t": "Eficiência da armadilha de NOx abaixo do limite, banco 1",
+  "s": "media",
+  "c": [
+   "Catalisador envelhecido ou contaminado",
+   "Sonda lambda com defeito",
+   "Vazamento no escapamento"
+  ],
+  "v": [
+   "Comparar o sinal das sondas antes e depois do catalisador",
+   "Procurar vazamento no escapamento",
+   "Corrigir falhas de ignição antes de condenar o catalisador"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2002": {
+  "t": "Eficiência do filtro de partículas abaixo do limite, banco 1",
+  "s": "media",
+  "c": [
+   "Filtro de partículas saturado",
+   "Sensor de pressão diferencial ou de temperatura",
+   "Regeneração incompleta por trajetos curtos"
+  ],
+  "v": [
+   "Fazer a regeneração conforme o manual do carro",
+   "Ler a pressão diferencial no scanner",
+   "Levar a uma oficina de diesel"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2006": {
+  "t": "Atuador do coletor de admissão preso fechado, banco 1",
+  "s": "media",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2008": {
+  "t": "Atuador do coletor de admissão: circuito de controle, banco 1",
+  "s": "media",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2015": {
+  "t": "Sensor de posição do coletor de admissão: faixa, banco 1",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2031": {
+  "t": "Sensor de temperatura dos gases de escape, banco 1 sensor 2: circuito",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2032": {
+  "t": "Sensor de temperatura dos gases de escape, banco 1 sensor 2: sinal baixo",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2033": {
+  "t": "Sensor de temperatura dos gases de escape, banco 1 sensor 2: sinal alto",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2034": {
+  "t": "Sensor de temperatura dos gases de escape, banco 1 sensor 2: intermitente",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2070": {
+  "t": "Válvula do coletor de admissão presa aberta",
+  "s": "media",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2071": {
+  "t": "Válvula do coletor de admissão presa fechada",
+  "s": "media",
+  "c": [
+   "Atuador com defeito",
+   "Chicote ou conector danificado",
+   "Fusível ou relé"
+  ],
+  "v": [
+   "Medir a resistência do atuador",
+   "Conferir alimentação e terra",
+   "Inspecionar o conector"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2096": {
+  "t": "Correção de combustível após o catalisador, banco 1: mistura pobre",
+  "s": "media",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2097": {
+  "t": "Correção de combustível após o catalisador, banco 1: mistura rica",
+  "s": "media",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2098": {
+  "t": "Correção de combustível após o catalisador, banco 2: mistura pobre",
+  "s": "media",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2099": {
+  "t": "Correção de combustível após o catalisador, banco 2: mistura rica",
+  "s": "media",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2101": {
+  "t": "Motor do corpo de borboleta eletrônico: circuito",
+  "s": "alta",
+  "c": [
+   "Corpo de borboleta ou atuador de marcha lenta sujo",
+   "Entrada de ar falsa",
+   "Sensor de posição"
+  ],
+  "v": [
+   "Limpar o corpo de borboleta",
+   "Fazer a adaptação da marcha lenta",
+   "Procurar mangueiras soltas ou rachadas"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2105": {
+  "t": "Corpo de borboleta: desligamento forçado do motor",
+  "s": "alta",
+  "c": [
+   "Corpo de borboleta ou atuador de marcha lenta sujo",
+   "Entrada de ar falsa",
+   "Sensor de posição"
+  ],
+  "v": [
+   "Limpar o corpo de borboleta",
+   "Fazer a adaptação da marcha lenta",
+   "Procurar mangueiras soltas ou rachadas"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2106": {
+  "t": "Corpo de borboleta: potência limitada",
+  "s": "alta",
+  "c": [
+   "Corpo de borboleta ou atuador de marcha lenta sujo",
+   "Entrada de ar falsa",
+   "Sensor de posição"
+  ],
+  "v": [
+   "Limpar o corpo de borboleta",
+   "Fazer a adaptação da marcha lenta",
+   "Procurar mangueiras soltas ou rachadas"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2107": {
+  "t": "Módulo do corpo de borboleta: falha do processador",
+  "s": "alta",
+  "c": [
+   "Módulo de injeção com defeito interno",
+   "Alimentação ou terra do módulo fraca",
+   "Bateria fraca"
+  ],
+  "v": [
+   "Conferir a bateria e os terras do motor",
+   "Verificar fusíveis e relé principal",
+   "Procurar diagnóstico com a marca"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2108": {
+  "t": "Módulo do corpo de borboleta: desempenho",
+  "s": "alta",
+  "c": [
+   "Módulo de injeção com defeito interno",
+   "Alimentação ou terra do módulo fraca",
+   "Bateria fraca"
+  ],
+  "v": [
+   "Conferir a bateria e os terras do motor",
+   "Verificar fusíveis e relé principal",
+   "Procurar diagnóstico com a marca"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2110": {
+  "t": "Corpo de borboleta: rotação limitada",
+  "s": "alta",
+  "c": [
+   "Corpo de borboleta ou atuador de marcha lenta sujo",
+   "Entrada de ar falsa",
+   "Sensor de posição"
+  ],
+  "v": [
+   "Limpar o corpo de borboleta",
+   "Fazer a adaptação da marcha lenta",
+   "Procurar mangueiras soltas ou rachadas"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2111": {
+  "t": "Corpo de borboleta preso aberto",
+  "s": "alta",
+  "c": [
+   "Corpo de borboleta ou atuador de marcha lenta sujo",
+   "Entrada de ar falsa",
+   "Sensor de posição"
+  ],
+  "v": [
+   "Limpar o corpo de borboleta",
+   "Fazer a adaptação da marcha lenta",
+   "Procurar mangueiras soltas ou rachadas"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2112": {
+  "t": "Corpo de borboleta preso fechado",
+  "s": "alta",
+  "c": [
+   "Corpo de borboleta ou atuador de marcha lenta sujo",
+   "Entrada de ar falsa",
+   "Sensor de posição"
+  ],
+  "v": [
+   "Limpar o corpo de borboleta",
+   "Fazer a adaptação da marcha lenta",
+   "Procurar mangueiras soltas ou rachadas"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2119": {
+  "t": "Corpo de borboleta: faixa de funcionamento",
+  "s": "media",
+  "c": [
+   "Corpo de borboleta ou atuador de marcha lenta sujo",
+   "Entrada de ar falsa",
+   "Sensor de posição"
+  ],
+  "v": [
+   "Limpar o corpo de borboleta",
+   "Fazer a adaptação da marcha lenta",
+   "Procurar mangueiras soltas ou rachadas"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2122": {
+  "t": "Sensor de pedal D: sinal baixo",
+  "s": "alta",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2123": {
+  "t": "Sensor de pedal D: sinal alto",
+  "s": "alta",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2127": {
+  "t": "Sensor de pedal E: sinal baixo",
+  "s": "alta",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2128": {
+  "t": "Sensor de pedal E: sinal alto",
+  "s": "alta",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2135": {
+  "t": "Sensores de posição da borboleta A e B: correlação",
+  "s": "alta",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2138": {
+  "t": "Sensores de pedal D e E: correlação",
+  "s": "alta",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2176": {
+  "t": "Posição mínima da borboleta não aprendida",
+  "s": "media",
+  "c": [
+   "Corpo de borboleta ou atuador de marcha lenta sujo",
+   "Entrada de ar falsa",
+   "Sensor de posição"
+  ],
+  "v": [
+   "Limpar o corpo de borboleta",
+   "Fazer a adaptação da marcha lenta",
+   "Procurar mangueiras soltas ou rachadas"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2181": {
+  "t": "Sistema de arrefecimento: desempenho",
+  "s": "media",
+  "c": [
+   "Termostato preso aberto ou fechado",
+   "Nível ou fluido de arrefecimento errado",
+   "Ventoinha ou sensor de temperatura"
+  ],
+  "v": [
+   "Conferir nível e vazamentos",
+   "Testar termostato e ventoinha",
+   "Comparar a temperatura do scanner com um termômetro"
+  ],
+  "sy": "Arrefecimento",
+  "u": "ok"
+ },
+ "P2183": {
+  "t": "Sensor de temperatura da água 2: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Arrefecimento",
+  "u": "ok"
+ },
+ "P2184": {
+  "t": "Sensor de temperatura da água 2: sinal baixo",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Arrefecimento",
+  "u": "ok"
+ },
+ "P2185": {
+  "t": "Sensor de temperatura da água 2: sinal alto",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Arrefecimento",
+  "u": "ok"
+ },
+ "P2186": {
+  "t": "Sensor de temperatura da água 2: intermitente",
+  "s": "media",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Arrefecimento",
+  "u": "ok"
+ },
+ "P2187": {
+  "t": "Sistema muito pobre em marcha lenta, banco 1",
+  "s": "media",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2188": {
+  "t": "Sistema muito rico em marcha lenta, banco 1",
+  "s": "media",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2189": {
+  "t": "Sistema muito pobre em marcha lenta, banco 2",
+  "s": "media",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2190": {
+  "t": "Sistema muito rico em marcha lenta, banco 2",
+  "s": "media",
+  "c": [
+   "Filtro de combustível entupido",
+   "Bomba de combustível fraca",
+   "Bicos sujos ou vazando"
+  ],
+  "v": [
+   "Medir a pressão do combustível",
+   "Trocar o filtro se estiver vencido",
+   "Testar vazão da bomba e dos bicos"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2195": {
+  "t": "Sonda lambda banco 1 sensor 1: sinal preso em mistura pobre",
+  "s": "media",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2196": {
+  "t": "Sonda lambda banco 1 sensor 1: sinal preso em mistura rica",
+  "s": "media",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2197": {
+  "t": "Sonda lambda banco 2 sensor 1: sinal preso em mistura pobre",
+  "s": "media",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2198": {
+  "t": "Sonda lambda banco 2 sensor 1: sinal preso em mistura rica",
+  "s": "media",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2227": {
+  "t": "Sensor de pressão barométrica: faixa ou desempenho",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2228": {
+  "t": "Sensor de pressão barométrica: sinal baixo",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2229": {
+  "t": "Sensor de pressão barométrica: sinal alto",
+  "s": "baixa",
+  "c": [
+   "Sensor com defeito",
+   "Chicote ou conector com mau contato ou oxidação",
+   "Fio em curto ou interrompido"
+  ],
+  "v": [
+   "Inspecionar o conector e o chicote do sensor",
+   "Medir a tensão de referência e o sinal com multímetro",
+   "Trocar o sensor só se o chicote estiver bom"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2270": {
+  "t": "Sonda lambda banco 1 sensor 2: sinal preso em mistura pobre",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2271": {
+  "t": "Sonda lambda banco 1 sensor 2: sinal preso em mistura rica",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2272": {
+  "t": "Sonda lambda banco 2 sensor 2: sinal preso em mistura pobre",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2273": {
+  "t": "Sonda lambda banco 2 sensor 2: sinal preso em mistura rica",
+  "s": "baixa",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "P2300": {
+  "t": "Bobina de ignição A: circuito primário, sinal baixo",
+  "s": "alta",
+  "c": [
+   "Bobina de ignição com defeito",
+   "Vela gasta ou suja",
+   "Chicote ou conector da bobina"
+  ],
+  "v": [
+   "Trocar bobina e vela de cilindro para ver se a falha acompanha",
+   "Conferir folga e estado das velas",
+   "Medir a resistência da bobina"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2301": {
+  "t": "Bobina de ignição A: circuito primário, sinal alto",
+  "s": "alta",
+  "c": [
+   "Bobina de ignição com defeito",
+   "Vela gasta ou suja",
+   "Chicote ou conector da bobina"
+  ],
+  "v": [
+   "Trocar bobina e vela de cilindro para ver se a falha acompanha",
+   "Conferir folga e estado das velas",
+   "Medir a resistência da bobina"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2303": {
+  "t": "Bobina de ignição B: circuito primário, sinal baixo",
+  "s": "alta",
+  "c": [
+   "Bobina de ignição com defeito",
+   "Vela gasta ou suja",
+   "Chicote ou conector da bobina"
+  ],
+  "v": [
+   "Trocar bobina e vela de cilindro para ver se a falha acompanha",
+   "Conferir folga e estado das velas",
+   "Medir a resistência da bobina"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2304": {
+  "t": "Bobina de ignição B: circuito primário, sinal alto",
+  "s": "alta",
+  "c": [
+   "Bobina de ignição com defeito",
+   "Vela gasta ou suja",
+   "Chicote ou conector da bobina"
+  ],
+  "v": [
+   "Trocar bobina e vela de cilindro para ver se a falha acompanha",
+   "Conferir folga e estado das velas",
+   "Medir a resistência da bobina"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2306": {
+  "t": "Bobina de ignição C: circuito primário, sinal baixo",
+  "s": "alta",
+  "c": [
+   "Bobina de ignição com defeito",
+   "Vela gasta ou suja",
+   "Chicote ou conector da bobina"
+  ],
+  "v": [
+   "Trocar bobina e vela de cilindro para ver se a falha acompanha",
+   "Conferir folga e estado das velas",
+   "Medir a resistência da bobina"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2307": {
+  "t": "Bobina de ignição C: circuito primário, sinal alto",
+  "s": "alta",
+  "c": [
+   "Bobina de ignição com defeito",
+   "Vela gasta ou suja",
+   "Chicote ou conector da bobina"
+  ],
+  "v": [
+   "Trocar bobina e vela de cilindro para ver se a falha acompanha",
+   "Conferir folga e estado das velas",
+   "Medir a resistência da bobina"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2309": {
+  "t": "Bobina de ignição D: circuito primário, sinal baixo",
+  "s": "alta",
+  "c": [
+   "Bobina de ignição com defeito",
+   "Vela gasta ou suja",
+   "Chicote ou conector da bobina"
+  ],
+  "v": [
+   "Trocar bobina e vela de cilindro para ver se a falha acompanha",
+   "Conferir folga e estado das velas",
+   "Medir a resistência da bobina"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2310": {
+  "t": "Bobina de ignição D: circuito primário, sinal alto",
+  "s": "alta",
+  "c": [
+   "Bobina de ignição com defeito",
+   "Vela gasta ou suja",
+   "Chicote ou conector da bobina"
+  ],
+  "v": [
+   "Trocar bobina e vela de cilindro para ver se a falha acompanha",
+   "Conferir folga e estado das velas",
+   "Medir a resistência da bobina"
+  ],
+  "sy": "Motor",
+  "u": "evite"
+ },
+ "P2401": {
+  "t": "Bomba de detecção de vazamento do EVAP: circuito de controle",
+  "s": "baixa",
+  "c": [
+   "Tampa do tanque mal fechada ou vedação gasta",
+   "Mangueira do sistema de vapores rachada",
+   "Válvula de purga ou de ventilação defeituosa"
+  ],
+  "v": [
+   "Apertar ou trocar a tampa do tanque",
+   "Procurar mangueiras rachadas",
+   "Testar a válvula de purga"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2402": {
+  "t": "Bomba de detecção de vazamento do EVAP: circuito, sinal alto",
+  "s": "baixa",
+  "c": [
+   "Tampa do tanque mal fechada ou vedação gasta",
+   "Mangueira do sistema de vapores rachada",
+   "Válvula de purga ou de ventilação defeituosa"
+  ],
+  "v": [
+   "Apertar ou trocar a tampa do tanque",
+   "Procurar mangueiras rachadas",
+   "Testar a válvula de purga"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2610": {
+  "t": "Temporizador interno do módulo (motor desligado): desempenho",
+  "s": "baixa",
+  "c": [
+   "Módulo de injeção com defeito interno",
+   "Alimentação ou terra do módulo fraca",
+   "Bateria fraca"
+  ],
+  "v": [
+   "Conferir a bateria e os terras do motor",
+   "Verificar fusíveis e relé principal",
+   "Procurar diagnóstico com a marca"
+  ],
+  "sy": "Módulo",
+  "u": "ok"
+ },
+ "P2646": {
+  "t": "Atuador de balancim do comando: desempenho ou preso desligado, banco 1",
+  "s": "media",
+  "c": [
+   "Óleo errado, sujo ou em nível baixo",
+   "Atuador ou solenoide do comando",
+   "Correia ou corrente fora do ponto"
+  ],
+  "v": [
+   "Conferir o óleo",
+   "Testar o solenoide do comando",
+   "Conferir o sincronismo"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2647": {
+  "t": "Atuador de balancim do comando: preso ligado, banco 1",
+  "s": "media",
+  "c": [
+   "Óleo errado, sujo ou em nível baixo",
+   "Atuador ou solenoide do comando",
+   "Correia ou corrente fora do ponto"
+  ],
+  "v": [
+   "Conferir o óleo",
+   "Testar o solenoide do comando",
+   "Conferir o sincronismo"
+  ],
+  "sy": "Motor",
+  "u": "ok"
+ },
+ "P2A00": {
+  "t": "Sonda lambda banco 1 sensor 1: faixa ou desempenho",
+  "s": "media",
+  "c": [
+   "Sonda lambda envelhecida ou contaminada",
+   "Vazamento no escapamento antes da sonda",
+   "Chicote ou conector da sonda danificado"
+  ],
+  "v": [
+   "Procurar vazamento no escapamento",
+   "Conferir conector e fios da sonda",
+   "Ver o sinal da sonda no scanner"
+  ],
+  "sy": "Escapamento",
+  "u": "ok"
+ },
+ "U0001": {
+  "t": "Rede CAN de alta velocidade: comunicação",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0002": {
+  "t": "Rede CAN de alta velocidade: desempenho",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0003": {
+  "t": "Rede CAN de alta velocidade: circuito aberto",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0004": {
+  "t": "Rede CAN de alta velocidade: sinal baixo",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0005": {
+  "t": "Rede CAN de alta velocidade: sinal alto",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0073": {
+  "t": "Rede de comunicação do módulo de controle desligada (bus off)",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0074": {
+  "t": "Rede de comunicação B desligada (bus off)",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0100": {
+  "t": "Perda de comunicação com o módulo do motor (ECM/PCM A)",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0101": {
+  "t": "Perda de comunicação com o módulo do câmbio (TCM)",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0102": {
+  "t": "Perda de comunicação com o módulo da caixa de transferência",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0103": {
+  "t": "Perda de comunicação com o módulo de troca de marcha",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0104": {
+  "t": "Perda de comunicação com o módulo do controle de velocidade",
+  "s": "baixa",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0105": {
+  "t": "Perda de comunicação com o módulo dos bicos injetores",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0106": {
+  "t": "Perda de comunicação com o módulo das velas aquecedoras",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0107": {
+  "t": "Perda de comunicação com o módulo do corpo de borboleta",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0109": {
+  "t": "Perda de comunicação com o módulo da bomba de combustível",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0113": {
+  "t": "Perda de comunicação com o módulo de controle de emissões",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0114": {
+  "t": "Perda de comunicação com o módulo da tração 4x4",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0121": {
+  "t": "Perda de comunicação com o módulo do ABS",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0122": {
+  "t": "Perda de comunicação com o módulo de estabilidade",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0123": {
+  "t": "Perda de comunicação com o sensor de guinada",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0124": {
+  "t": "Perda de comunicação com o sensor de aceleração lateral",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0126": {
+  "t": "Perda de comunicação com o sensor de ângulo do volante",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0127": {
+  "t": "Perda de comunicação com o módulo de pressão dos pneus",
+  "s": "baixa",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0128": {
+  "t": "Perda de comunicação com o módulo do freio de estacionamento",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0129": {
+  "t": "Perda de comunicação com o módulo do sistema de freios",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0131": {
+  "t": "Perda de comunicação com o módulo da direção assistida",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0140": {
+  "t": "Perda de comunicação com o módulo da carroceria (BCM)",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0141": {
+  "t": "Perda de comunicação com o módulo da carroceria A",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0142": {
+  "t": "Perda de comunicação com o módulo da carroceria B",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0146": {
+  "t": "Perda de comunicação com o gateway A",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0155": {
+  "t": "Perda de comunicação com o painel de instrumentos",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0164": {
+  "t": "Perda de comunicação com o módulo do ar-condicionado",
+  "s": "baixa",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0167": {
+  "t": "Perda de comunicação com o módulo do imobilizador",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0184": {
+  "t": "Perda de comunicação com o rádio",
+  "s": "baixa",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0186": {
+  "t": "Perda de comunicação com o amplificador de áudio",
+  "s": "baixa",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0198": {
+  "t": "Perda de comunicação com o módulo de telemática",
+  "s": "baixa",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0199": {
+  "t": "Perda de comunicação com o módulo da porta A",
+  "s": "baixa",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0200": {
+  "t": "Perda de comunicação com o módulo da porta B",
+  "s": "baixa",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0300": {
+  "t": "Software do módulo de controle incompatível",
+  "s": "media",
+  "c": [
+   "Falha interna do módulo",
+   "Alimentação ou terra do módulo fraca",
+   "Chicote ou conector"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Ler os códigos com scanner completo",
+   "Procurar diagnóstico com a marca"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0401": {
+  "t": "Dados inválidos recebidos do módulo do motor",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0402": {
+  "t": "Dados inválidos recebidos do módulo do câmbio",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0415": {
+  "t": "Dados inválidos recebidos do módulo do ABS",
+  "s": "alta",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "evite"
+ },
+ "U0420": {
+  "t": "Dados inválidos recebidos do sensor de ângulo do volante",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0422": {
+  "t": "Dados inválidos recebidos do módulo da carroceria",
+  "s": "media",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
+ },
+ "U0424": {
+  "t": "Dados inválidos recebidos do módulo do ar-condicionado",
+  "s": "baixa",
+  "c": [
+   "Falha de comunicação na rede CAN",
+   "Módulo sem alimentação",
+   "Chicote ou conectores da rede danificados"
+  ],
+  "v": [
+   "Conferir bateria e fusíveis",
+   "Inspecionar chicote e conectores da rede",
+   "Levar a uma oficina com scanner completo"
+  ],
+  "sy": "Rede",
+  "u": "ok"
  }
 }

@@ -22,7 +22,7 @@ data class DtcInfo(
 
 /**
  * Tabela própria de códigos em português (`assets/obd/dtc_pt.json`, ~130 códigos genéricos P0 mais comuns). Fora da
- * tabela: P0/P2 = genérico sem descrição; P1/P3 = do fabricante (VW); B/C/U = de outros módulos, sem descrição.
+ * tabela: P0/P2 = genérico sem descrição; P1/P3 = do fabricante; B/C/U = de outros módulos, sem descrição.
  */
 class DtcCatalog(json: String) {
     private val table: Map<String, DtcInfo> = runCatching {
@@ -48,7 +48,7 @@ class DtcCatalog(json: String) {
         val manufacturer = code.length >= 2 && code[0] == 'P' && (code[1] == '1' || code[1] == '3')
         return DtcInfo(
             code = code,
-            title = if (manufacturer) "Código do fabricante (VW): confirme o significado com a documentação da marca"
+            title = if (manufacturer) "Código do fabricante: o significado depende da marca e do modelo, confirme na documentação da marca"
             else "Código genérico sem descrição nesta versão",
             severity = Severity.Media,
             causes = listOf("O significado exato depende do fabricante e do modelo"),
