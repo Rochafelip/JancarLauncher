@@ -4639,7 +4639,7 @@
   "u": "ok"
  },
  "P0717": {
-  "t": "Sensor de velocidade de entrada do câmbio: sinal baixo",
+  "t": "Sensor de velocidade de entrada do câmbio: sem sinal",
   "s": "media",
   "c": [
    "Solenoide do câmbio com defeito",
@@ -4655,7 +4655,7 @@
   "u": "ok"
  },
  "P0718": {
-  "t": "Sensor de velocidade de entrada do câmbio: sinal alto",
+  "t": "Sensor de velocidade de entrada do câmbio: intermitente",
   "s": "media",
   "c": [
    "Solenoide do câmbio com defeito",
@@ -4703,7 +4703,7 @@
   "u": "ok"
  },
  "P0722": {
-  "t": "Sensor de velocidade de saída do câmbio: sinal baixo",
+  "t": "Sensor de velocidade de saída do câmbio: sem sinal",
   "s": "media",
   "c": [
    "Solenoide do câmbio com defeito",
@@ -4719,7 +4719,7 @@
   "u": "ok"
  },
  "P0723": {
-  "t": "Sensor de velocidade de saída do câmbio: sinal alto",
+  "t": "Sensor de velocidade de saída do câmbio: intermitente",
   "s": "media",
   "c": [
    "Solenoide do câmbio com defeito",
@@ -4862,7 +4862,7 @@
   "sy": "Câmbio",
   "u": "evite"
  },
- "P0741": {
+ "P0740": {
   "t": "Conversor de torque (TCC): circuito",
   "s": "media",
   "c": [
@@ -4878,7 +4878,7 @@
   "sy": "Câmbio",
   "u": "ok"
  },
- "P0742": {
+ "P0741": {
   "t": "Conversor de torque (TCC): desempenho ou preso desligado",
   "s": "media",
   "c": [
@@ -4894,7 +4894,7 @@
   "sy": "Câmbio",
   "u": "ok"
  },
- "P0743": {
+ "P0742": {
   "t": "Conversor de torque (TCC): preso ligado",
   "s": "media",
   "c": [
@@ -4910,7 +4910,7 @@
   "sy": "Câmbio",
   "u": "ok"
  },
- "P0744": {
+ "P0743": {
   "t": "Conversor de torque (TCC): falha elétrica",
   "s": "media",
   "c": [
@@ -4926,8 +4926,24 @@
   "sy": "Câmbio",
   "u": "ok"
  },
- "P0745": {
+ "P0744": {
   "t": "Conversor de torque (TCC): intermitente",
+  "s": "media",
+  "c": [
+   "Solenoide do câmbio com defeito",
+   "Óleo do câmbio baixo ou degradado",
+   "Chicote ou módulo do câmbio"
+  ],
+  "v": [
+   "Conferir nível e estado do óleo do câmbio",
+   "Ler os códigos do módulo do câmbio",
+   "Levar a uma oficina com scanner do câmbio"
+  ],
+  "sy": "Câmbio",
+  "u": "ok"
+ },
+ "P0745": {
+  "t": "Solenoide de pressão A: circuito",
   "s": "media",
   "c": [
    "Solenoide do câmbio com defeito",
