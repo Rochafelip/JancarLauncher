@@ -91,5 +91,7 @@ class JancarApp : Application() {
         ScreenStateTracker(this, wakeTracker).register()
         speedAlarm.start()
         wheelKeys.register()
+        // Antes de qualquer tela: o AppRoot grava o pacote de tema na 1ª abertura e isso já contaria como "instalação antiga".
+        runCatching { kotlinx.coroutines.runBlocking { com.rocha.jancarlauncher.profile.ProfileMigration.runOnce(profiles, settings) } }
     }
 }

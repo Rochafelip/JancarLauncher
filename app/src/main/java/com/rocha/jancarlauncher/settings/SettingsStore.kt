@@ -104,6 +104,7 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     private val resumeMusicKey = booleanPreferencesKey("resume_music")
     private val aaSafeModeKey = booleanPreferencesKey("aa_safe_mode")
     private val activeProfileKey = stringPreferencesKey("active_profile")
+    private val profileMigratedKey = booleanPreferencesKey("profile_migrated")
     private val sensorLimitsKey = stringPreferencesKey("sensor_limits")
 
     /** Limites de alerta por sensor, texto de [com.rocha.jancarlauncher.obd.SensorLimits]. */
@@ -111,6 +112,13 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     suspend fun setSensorLimits(s: String) { ds.edit { it[sensorLimitsKey] = s } }
 
     /** Modo seguro do Android Auto: sem faixa por cima e consulta lenta enquanto ele está na frente. Padrão ligado. */
+    val profileMigrated: Flow<Boolean> = ds.data.map { it[profileMigratedKey] ?: false }
+    suspend fun setProfileMigrated() { ds.edit { it[profileMigratedKey] = true } }
+
+    /** Já gravou alguma escolha de aparência (instalação que não é nova). */
+    val everConfigured: Flow<Boolean> = ds.data.map { p ->
+        homeLayoutKey in p || darkKey in p || presetsAppliedKey in p || uiSizeKey in p
+    }
     val activeProfileId: Flow<String?> = ds.data.map { it[activeProfileKey] }
     suspend fun setActiveProfileId(id: String?) { ds.edit { if (id == null) it.remove(activeProfileKey) else it[activeProfileKey] = id } }
     val aaSafeMode: Flow<Boolean> = ds.data.map { it[aaSafeModeKey] ?: true }
