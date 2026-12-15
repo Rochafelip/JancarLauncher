@@ -5,7 +5,7 @@ data class MilStatus(val milOn: Boolean, val count: Int)
 
 /**
  * Códigos de falha (DTC) pelos modos 03 (confirmados), 07 (pendentes) e 0A (permanentes) da SAE J1979. Só leitura:
- * nunca o modo 04 (apagar). O ELM está com `ATS0`/`ATH0` (sem espaços nem cabeçalho). Respostas:
+ * leitura nos modos 03/07/0A; o modo 04 (apagar) só passa por [ClearDtc], com confirmação e releitura. O ELM está com `ATS0`/`ATH0` (sem espaços nem cabeçalho). Respostas:
  * - KWP/ISO 9141: `43` + 6 bytes por linha (3 códigos, completados com `0000`), sem contagem;
  * - CAN (ISO 15765): `43` + byte de contagem + 2 bytes por código; com mais de 2 códigos vem em multiquadro
  *   (`00A` = tamanho, depois `0:...`, `1:...`).
@@ -43,6 +43,20 @@ object Dtc {
             pairs.chunked(2).filter { it.size == 2 && (it[0] != 0 || it[1] != 0) }.forEach { out += code(it[0], it[1]) }
         }
         return out.toList()
+    }
+
+    /**
+     * Resposta do modo 04: `true` = positiva (`44`), `false` = o carro recusou (`7F04..`), `null` = sem resposta útil
+     * (vazio, `?`, `UNABLE`, `NO DATA`, `STOPPED`, erro de barramento). Nunca devolve `true` sem o `44`.
+     */
+    fun parseClear(raw: String): Boolean? {
+        val lines = raw.uppercase().split('\r', '\n')
+            .map { it.replace(" ", "").replace(">", "").replace("SEARCHING...", "") }
+            .filter { it.isNotEmpty() }
+        if (lines.isEmpty()) return null
+        if (lines.any { it.startsWith("7F04") }) return false
+        if (lines.any { l -> ERRORS.any { l.contains(it) } || l.contains("NODATA") }) return null
+        return if (lines.any { it.startsWith("44") }) true else null
     }
 
     /** Dois bytes → "P0301": letra pelos 2 bits altos (P, C, B, U), depois 1 dígito de 0–3 e 3 em hex. */
