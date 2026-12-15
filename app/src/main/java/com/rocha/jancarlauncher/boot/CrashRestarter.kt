@@ -6,6 +6,7 @@ import android.util.Log
 import com.rocha.jancarlauncher.BuildConfig
 import com.rocha.jancarlauncher.JancarApp
 import com.rocha.jancarlauncher.MainActivity
+import com.rocha.jancarlauncher.overlay.AaGuard
 
 /**
  * Se o launcher cair, registra e reabre a Home (no máximo 3 vezes por minuto, ver [RestartPolicy]).
@@ -22,7 +23,11 @@ object CrashRestarter {
                 (app as? JancarApp)?.let {
                     runCatching { it.crashes.write(System.currentTimeMillis(), BuildConfig.VERSION_NAME, error, it.log.lines()) }
                 }
-                if (policy.allow(System.currentTimeMillis())) {
+                val front = (app as? JancarApp)?.autoOverlay?.foregroundPackage
+                if (AaGuard.isProjection(front)) {
+                    Log.w("JancarCrash", "crash com o Android Auto na frente: Home não reaberta")
+                    (app as? JancarApp)?.log?.add("aa", "crash com o AA na frente: Home não reaberta")
+                } else if (AaGuard.shouldReopenAfterCrash(front, policy, System.currentTimeMillis())) {
                     Log.w("JancarCrash", "reinício automático autorizado")
                     app.startActivity(
                         Intent(app, MainActivity::class.java)
