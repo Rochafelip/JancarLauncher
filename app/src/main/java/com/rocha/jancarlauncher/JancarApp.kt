@@ -28,7 +28,9 @@ private val Context.settingsDataStore by preferencesDataStore(name = "settings")
 
 class JancarApp : Application() {
     /** Eventos importantes (OBD/CAN, atualização, avisos), para o relatório de erros. */
-    val log = RingLog()
+    // O arquivo só é aberto no primeiro registro (filesDir ainda não existe quando a Application é construída).
+    val fileLog: com.rocha.jancarlauncher.system.FileLog by lazy { com.rocha.jancarlauncher.system.FileLog(File(filesDir, "log")) }
+    val log = RingLog(sink = { fileLog.append(it) })
 
     /** Crashes gravados no aparelho, lidos em Ajustes › Relatório de erros. */
     val crashes: CrashStore by lazy { CrashStore(File(filesDir, "crash")) }
