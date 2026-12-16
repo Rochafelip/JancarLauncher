@@ -1,5 +1,8 @@
 package com.rocha.jancarlauncher.profile
 
+import androidx.compose.ui.geometry.Offset
+import com.rocha.jancarlauncher.ui.car3d.CarMarkers
+import com.rocha.jancarlauncher.ui.car3d.CarPhoto
 import com.rocha.jancarlauncher.ui.car3d.ClusterScale
 import org.json.JSONObject
 import java.io.File
@@ -44,6 +47,7 @@ class ProfileStore(private val dir: File) {
         p.tankLiters?.let { put("tank", it.toDouble()) }; p.displacementL?.let { put("disp", it.toDouble()) }
         put("flex", p.flex); put("source", p.source.name); put("mask", p.hasPaintMask)
         put("cluster", JSONObject().put("r", p.cluster.rpmMaxK).put("f", p.cluster.redFromK.toDouble()).put("s", p.cluster.speedMax))
+        p.markers?.let { put("markers", markersJson(it)) }
     }
 
     private fun fromJson(o: JSONObject) = CarProfile(
@@ -61,6 +65,29 @@ class ProfileStore(private val dir: File) {
         cluster = runCatching {
             o.optJSONObject("cluster")?.let { ClusterScale.sanitized(it.getInt("r"), it.getDouble("f").toFloat(), it.getInt("s")) }
         }.getOrNull() ?: ClusterScale.FOX,
+        markers = runCatching { o.optJSONObject("markers")?.let(::markersFrom) }.getOrNull(),
+    )
+
+    private fun pt(o: Offset) = org.json.JSONArray().put(o.x.toDouble()).put(o.y.toDouble())
+    private fun pt(a: org.json.JSONArray?): Offset? = a?.let { Offset(it.getDouble(0).toFloat(), it.getDouble(1).toFloat()) }
+
+    private fun markersJson(m: CarMarkers) = JSONObject().apply {
+        m.head?.let { put("head", pt(it)) }; m.fog?.let { put("fog", pt(it)) }
+        m.turnLeft?.let { put("tl", pt(it)) }; m.turnRight?.let { put("tr", pt(it)) }
+        put("doors", JSONObject().also { d -> m.doors.forEach { (k, v) -> d.put(k.name, pt(v)) } })
+    }
+
+    private fun markersFrom(o: JSONObject) = CarMarkers(
+        head = pt(o.optJSONArray("head")), fog = pt(o.optJSONArray("fog")),
+        turnLeft = pt(o.optJSONArray("tl")), turnRight = pt(o.optJSONArray("tr")),
+        doors = buildMap {
+            o.optJSONObject("doors")?.let { d ->
+                d.keys().forEach { k ->
+                    val door = CarPhoto.Door.values().firstOrNull { it.name == k } ?: return@forEach
+                    pt(d.optJSONArray(k))?.let { put(door, it) }
+                }
+            }
+        },
     )
 
     private companion object { const val KNOWN_VERSION = 1 }

@@ -34,6 +34,21 @@ class ProfileStoreTest {
         assertEquals(com.rocha.jancarlauncher.ui.car3d.ClusterScale.FOX, p.cluster)
     }
 
+    @Test fun roundTrip_keepsMarkers() {
+        val m = com.rocha.jancarlauncher.ui.car3d.CarMarkers(
+            head = androidx.compose.ui.geometry.Offset(0.2f, 0.5f), fog = null, turnLeft = null, turnRight = null,
+            doors = mapOf(com.rocha.jancarlauncher.ui.car3d.CarPhoto.Door.Trunk to androidx.compose.ui.geometry.Offset(0.9f, 0.4f)),
+        )
+        val p = full.copy(markers = m)
+        val s = store(); s.save(p)
+        assertEquals(p, s.load("fox"))
+    }
+
+    @Test fun oldFile_withoutMarkers_isNull() {
+        val p = store().parse("""{"id":"old","name":"Velho","source":"Obd","version":1}""")!!
+        assertNull(p.markers)
+    }
+
     @Test fun roundTrip_minimal() {
         val p = CarProfile("a", "A", null, null, null, null, null, null, null, false, DataSource.Obd, false)
         val s = store(); s.save(p)

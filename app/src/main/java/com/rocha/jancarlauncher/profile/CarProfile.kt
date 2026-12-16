@@ -25,4 +25,6 @@ data class CarProfile(
     val version: Int = 1,
     /** Escala dos relógios da tela do carro; o padrão é a do Fox. */
     val cluster: com.rocha.jancarlauncher.ui.car3d.ClusterScale = com.rocha.jancarlauncher.ui.car3d.ClusterScale.FOX,
+    /** Pontos marcados na foto (farol, setas, portas); null = o cliente não marcou. */
+    val markers: com.rocha.jancarlauncher.ui.car3d.CarMarkers? = null,
 )
