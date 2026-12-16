@@ -80,6 +80,7 @@ fun CarRoute(onBack: () -> Unit) {
     val health by app.health.health.collectAsState()
     val savedPaint by app.settings.carPaint.collectAsState(initial = null)
     val scope = rememberCoroutineScope()
+    val profile by app.activeProfile.collectAsState()
     CarScreen(
         DashModel.reading(car, canDash, canCabin, canLights), canConnected, onBack, obdLive, obdTrip,
         DashModel.DriveMode.fromName(savedMode),
@@ -87,6 +88,8 @@ fun CarRoute(onBack: () -> Unit) {
         health = health,
         paint = CarPaint.fromName(savedPaint),
         onPaintChange = { scope.launch { app.settings.setCarPaint(it.name) } },
+        profile = profile,
+        screenMode = CarScreenMode.of(profile),
     )
 }
 
@@ -106,10 +109,13 @@ fun CarScreen(
     /** Cor do Fox (só por diversão; toque na foto abre a fileira de cores). */
     paint: CarPaint = CarPaint.Original,
     onPaintChange: (CarPaint) -> Unit = {},
+    /** Perfil ativo e qual tela abrir; as prévias de debug ficam no Fox. */
+    profile: com.rocha.jancarlauncher.profile.CarProfile? = null,
+    screenMode: CarScreenMode = CarScreenMode.Fox,
 ) {
     // Painel de carro é escuro de verdade: esta tela fica sempre no tema escuro.
     JancarTheme(dark = true) {
-        CarScreenContent(reading, canConnected, onBack, obdLive, trip, mode, onModeChange, lightTuning, health, paint, onPaintChange)
+        CarScreenContent(reading, canConnected, onBack, obdLive, trip, mode, onModeChange, lightTuning, health, paint, onPaintChange, profile, screenMode)
     }
 }
 
@@ -126,9 +132,17 @@ private fun CarScreenContent(
     health: DashModel.Health,
     paint: CarPaint,
     onPaintChange: (CarPaint) -> Unit,
+    profile: com.rocha.jancarlauncher.profile.CarProfile?,
+    screenMode: CarScreenMode,
 ) {
     val c = JTheme.colors
-    val photo by rememberCarPhoto()
+    val generic = screenMode == CarScreenMode.Generic
+    val foxPhoto by rememberCarPhoto()
+    // Genérico: a foto do perfil chega na Task 4; até lá, "sem foto".
+    val photo: PhotoLoad = if (generic) PhotoLoad.Missing else foxPhoto
+    val spec = remember(profile, generic) {
+        if (generic) (profile?.markers ?: CarMarkers(null, null, null, null, emptyMap())).toSpec() else CarPhoto.SPEC
+    }
     // Fileira de cores: abre tocando na foto e some 6 s depois do último toque.
     var picking by remember { mutableStateOf(false) }
     var touchedAt by remember { mutableLongStateOf(0L) }
@@ -167,7 +181,7 @@ private fun CarScreenContent(
             Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 JIconButton(JIcons.Back, "Voltar", onBack)
                 Spacer(Modifier.width(16.dp))
-                BasicText("FOX", style = JancarType.caption.copy(color = c.faint))
+                BasicText(if (generic) CarScreenMode.title(profile) else "FOX", style = JancarType.caption.copy(color = c.faint))
                 Spacer(Modifier.weight(1f))
                 if (noCarData) BasicText("Sem dados do carro", style = JancarType.appTag.copy(color = dash.warn))
                 Spacer(Modifier.width(20.dp))
@@ -198,14 +212,14 @@ private fun CarScreenContent(
                     Box(Modifier.size(width = PHOTO_W, height = PHOTO_H), contentAlignment = Alignment.Center) {
                         when (val ph = photo) {
                             is PhotoLoad.Ready -> CarPhotoView(
-                                ph.image, CarPhoto.SPEC,
+                                ph.image, spec,
                                 headlights = r.anyHeadlight,
                                 highBeam = r.highBeamOn == true,
                                 turnLeftLit = left && lit,
                                 turnRightLit = right && lit,
                                 doors = r.doors,
                                 modifier = Modifier.fillMaxSize().clickable(
-                                    enabled = paintAvailable(ph.body) && (com.rocha.jancarlauncher.profile.LocalActiveProfile.current?.hasPaintMask ?: true),
+                                    enabled = !generic && paintAvailable(ph.body) && (com.rocha.jancarlauncher.profile.LocalActiveProfile.current?.hasPaintMask ?: true),
                                     onClickLabel = "Trocar a cor do carro",
                                     interactionSource = remember { MutableInteractionSource() },
                                     indication = null,
@@ -215,7 +229,7 @@ private fun CarScreenContent(
                                 body = ph.body,
                                 paint = paint,
                             )
-                            PhotoLoad.Missing -> BasicText("Foto do carro não encontrada", style = JancarType.body.copy(color = c.faint))
+                            PhotoLoad.Missing -> BasicText(if (generic) "Sem foto do carro. Escolha uma em Ajustes › Carro › Refazer o assistente" else "Foto do carro não encontrada", style = JancarType.body.copy(color = c.faint))
                             PhotoLoad.Loading -> {}
                         }
                     }
