@@ -122,6 +122,7 @@ fun ObdRoute(onBack: () -> Unit) {
     var clearMessage by remember { mutableStateOf<String?>(null) }
     var result by remember { mutableStateOf<ScanResult?>(null) }
     var history by remember { mutableStateOf(emptyList<ScanResult>()) }
+    var exportMessage by remember { mutableStateOf<String?>(null) }
     var clears by remember { mutableStateOf(emptyList<com.rocha.jancarlauncher.obd.ClearRecord>()) }
     val scope = rememberCoroutineScope()
     val currentTrip by app.obd.currentTrip.collectAsState()
@@ -147,6 +148,19 @@ fun ObdRoute(onBack: () -> Unit) {
                 result = result,
                 history = history,
                 clears = clears,
+                exportMessage = exportMessage,
+                onExport = {
+                    scope.launch {
+                        val last = result ?: history.firstOrNull()
+                        val now = System.currentTimeMillis()
+                        exportMessage = withContext(Dispatchers.IO) {
+                            com.rocha.jancarlauncher.system.saveForUser(
+                                app, com.rocha.jancarlauncher.obd.FaultReport.fileName(now),
+                                com.rocha.jancarlauncher.obd.FaultReport.build(last, history, clears, app.dtcCatalog::describe, now, app.activeProfile.value?.name),
+                            )
+                        }
+                    }
+                },
                 clearGate = ClearGate.check(
                     connected = live.status == com.rocha.jancarlauncher.obd.ObdClient.Status.Connected ||
                         live.status == com.rocha.jancarlauncher.obd.ObdClient.Status.NoFuelData,

@@ -154,7 +154,17 @@ private object MockFaults {
             com.rocha.jancarlauncher.obd.ClearRecord(System.currentTimeMillis() - 150 * H, "Fox", scan(151 * H, listOf("P0171")), null, "Cleared"),
             com.rocha.jancarlauncher.obd.ClearRecord(System.currentTimeMillis() - 210 * H, "Fox", scan(211 * H, listOf("P0420")), null, "NotAccepted"),
         )
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        val msg = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
         com.rocha.jancarlauncher.ui.obd.FaultsTab(
+            exportMessage = msg.value,
+            onExport = {
+                val now = System.currentTimeMillis()
+                msg.value = com.rocha.jancarlauncher.system.saveForUser(
+                    ctx, com.rocha.jancarlauncher.obd.FaultReport.fileName(now),
+                    com.rocha.jancarlauncher.obd.FaultReport.build(result, history, clears, catalog::describe, now, "Fox"),
+                )
+            },
             canScan = true, scanning = false, result = result, history = history, catalog = catalog, onScan = {}, clears = clears,
             clearGate = com.rocha.jancarlauncher.obd.ClearGate.check(true, true, 0f, 0f),
         )

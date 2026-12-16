@@ -80,6 +80,8 @@ fun FaultsTab(
     clearMessage: String? = null,
     onClear: () -> Unit = {},
     clears: List<ClearRecord> = emptyList(),
+    onExport: () -> Unit = {},
+    exportMessage: String? = null,
 ) {
     val c = JTheme.colors
     var open by remember { mutableStateOf<String?>(null) }
@@ -181,7 +183,11 @@ fun FaultsTab(
 
     val timeline = FaultLog.timeline(history, clears)
     Card {
-        BasicText("REGISTRO DE FALHAS", style = JancarType.caption.copy(color = c.muted))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            BasicText("REGISTRO DE FALHAS", style = JancarType.caption.copy(color = c.muted), modifier = Modifier.weight(1f))
+            if (timeline.isNotEmpty() || result != null) ActionButton("EXPORTAR PARA O PENDRIVE", true) { onExport() }
+        }
+        exportMessage?.let { Small(it) }
         if (timeline.isEmpty()) Small("Sem registros ainda. Cada leitura e cada apagamento aparecem aqui.")
         var openLog by remember { mutableStateOf<Long?>(null) }
         timeline.forEach { e ->

@@ -40,7 +40,7 @@ import com.rocha.jancarlauncher.obd.TripCost
 import com.rocha.jancarlauncher.obd.TripVisual
 import com.rocha.jancarlauncher.obd.TripCsv
 import com.rocha.jancarlauncher.obd.TripReport
-import com.rocha.jancarlauncher.system.UsbExport
+import com.rocha.jancarlauncher.system.saveForUser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -109,15 +109,7 @@ fun TripsTab(
         /** Grava no pendrive (raiz ou pasta do app no pendrive); sem ele, na memória do app. */
         fun export(name: String, content: () -> String) {
             scope.launch {
-                exported = withContext(Dispatchers.IO) {
-                    runCatching {
-                        val vols = UsbExport.volumes()
-                        val onStick = ctx.getExternalFilesDirs(null).drop(1).filterNotNull().map { java.io.File(it, "viagens") }
-                        val targets = vols.map { java.io.File(it, UsbExport.DIR) } + onStick
-                        val appDir = java.io.File(ctx.getExternalFilesDir(null) ?: ctx.filesDir, "viagens")
-                        UsbExport.message(UsbExport.save(targets, appDir, name, content()), targets.isNotEmpty())
-                    }.getOrElse { "Não foi possível salvar: ${it.message}" }
-                }
+                exported = withContext(Dispatchers.IO) { saveForUser(ctx, name, content()) }
             }
         }
         val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.US).format(java.util.Date())
