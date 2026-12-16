@@ -85,7 +85,7 @@ class ObdClientPreviewActivity : ComponentActivity() {
                         } else ObdSensorsBody(live, connected, emptyList(), emptyList(), emptyMap())
                     },
                     tripsTab = { if (mock) MockTrips.show() },
-                    faultsTab = {},
+                    faultsTab = { if (mock) MockFaults.show(assets, intent.getStringExtra("faults") ?: "some") },
                 )
             }
             }
@@ -129,5 +129,34 @@ private object MockTrips {
         )
         val goal = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Int?>(30000) }
         TripsTab(live, old, 589, 419, goal.value) { goal.value = it.takeIf { g -> g > 0 } }
+    }
+}
+
+/** Falhas falsas (só debug): `--es faults some|none`. Uma leitura com 3 códigos, 4 leituras antigas e 3 apagamentos salvos. */
+private object MockFaults {
+    private const val H = 3_600_000L
+    private fun scan(ago: Long, c: List<String>, p: List<String> = emptyList(), perm: List<String>? = null, mil: Boolean = c.isNotEmpty(), err: String? = null) =
+        com.rocha.jancarlauncher.obd.ScanResult(System.currentTimeMillis() - ago, com.rocha.jancarlauncher.obd.MilStatus(mil, c.size), c, p, perm, err)
+
+    @androidx.compose.runtime.Composable
+    fun show(assets: android.content.res.AssetManager, mode: String) {
+        val catalog = androidx.compose.runtime.remember { com.rocha.jancarlauncher.obd.DtcCatalog(assets.open("obd/dtc_pt.json").bufferedReader().readText()) }
+        val result = if (mode == "none") scan(0, emptyList()) else scan(0, listOf("P0301", "P0420"), listOf("P0171"), listOf("P0420"))
+        val history = listOf(
+            scan(26 * H, listOf("P0301"), listOf("P0171")),
+            scan(50 * H, listOf("P0171")),
+            scan(120 * H, emptyList()),
+            scan(200 * H, emptyList(), err = "o carro não respondeu"),
+        )
+        val before = scan(25 * H, listOf("P0301", "P0420"))
+        val clears = listOf(
+            com.rocha.jancarlauncher.obd.ClearRecord(System.currentTimeMillis() - 25 * H, "Fox", before, com.rocha.jancarlauncher.obd.FreezeFrame("P0301", mapOf("carga" to "24 %", "temperatura" to "88 °C", "rotação" to "2150 rpm", "velocidade" to "52 km/h")), "StillThere"),
+            com.rocha.jancarlauncher.obd.ClearRecord(System.currentTimeMillis() - 150 * H, "Fox", scan(151 * H, listOf("P0171")), null, "Cleared"),
+            com.rocha.jancarlauncher.obd.ClearRecord(System.currentTimeMillis() - 210 * H, "Fox", scan(211 * H, listOf("P0420")), null, "NotAccepted"),
+        )
+        com.rocha.jancarlauncher.ui.obd.FaultsTab(
+            canScan = true, scanning = false, result = result, history = history, catalog = catalog, onScan = {}, clears = clears,
+            clearGate = com.rocha.jancarlauncher.obd.ClearGate.check(true, true, 0f, 0f),
+        )
     }
 }

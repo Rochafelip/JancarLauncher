@@ -48,3 +48,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 12. 2.2.0: aba OBD › Viagens: definir a meta do mês (tocar o cartão), ver o gasto/projeção bater com as viagens e os preços do Painel; a cor muda ao passar da meta; as dicas só aparecem com viagens suficientes e fazem sentido para o seu uso. Sem preço do litro o cartão pede os preços.
 
 13. 2.3.0: exportar no carro: com o pendrive conectado, "Relatório do mês" e "Todas as viagens (CSV)" gravam em `JancarLauncher/` no pendrive (precisa de `pm grant ... WRITE_EXTERNAL_STORAGE`); abrir o arquivo no celular/PC; sem permissão ou sem pendrive a mensagem diz onde o arquivo ficou. Conferir se o pendrive aparece em `/storage/<id>` e se grava na raiz ou só na pasta do app.
+
+14. 2.4.0: aba OBD › Falhas no carro: ler as falhas e conferir o veredito/contadores; apagar (confirmação no topo) e ver o apagamento aparecer no **Registro de falhas** com o desfecho e o quadro congelado; ler de novo e ver "visto em N leituras". Aba Conexão: derrubar a conexão (carro desligado) e conferir a frase de ajuda e os eventos legíveis.

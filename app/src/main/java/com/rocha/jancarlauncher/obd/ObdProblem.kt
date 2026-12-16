@@ -14,6 +14,17 @@ enum class ObdProblem {
         NoAnswer -> "O carro não respondeu (ignição desligada?)"
     }
 
+    /** O que o dono pode fazer a respeito (mostrado sob o estado da conexão). */
+    fun help(): String = when (this) {
+        BluetoothOff -> "Ligue o Bluetooth da central em Configurações de Bluetooth e toque em Reconectar."
+        NoPermission -> "Conceda a permissão de Bluetooth/localização por ADB (docs/INSTALL.md §5.1) e toque em Reconectar."
+        NoAdapterChosen -> "Escolha o adaptador na lista de aparelhos pareados ou procure um novo."
+        NotPaired -> "Pareie o adaptador de novo: use Procurar adaptadores e toque em parear."
+        Unreachable -> "Ligue a ignição e confira se o adaptador está bem encaixado na tomada OBD do carro."
+        Busy -> "Feche o outro app de OBD que esteja usando o adaptador e toque em Reconectar."
+        NoAnswer -> "Ligue a ignição (o motor pode ficar desligado) e toque em Reconectar."
+    }
+
     companion object {
         /** Falha da sessão: some (`null`) se foi o próprio "reconectar" que derrubou o socket. */
         fun afterFailure(e: Throwable, userRequested: Boolean): ObdProblem? = if (userRequested) null else fromError(e)

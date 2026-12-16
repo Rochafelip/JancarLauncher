@@ -122,6 +122,7 @@ fun ObdRoute(onBack: () -> Unit) {
     var clearMessage by remember { mutableStateOf<String?>(null) }
     var result by remember { mutableStateOf<ScanResult?>(null) }
     var history by remember { mutableStateOf(emptyList<ScanResult>()) }
+    var clears by remember { mutableStateOf(emptyList<com.rocha.jancarlauncher.obd.ClearRecord>()) }
     val scope = rememberCoroutineScope()
     val currentTrip by app.obd.currentTrip.collectAsState()
     val gasCents by app.settings.gasPriceCents.collectAsState(initial = null)
@@ -130,7 +131,10 @@ fun ObdRoute(onBack: () -> Unit) {
     var trips by remember { mutableStateOf(emptyList<com.rocha.jancarlauncher.obd.TripRecord>()) }
     // Recarrega a lista quando a viagem atual some (acabou de ser fechada e gravada).
     LaunchedEffect(currentTrip == null) { trips = withContext(Dispatchers.IO) { app.tripStore.list() } }
-    LaunchedEffect(Unit) { history = withContext(Dispatchers.IO) { app.scanHistory.list() } }
+    LaunchedEffect(Unit) {
+        history = withContext(Dispatchers.IO) { app.scanHistory.list() }
+        clears = withContext(Dispatchers.IO) { app.clearStore.list() }
+    }
     ObdScreen(
         onBack = onBack,
         connectionTab = { com.rocha.jancarlauncher.ui.obdclient.ObdConnectionTab() },
@@ -142,6 +146,7 @@ fun ObdRoute(onBack: () -> Unit) {
                 scanning = scanning,
                 result = result,
                 history = history,
+                clears = clears,
                 clearGate = ClearGate.check(
                     connected = live.status == com.rocha.jancarlauncher.obd.ObdClient.Status.Connected ||
                         live.status == com.rocha.jancarlauncher.obd.ObdClient.Status.NoFuelData,
@@ -190,6 +195,7 @@ fun ObdRoute(onBack: () -> Unit) {
                                 result = after
                             }
                         }
+                        clears = withContext(Dispatchers.IO) { app.clearStore.list() }
                         clearing = false
                     }
                 },

@@ -43,3 +43,17 @@ class ObdProblemTest {
         assertEquals(ObdProblem.Busy, ObdProblem.afterFailure(IOException("Device or resource busy"), userRequested = false))
     }
 }
+
+class ObdProblemHelpTest {
+    @Test fun everyProblemHasSpecificHelp() {
+        val helps = ObdProblem.entries.map { it.help() }
+        assertTrue(helps.all { it.isNotBlank() })
+        assertEquals(helps.size, helps.toSet().size)
+    }
+
+    @Test fun keyAdvice() {
+        assertTrue(ObdProblem.BluetoothOff.help().contains("Bluetooth"))
+        assertTrue(ObdProblem.Busy.help().contains("outro app"))
+        assertTrue(ObdProblem.Unreachable.help().contains("ignição"))
+    }
+}

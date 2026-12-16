@@ -272,6 +272,14 @@ Spec/plano: fase 3 de `docs/superpowers/plans/2026-12-15-produto-multicarro.md`.
 - **Biblioteca** `assets/obd/dtc_pt.json`: 132 → 473 códigos (P0 362, P2 65, U 46), campos opcionais `sy` (sistema) e `u` (`ok`/`evite`). Gerada por famílias de sensores (script fora do repo); o JSON é a fonte. **Sem P1 por marca e sem B/C**: não há fonte confiável aqui, e inventar o significado de um código de fabricante é pior que "sem descrição" (o aviso do fallback é neutro: "depende da marca e do modelo"). Pendente: documentação de VW/GM/Fiat/Hyundai.
 - **Não testado no carro**: resposta real ao modo 04 e ao modo 02 do adaptador e do Fox; se o carro aceita apagar com a ignição ligada e motor desligado; a releitura logo depois (`settleMs` = 1,5 s pode precisar de ajuste).
 
+## Falhas e Conexão com mais clareza (2026-12-15, 2.4.0)
+
+Spec `docs/superpowers/specs/2026-12-15-obd-falhas-conexao-design.md` (análise com dados falsos e capturas antes/depois). Prévias: `ObdClientPreviewActivity --es tab Falhas --ez mock true [--es faults some|none]` e `--es tab Conexao [--es state connected|connecting|notpaired|btoff|noperm] [--ez found true]`.
+
+- **Falhas**: cartão de topo com o veredito (`obd/FaultLog.headline`: "2 confirmadas · 1 pendente"), contadores, luz de injeção, **LER FALHAS** e **APAGAR CÓDIGOS** lado a lado (a confirmação abre no topo; o modo 04 apaga todos, **não existe apagar um código só**, e a tela diz isso). Cada código: gravidade, "evite rodar", "visto em N de M leituras". **Registro de falhas** (`FaultLog.timeline`): leituras e apagamentos juntos, mais novo primeiro; cada apagamento mostra o desfecho colorido (Apagado / Voltou / Carro recusou…) e, ao tocar, os códigos e o **quadro congelado** gravado antes de apagar (`ClearStore`, que antes ninguém via). Guardas do apagar (`ClearGate`/`ClearDtc`) inalteradas.
+- **Conexão**: estado grande + adaptador, tensão e nº de sensores; **o que fazer** por problema (`ObdProblem.help()`); Reconectar em destaque; adaptadores com selos (ESCOLHIDO, PARECE OBD, PAREAR; sem endereço MAC); eventos traduzidos (`ObdLogLines.pretty`, ponto colorido).
+- **Não testado no carro**: o desfecho real do apagar e o quadro congelado do Fox; se as frases de ajuda resolvem na prática.
+
 ## Viagens e sensores com mais detalhe (2026-12-15, 1.20.0)
 
 Fase 4 de `docs/superpowers/plans/2026-12-15-produto-multicarro.md`. Base da 1.17.3 mantida.
