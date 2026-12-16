@@ -382,7 +382,7 @@ class AutoOverlay(private val app: JancarApp) {
 
         // ---- Estilo Barra: faixa baixa, tudo numa linha ----
         private val barRowH get() = 64 * d
-        private val barBtn = 44 * d
+        private val barBtn = 48 * d
         private val barGap = 14 * d
         private val barTrackW = 170 * d
         private val barSpeedW = 118 * d
@@ -403,8 +403,8 @@ class AutoOverlay(private val app: JancarApp) {
         }
 
         // ---- Estilo Compacto: cartão pequeno ----
-        private val compW = 150 * d
-        private val compBtn = 40 * d
+        private val compW = 180 * d
+        private val compBtn = 48 * d
         private val compSpeedH get() = 36 * sp
 
         private fun compactHeight(l: OverlayPolicy.Lines): Float {

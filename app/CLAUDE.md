@@ -300,6 +300,10 @@ A prévia `CarPreviewActivity` agora abre a tela **genérica** com perfil falso 
 
 Prévia de debug única: `ScreensPreviewActivity --es screen brilho|limite|preco|erros|galeria|boasvindas [--es size …] [--ez light true] [--ei top 66]` (estado falso; `erros` grava 3 falhas falsas no registro do app, só no emulador). A auditoria dos 3 tamanhos e do claro não achou cortes nas seis telas; a única mudança é o **controle de brilho** (`JSlider`: botão 26 dp e traço 6 dp, antes 20 e 4). Tela apagada: é preta, sem o que revisar. **Não conferido**: o dedo na central.
 
+## Painel sobre o AA com botões de 48 dp (2026-12-16, 2.13.0)
+
+Conferidos no emulador (`OverlayPreviewActivity` com a Calculadora por trás: `--es pkg com.android.calculator2`, abrir o app com `monkey -p com.android.calculator2 -c android.intent.category.LAUNCHER 1`; precisa de `appops set … SYSTEM_ALERT_WINDOW allow` e `GET_USAGE_STATS allow`): os 3 estilos em normal, perto da troca e SHIFT, com e sem player, título longo. Única mudança: botões do player de 48 dp em todos (`barBtn` 44→48 e `compBtn` 40→48) e cartão Compacto de 150 para 180 dp para a fileira caber. **Não conferido**: o Android Auto de verdade e o toque no carro.
+
 ## Falhas e Conexão com mais clareza (2026-12-15, 2.4.0)
 
 Spec `docs/superpowers/specs/2026-12-15-obd-falhas-conexao-design.md` (análise com dados falsos e capturas antes/depois). Prévias: `ObdClientPreviewActivity --es tab Falhas --ez mock true [--es faults some|none]` e `--es tab Conexao [--es state connected|connecting|notpaired|btoff|noperm] [--ez found true]`.
