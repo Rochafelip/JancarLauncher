@@ -28,6 +28,8 @@ class HomePreviewActivity : ComponentActivity() {
         val playing = !intent.getBooleanExtra("paused", false)
         // Barra da Jancar no topo da central (~66px): --ei top 66 deixa a Home com os ~534dp de lá.
         val top = intent.getIntExtra("top", 0)
+        // --ez photo true: perfil Fox ativo, para a Home mostrar a foto de fundo de verdade.
+        val photo = intent.getBooleanExtra("photo", false)
         val np = when (intent.getStringExtra("media")) {
             "music" -> NowPlayingState("Garota de Ipanema", "Tom Jobim", null, playing, false)
             "radio" -> NowPlayingState("FM 99.1", null, null, playing, false, isRadio = true)
@@ -41,6 +43,9 @@ class HomePreviewActivity : ComponentActivity() {
         setContent {
             androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(top = top.dp)) {
             com.rocha.jancarlauncher.ui.theme.UiScaleProvider(com.rocha.jancarlauncher.ui.theme.UiScale.Size.fromName(intent.getStringExtra("size"))) {
+            androidx.compose.runtime.CompositionLocalProvider(
+                com.rocha.jancarlauncher.profile.LocalActiveProfile provides if (photo) com.rocha.jancarlauncher.profile.ProfileMigration.foxProfile() else null,
+            ) {
             JancarTheme(dark = !light) {
                 androidx.compose.foundation.layout.Box {
                 HomeScreen(
@@ -59,6 +64,7 @@ class HomePreviewActivity : ComponentActivity() {
                     layout = layout,
                 )
                 }
+            }
             }
             }
             }

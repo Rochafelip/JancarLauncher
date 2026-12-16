@@ -306,13 +306,16 @@ private fun LayoutAtual(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSize(
         // Barra (64dp): com o Cartão a Home não cabe nos ~534dp da central (a barra da Jancar ocupa o topo).
         p.Player(card = false, modifier = Modifier.padding(top = 10.dp).width(560.dp))
         Spacer(Modifier.weight(1f))
-        Box(Modifier.padding(bottom = if (tight) 10.dp else 22.dp)) { p.Chips() }
+        Box(Modifier.padding(bottom = if (tight) 12.dp else 22.dp)) { p.Chips() }
         p.Tiles(compact = tight)
     }
 }
 
 /** Altura útil (dp, já na escala) abaixo da qual os arranjos A e F usam a versão compacta. */
 private val TIGHT_HEIGHT = 450.dp
+
+/** Altura útil abaixo da qual o arranjo F encolhe o relógio (Grande, ~477 dp). */
+private val SNUG_HEIGHT = 500.dp
 
 /** B · dock embaixo: os 4 apps e os atalhos numa barra só; o meio da tela fica livre para o carro. */
 @Composable
@@ -471,19 +474,19 @@ private fun BoxScope.LayoutCentral(p: HomeParts) {
         p.Clock(timeSize = 96, horizontal = Alignment.CenterHorizontally)
     }
     Column(Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", p.onOpenObd, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
-        JIconButton(JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme, size = 52.dp, iconSize = 20.dp, onLongClick = p.onOpenThemes, shape = CircleShape)
-        JIconButton(JIcons.Sliders, "Ajustar brilho", p.onToggleBrightness, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
+        JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", p.onOpenObd, size = 56.dp, iconSize = 22.dp, shape = CircleShape)
+        JIconButton(JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme, size = 56.dp, iconSize = 22.dp, onLongClick = p.onOpenThemes, shape = CircleShape)
+        JIconButton(JIcons.Sliders, "Ajustar brilho", p.onToggleBrightness, size = 56.dp, iconSize = 22.dp, shape = CircleShape)
         Spacer(Modifier.height(14.dp))
-        JIconButton(JIcons.Power, "Apagar tela", p.onScreenOff, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
+        JIconButton(JIcons.Power, "Apagar tela", p.onScreenOff, size = 56.dp, iconSize = 22.dp, shape = CircleShape)
     }
     Column(Modifier.align(Alignment.TopEnd).padding(end = 24.dp, top = 24.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        JIconButton(JIcons.Grid, "Ver todos os apps", p.onOpenDrawer, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
-        JIconButton(JIcons.Gauge, "Painel de velocidade", p.onOpenDash, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
-        JIconButton(JIcons.Settings, "Ajustes", p.shortcuts[3].onClick, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
+        JIconButton(JIcons.Grid, "Ver todos os apps", p.onOpenDrawer, size = 56.dp, iconSize = 22.dp, shape = CircleShape)
+        JIconButton(JIcons.Gauge, "Painel de velocidade", p.onOpenDash, size = 56.dp, iconSize = 22.dp, shape = CircleShape)
+        JIconButton(JIcons.Settings, "Ajustes", p.shortcuts[3].onClick, size = 56.dp, iconSize = 22.dp, shape = CircleShape)
     }
     // Player logo acima da fileira de botões redondos.
-    p.Player(card = false, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 162.dp).width(480.dp))
+    p.Player(card = false, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 162.dp).width(560.dp))
     Row(Modifier.align(Alignment.BottomCenter).padding(bottom = 26.dp), horizontalArrangement = Arrangement.spacedBy(40.dp)) {
         p.apps.forEach { BigRound(it) }
         BigRound(p.shortcuts[0].copy(label = "Wi-Fi"))
@@ -495,13 +498,15 @@ private fun BoxScope.LayoutCentral(p: HomeParts) {
 @Composable
 private fun LayoutCarro(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val tight = maxHeight < TIGHT_HEIGHT // Extra: relógio e blocos menores, margens curtas (2026-12-06)
+    val snug = maxHeight < SNUG_HEIGHT // Grande: relógio menor para sobrar 12 dp entre o player e os chips (2026-12-16)
     Column(Modifier.fillMaxSize().padding(start = 48.dp, end = 48.dp, top = if (tight) 10.dp else 20.dp, bottom = if (tight) 10.dp else 20.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+        Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.Top) {
             // end = 14: sem folga o cartão do player encostava no cartão do carro no Extra (2026-12-06).
             Column(Modifier.weight(1f).padding(end = 14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                p.Clock(timeSize = if (tight) 56 else 72)
+                p.Clock(timeSize = if (tight) 56 else if (snug) 64 else 72)
                 // 500dp: o Cartão fica numa linha só (abaixo de 480 ele empilha e não cabe nos ~534dp da central).
-                p.Player(card = true, modifier = Modifier.widthIn(max = 500.dp))
+                // Extra (altura curta): barra de 64 dp no lugar do cartão empilhado, senão os blocos de baixo são espremidos.
+                p.Player(card = !tight, modifier = Modifier.widthIn(max = 500.dp))
             }
             Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 p.StatusLine(showLabel = false)
