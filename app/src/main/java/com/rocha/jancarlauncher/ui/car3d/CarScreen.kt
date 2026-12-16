@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
@@ -137,9 +139,8 @@ private fun CarScreenContent(
 ) {
     val c = JTheme.colors
     val generic = screenMode == CarScreenMode.Generic
-    val foxPhoto by rememberCarPhoto()
-    // Genérico: a foto do perfil chega na Task 4; até lá, "sem foto".
-    val photo: PhotoLoad = if (generic) PhotoLoad.Missing else foxPhoto
+    val photoState by rememberCarPhoto(profile, generic)
+    val photo: PhotoLoad = photoState
     val spec = remember(profile, generic) {
         if (generic) (profile?.markers ?: CarMarkers(null, null, null, null, emptyMap())).toSpec() else CarPhoto.SPEC
     }
@@ -197,10 +198,12 @@ private fun CarScreenContent(
                     shiftMode = mode,
                     shiftBlink = if (atShift) shiftBlink() else null,
                     battery = health.batteryV?.let { health.battery != null },
+                    scale = if (generic) (profile?.cluster ?: ClusterScale.FOX) else ClusterScale.FOX,
                 )
                 AnalogGauge(
                     GaugeKind.Speed, r.speed, FoxCluster.fuelFraction(r.fuelLiters), lamp = null,
                     size = GAUGE, modifier = Modifier.align(Alignment.CenterEnd),
+                    scale = if (generic) (profile?.cluster ?: ClusterScale.FOX) else ClusterScale.FOX,
                 )
                 // Foto maior (pedido do dono, 2026-11-15: "aumentar o tamanho do carro"): a coluna sobe para o topo,
                 // onde os relógios redondos se afastam do meio, e a foto passa por cima do espaço entre eles.
@@ -218,7 +221,7 @@ private fun CarScreenContent(
                                 turnLeftLit = left && lit,
                                 turnRightLit = right && lit,
                                 doors = r.doors,
-                                modifier = Modifier.fillMaxSize().clickable(
+                                modifier = photoModifier(ph).clickable(
                                     enabled = !generic && paintAvailable(ph.body) && (com.rocha.jancarlauncher.profile.LocalActiveProfile.current?.hasPaintMask ?: true),
                                     onClickLabel = "Trocar a cor do carro",
                                     interactionSource = remember { MutableInteractionSource() },
@@ -263,3 +266,11 @@ private val PHOTO_W = 372.dp
 private val PHOTO_H = 210.dp
 private val PHOTO_TOP = 4.dp
 private val ClusterBg = Color(0xFF060709)
+
+/** Foto solta ocupa a caixa; foto comum vira um cartão arredondado na proporção dela. */
+private fun photoModifier(ph: PhotoLoad.Ready): Modifier = when (ph.frame) {
+    com.rocha.jancarlauncher.profile.PhotoFrame.Frame.Cutout -> Modifier.fillMaxSize()
+    com.rocha.jancarlauncher.profile.PhotoFrame.Frame.Card -> Modifier
+        .aspectRatio(ph.image.width.toFloat() / ph.image.height.coerceAtLeast(1))
+        .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+}

@@ -177,15 +177,20 @@ sealed interface PhotoLoad {
     /** Não há foto no APK: a tela avisa. */
     data object Missing : PhotoLoad
     /** [body] = só a lataria (foto × máscara), para trocar a cor; `null` = sem máscara no APK (sem troca de cor). */
-    class Ready(val image: ImageBitmap, val body: ImageBitmap? = null) : PhotoLoad
+    class Ready(
+        val image: ImageBitmap,
+        val body: ImageBitmap? = null,
+        val frame: com.rocha.jancarlauncher.profile.PhotoFrame.Frame = com.rocha.jancarlauncher.profile.PhotoFrame.Frame.Cutout,
+    ) : PhotoLoad
 }
 
 /** Lê a foto (e monta a camada da lataria, uma vez) fora da thread da tela. */
 @Composable
-fun rememberCarPhoto(): State<PhotoLoad> {
+fun rememberCarPhoto(profile: com.rocha.jancarlauncher.profile.CarProfile? = null, generic: Boolean = false): State<PhotoLoad> {
     val context = LocalContext.current.applicationContext
-    return produceState<PhotoLoad>(PhotoLoad.Loading) {
+    return produceState<PhotoLoad>(PhotoLoad.Loading, profile?.photo, generic) {
         value = withContext(Dispatchers.IO) {
+            if (generic) return@withContext loadProfilePhoto(context, profile?.photo)
             val photo = runCatching { context.assets.open(CarPhoto.ASSET).use { BitmapFactory.decodeStream(it) } }.getOrNull()
                 ?: return@withContext PhotoLoad.Missing
             val mask = runCatching { context.assets.open(CarPhoto.MASK_ASSET).use { BitmapFactory.decodeStream(it) } }.getOrNull()
@@ -193,6 +198,20 @@ fun rememberCarPhoto(): State<PhotoLoad> {
         }
     }
 }
+
+/** Foto do perfil (`file:` em filesDir/profile ou `asset:` em assets/profiles), reduzida para no máximo ~2048 px; sem foto ou ilegível = [PhotoLoad.Missing]. */
+private fun loadProfilePhoto(context: android.content.Context, photo: String?): PhotoLoad = runCatching {
+    val name = photo?.substringAfter(':', "") ?: return@runCatching PhotoLoad.Missing
+    if (name.isEmpty()) return@runCatching PhotoLoad.Missing
+    fun open(): java.io.InputStream = if (photo.startsWith("file:")) java.io.File(java.io.File(context.filesDir, "profile"), name).inputStream() else context.assets.open("profiles/" + name)
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    open().use { BitmapFactory.decodeStream(it, null, bounds) }
+    var sample = 1
+    while (maxOf(bounds.outWidth, bounds.outHeight) / sample > 2048) sample *= 2
+    val bmp = open().use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) }
+        ?: return@runCatching PhotoLoad.Missing
+    PhotoLoad.Ready(bmp.asImageBitmap(), null, com.rocha.jancarlauncher.profile.PhotoFrame.ofFileName(name))
+}.getOrDefault(PhotoLoad.Missing)
 
 /** Foto × máscara (DST_IN): só os pixels da lataria, com a borda suave da máscara. */
 private fun bodyLayer(photo: android.graphics.Bitmap, mask: android.graphics.Bitmap): android.graphics.Bitmap? = runCatching {

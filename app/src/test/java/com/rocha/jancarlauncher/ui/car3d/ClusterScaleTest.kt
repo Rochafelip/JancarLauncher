@@ -14,6 +14,10 @@ class ClusterScaleTest {
         assertEquals((0..240 step 40).toList(), ClusterScale(8, 6.5f, 240).speedLabels)
     }
 
+    @Test fun tickLabels_followScale() {
+        assertEquals(280, ClusterScale(10, 8f, 280).speedLabels.last())
+    }
+
     @Test fun sanitized_fixesInvalid() {
         assertEquals(8, ClusterScale.sanitized(0, 6.5f, 200).rpmMaxK)
         assertEquals(10, ClusterScale.sanitized(12, 6.5f, 200).rpmMaxK)

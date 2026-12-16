@@ -177,9 +177,11 @@ fun AnalogGauge(
     battery: Boolean? = null,
     /** Só conta-giros: farol alto aceso — a luz-espia fica azul, como nos painéis (verde = farol/lanterna). */
     lampHigh: Boolean = false,
+    /** Escala do conta-giros e do velocímetro (o padrão é a do Fox). */
+    scale: ClusterScale = ClusterScale.FOX,
 ) {
     val tach = kind == GaugeKind.Tach
-    val max = if (tach) 8f else 200f
+    val max = if (tach) scale.rpmMaxK.toFloat() else scale.speedMax.toFloat()
     // Ponteiro suave (250 ms), como o de verdade; leve: só anima quando o valor muda.
     val shown = (if (tach) value?.div(1000f) else value)
     val needle by animateFloatAsState(shown ?: 0f, tween(250), label = "ponteiro")
@@ -230,12 +232,12 @@ fun AnalogGauge(
             }
         }
 
-        // Faixa vermelha do conta-giros (6,5 a 8).
-        if (tach) arc(c, 141f * k, FoxCluster.angle(6.5f, 0f, max), FoxCluster.angle(8f, 0f, max), ZoneRed, 9f * k)
+        // Faixa vermelha do conta-giros (no Fox, 6,5 a 8).
+        if (tach) arc(c, 141f * k, FoxCluster.angle(scale.redFromK, 0f, max), FoxCluster.angle(max, 0f, max), ZoneRed, 9f * k)
 
         // Marcas: conta-giros longa a cada 1, curta a cada 0,25; velocímetro longa a cada 10, curta a cada 5.
-        val majorStep = if (tach) 1f else 10f
-        val minorStep = if (tach) 0.25f else 5f
+        val majorStep = if (tach) 1f else if (scale.speedMax <= 200) 10f else 20f
+        val minorStep = if (tach) 0.25f else majorStep / 2f
         val n = (max / minorStep).toInt()
         for (i in 0..n) {
             val v = i * minorStep
@@ -245,7 +247,7 @@ fun AnalogGauge(
                 (if (major) 3.6f else 1.8f) * k)
         }
         // Números.
-        val labelStep = if (tach) 1f else 20f
+        val labelStep = if (tach) 1f else scale.speedLabelStep.toFloat()
         var v = 0f
         while (v <= max + 0.01f) {
             label(measurer, Math.round(v).toString(), p(160f, 160f, 104f, FoxCluster.angle(v, 0f, max)),
