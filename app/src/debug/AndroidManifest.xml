@@ -73,5 +73,11 @@
             android:exported="true"
             android:taskAffinity="com.rocha.jancarlauncher.drawerpreview"
             android:screenOrientation="landscape" />
+        <!-- Prévia das telas pequenas: só no build debug (ver ScreensPreviewActivity). -->
+        <activity
+            android:name=".ScreensPreviewActivity"
+            android:exported="true"
+            android:taskAffinity="com.rocha.jancarlauncher.screenspreview"
+            android:screenOrientation="landscape" />
     </application>
 </manifest>

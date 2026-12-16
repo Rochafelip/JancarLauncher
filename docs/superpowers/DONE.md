@@ -64,3 +64,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 20. 2.10.0: Gaveta com rótulos sem corte ("Não instalado", nome em até 2 linhas) e apps ausentes mais legíveis (70% de opacidade na Grade, 65% no estilo Atual). Conferir na central com os apps reais instalados, nos três tamanhos e no claro.
 
 21. 2.11.0: tela do Carro genérica conferida com prévia (foto recortada, foto comum, em retrato, sem foto; escalas de relógio); aviso "sem foto" centralizado. Conferir com a foto real de um cliente. Limite conhecido: foto em retrato fica estreita e os balões das portas cobrem boa parte dela.
+
+22. 2.12.0: telas pequenas conferidas com prévia (brilho, limite de velocidade, preço do litro, relatório de erros, galeria de temas, Boas-vindas) nos 3 tamanhos e no claro; só o controle de brilho mudou (botão de arrastar 26 dp, traço 6 dp). Conferir o controle de brilho com o dedo na central.

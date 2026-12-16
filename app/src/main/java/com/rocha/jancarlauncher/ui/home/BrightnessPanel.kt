@@ -88,7 +88,7 @@ fun JSlider(value: Int, min: Int, max: Int, onChange: (Int) -> Unit, onChangeFin
     val c = JTheme.colors
     var widthPx by remember { mutableIntStateOf(0) }
     var focused by remember { mutableIntStateOf(0) }
-    val thumb = 20.dp
+    val thumb = 26.dp
     val density = androidx.compose.ui.platform.LocalDensity.current
     val thumbPx = with(density) { thumb.toPx() }
 
@@ -132,12 +132,12 @@ fun JSlider(value: Int, min: Int, max: Int, onChange: (Int) -> Unit, onChangeFin
             .focusable(),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Box(Modifier.fillMaxWidth().padding(horizontal = thumb / 2).height(4.dp).clip(CircleShape).background(c.surfaceHover))
+        Box(Modifier.fillMaxWidth().padding(horizontal = thumb / 2).height(6.dp).clip(CircleShape).background(c.surfaceHover))
         Box(
             Modifier
                 .padding(start = thumb / 2)
                 .width(with(density) { ((widthPx - thumbPx).coerceAtLeast(0f) * fraction).toDp() })
-                .height(4.dp)
+                .height(6.dp)
                 .clip(CircleShape)
                 .background(c.accent),
         )

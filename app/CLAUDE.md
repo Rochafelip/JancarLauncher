@@ -296,6 +296,10 @@ Spec `docs/superpowers/specs/2026-12-16-cinco-telas-design.md` (capturas em `-im
 
 A prévia `CarPreviewActivity` agora abre a tela **genérica** com perfil falso (nada é gravado em `ProfileStore`; as fotos de teste vão para `filesDir/profile/preview-*`): `--es profile generic --es photo png|jpg|portrait|none [--ez marks true] [--es scale diesel|sport] [--es size Normal|Grande|Extra]`. Conferido: foto recortada (solta) e comum (cartão arredondado), escala de relógio de diesel (5 mil rpm, 240 km/h) e esportivo (9 mil, 280), balões das portas e farol/seta nos pontos marcados. A tela se ajusta sozinha à área (`fit`), então o tamanho da interface quase não a muda. O aviso de "sem foto" agora é centralizado e mais claro. **Limite conhecido**: foto em retrato vira uma coluna estreita (~120 dp) com os balões por cima. **Não conferido**: foto real de cliente e a central.
 
+## Telas pequenas conferidas (2026-12-16, 2.12.0)
+
+Prévia de debug única: `ScreensPreviewActivity --es screen brilho|limite|preco|erros|galeria|boasvindas [--es size …] [--ez light true] [--ei top 66]` (estado falso; `erros` grava 3 falhas falsas no registro do app, só no emulador). A auditoria dos 3 tamanhos e do claro não achou cortes nas seis telas; a única mudança é o **controle de brilho** (`JSlider`: botão 26 dp e traço 6 dp, antes 20 e 4). Tela apagada: é preta, sem o que revisar. **Não conferido**: o dedo na central.
+
 ## Falhas e Conexão com mais clareza (2026-12-15, 2.4.0)
 
 Spec `docs/superpowers/specs/2026-12-15-obd-falhas-conexao-design.md` (análise com dados falsos e capturas antes/depois). Prévias: `ObdClientPreviewActivity --es tab Falhas --ez mock true [--es faults some|none]` e `--es tab Conexao [--es state connected|connecting|notpaired|btoff|noperm] [--ez found true]`.
