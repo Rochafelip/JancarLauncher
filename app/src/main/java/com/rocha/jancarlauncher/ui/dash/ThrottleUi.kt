@@ -59,7 +59,7 @@ fun ThrottleTrace(points: List<Pair<Float, Float?>>, modifier: Modifier = Modifi
                 val area = Path().apply {
                     moveTo(run[0].x, size.height); run.forEach { lineTo(it.x, it.y) }; lineTo(run.last().x, size.height); close()
                 }
-                drawPath(area, p.throttle.copy(alpha = 0.18f))
+                drawPath(area, p.throttle.copy(alpha = 0.28f))
                 drawPath(line, p.throttle, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
             }
             run = mutableListOf()

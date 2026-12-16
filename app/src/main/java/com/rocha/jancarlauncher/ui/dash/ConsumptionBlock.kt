@@ -78,6 +78,8 @@ fun ConsumptionBlock(
     /** Custo da viagem ("R$ 12,40" ou "R$ — definir preço"); toque abre o painel de preços. */
     cost: String? = null,
     onOpenPrices: () -> Unit = {},
+    /** Faixa do meio baixa (aviso/SHIFT, Extra): números menores e sem a linha do R$. */
+    compact: Boolean = false,
 ) {
     val c = JTheme.colors
     val digits = JancarType.clockLarge.copy(fontWeight = FontWeight.W500, letterSpacing = 0.sp, fontFeatureSettings = "tnum")
@@ -87,23 +89,23 @@ fun ConsumptionBlock(
             val (now, unit) = ConsumptionText.instant(live)
             Caption(ConsumptionText.instantCaption(live))
             Row(verticalAlignment = Alignment.Bottom) {
-                BasicText(now, style = digits.copy(fontSize = 48.sp, lineHeight = 50.sp, color = if (now == DashModel.DASH) c.faint else c.fg))
+                BasicText(now, style = digits.copy(fontSize = if (compact) 34.sp else 48.sp, lineHeight = if (compact) 36.sp else 50.sp, color = if (now == DashModel.DASH) c.faint else c.fg))
                 Spacer(Modifier.width(6.dp))
                 BasicText(unit, style = JancarType.tileLabel.copy(color = c.muted), modifier = Modifier.padding(bottom = 6.dp))
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(if (compact) 4.dp else 14.dp))
         }
         if (connected || trip.km > 0.0) {
             Caption("VIAGEM · ${ConsumptionText.tripKm(trip)} km")
             Row(verticalAlignment = Alignment.CenterVertically) {
                 val tv = ConsumptionText.trip(trip)
-                BasicText(tv, style = digits.copy(fontSize = 34.sp, lineHeight = 36.sp, color = if (tv == DashModel.DASH) c.faint else c.fg))
+                BasicText(tv, style = digits.copy(fontSize = if (compact) 26.sp else 34.sp, lineHeight = if (compact) 28.sp else 36.sp, color = if (tv == DashModel.DASH) c.faint else c.fg))
                 Spacer(Modifier.width(6.dp))
                 BasicText("km/L", style = JancarType.tileLabel.copy(color = c.muted))
                 Spacer(Modifier.width(14.dp))
                 ResetButton(onResetTrip)
             }
-            cost?.let { text ->
+            if (!compact) cost?.let { text ->
                 val unset = text == TripCost.text(null)
                 BasicText(
                     text,
@@ -115,7 +117,7 @@ fun ConsumptionBlock(
                 )
             }
         }
-        ConsumptionText.status(live)?.let {
+        if (!compact) ConsumptionText.status(live)?.let {
             Spacer(Modifier.height(8.dp))
             BasicText(
                 it,
@@ -140,6 +142,7 @@ private fun ResetButton(onReset: () -> Unit) {
     val shape = RoundedCornerShape(Dimens.RadiusButton)
     BasicText(
         if (armed) "ZERAR?" else "ZERAR",
+        maxLines = 1, softWrap = false,
         style = JancarType.chip.copy(color = if (armed) dash.warn else c.fg, fontSize = 14.sp, letterSpacing = 1.sp),
         modifier = Modifier
             .clip(shape)

@@ -142,6 +142,10 @@ private fun digits(size: Int, weight: FontWeight) = TextStyle(
     fontSize = size.sp,
     lineHeight = size.sp,
     fontFeatureSettings = "tnum",
+    platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false),
+    lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(
+        androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.Both,
+    ),
 )
 
 /**
@@ -323,7 +327,8 @@ fun DashScreen(
             val areaHeight = maxHeight
             val speedArea = SpeedArea.of(areaHeight.value, cards)
             val speedSp = speedArea.speedSp
-            val rpmSp = (areaHeight.value - 44f - (if (cards) 20f else 0f)).coerceIn(40f, 84f).toInt() // 44 = rótulo "rpm" + folga; piso baixo p/ a faixa de aviso no Extra
+            val rpmSp = RpmArea.sp(areaHeight.value, maxWidth.value / 3.4f - (if (cards) 24f else 0f), cards) // 44 = rótulo "rpm" + folga; a coluna do giro é 1/3,4 da largura
+            val compactConsumption = ConsumptionSize.compact(areaHeight.value)
             Row(
                 Modifier.fillMaxSize(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -348,8 +353,8 @@ fun DashScreen(
                     }
                     val kmhAndGear: @Composable () -> Unit = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            BasicText("km/h", style = JancarType.tileLabel.copy(color = c.muted))
-                            Spacer(Modifier.width(18.dp))
+                            BasicText("km/h", style = JancarType.tileLabel.copy(color = c.muted, fontSize = if (speedArea.gearBeside) 16.sp else 20.sp), maxLines = 1, softWrap = false)
+                            Spacer(Modifier.width(if (speedArea.gearBeside) 10.dp else 18.dp))
                             GearBadge(gear, gearHint, stage)
                         }
                     }
@@ -375,6 +380,7 @@ fun DashScreen(
                         obdLive, obdTrip, onResetTrip, Modifier.weight(1f).card(cards),
                         cost = TripCost.text(TripCost.reais(obdTrip.liters, obdTrip.ethanolLiters, gasCents, ethCents)),
                         onOpenPrices = { pricesOpen = true },
+                        compact = compactConsumption,
                     )
                 }
                 Column(Modifier.weight(1f).card(cards), horizontalAlignment = Alignment.End) {
@@ -388,6 +394,7 @@ fun DashScreen(
                         DashModel.rpmText(r.rpm),
                         style = digits(rpmSp, FontWeight.W500).copy(color = rpmColor),
                         modifier = Modifier.blinking(blink),
+                        maxLines = 1, softWrap = false,
                     )
                     BasicText("rpm", style = JancarType.tileLabel.copy(color = c.muted))
                     // Últimos 30 s do pé no acelerador (telemetria estilo Gran Turismo).
@@ -408,24 +415,27 @@ fun DashScreen(
 
             // Ícones no lugar de rótulos: bomba = combustível, termômetro = temperatura externa, estrada = odômetro.
             // À direita, as luzes-espia (setas e farol) e o carro visto de cima com as portas abertas.
-            Row(Modifier.fillMaxWidth().card(cards), verticalAlignment = Alignment.CenterVertically) {
-                Row(horizontalArrangement = Arrangement.spacedBy(48.dp), verticalAlignment = Alignment.CenterVertically) {
+            BoxWithConstraints(Modifier.fillMaxWidth().card(cards)) {
+            val narrow = maxWidth < 760.dp
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(if (narrow) 18.dp else 48.dp), verticalAlignment = Alignment.CenterVertically) {
                     InfoItem(
                         JIcons.Fuel, DashModel.valueText(r.fuelLiters), "L",
-                        highlight = if (DashModel.Alert.LowFuel in alerts) p.warn else null,
+                        highlight = if (DashModel.Alert.LowFuel in alerts) p.warn else null, compact = narrow,
                     )
-                    InfoItem(JIcons.Thermometer, DashModel.valueText(r.outsideTempC), "°C")
-                    InfoItem(JIcons.Road, DashModel.odoText(r.odoKm), "km")
+                    InfoItem(JIcons.Thermometer, DashModel.valueText(r.outsideTempC), "°C", compact = narrow)
+                    InfoItem(JIcons.Road, DashModel.odoText(r.odoKm), "km", compact = narrow)
                 }
                 Spacer(Modifier.weight(1f))
                 StatusLights(r)
-                Spacer(Modifier.width(28.dp))
+                Spacer(Modifier.width(if (narrow) 12.dp else 28.dp))
                 Box(
                     Modifier
                         .clip(RoundedCornerShape(Dimens.RadiusButton))
                         .focusRing().clickable(onClickLabel = "Abrir carro", role = Role.Button, onClick = onOpenCar)
                         .padding(6.dp),
                 ) { DoorsDiagram(r.doors) }
+            }
             }
         }
         }
@@ -540,13 +550,13 @@ private fun Color.compositeOver(background: Color): Color {
 
 /** Valor com ícone grande à esquerda; [highlight] pinta ícone e número (ex.: reserva em âmbar). */
 @Composable
-internal fun InfoItem(icon: ImageVector, value: String, unit: String, highlight: Color? = null) {
+internal fun InfoItem(icon: ImageVector, value: String, unit: String, highlight: Color? = null, compact: Boolean = false) {
     val c = JTheme.colors
     val unknown = value == DashModel.DASH
     Row(verticalAlignment = Alignment.CenterVertically) {
-        JIcon(icon, tint = highlight ?: c.muted, size = 36.dp)
-        Spacer(Modifier.width(14.dp))
-        BasicText(value, style = digits(36, FontWeight.W500).copy(color = highlight ?: if (unknown) c.faint else c.fg))
+        JIcon(icon, tint = highlight ?: c.muted, size = if (compact) 28.dp else 36.dp)
+        Spacer(Modifier.width(if (compact) 8.dp else 14.dp))
+        BasicText(value, maxLines = 1, softWrap = false, style = digits(if (compact) 30 else 36, FontWeight.W500).copy(color = highlight ?: if (unknown) c.faint else c.fg))
         Spacer(Modifier.width(6.dp))
         BasicText(unit, style = JancarType.body.copy(color = c.muted), modifier = Modifier.padding(top = 8.dp))
     }

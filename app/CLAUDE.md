@@ -272,6 +272,10 @@ Spec/plano: fase 3 de `docs/superpowers/plans/2026-12-15-produto-multicarro.md`.
 - **Biblioteca** `assets/obd/dtc_pt.json`: 132 → 473 códigos (P0 362, P2 65, U 46), campos opcionais `sy` (sistema) e `u` (`ok`/`evite`). Gerada por famílias de sensores (script fora do repo); o JSON é a fonte. **Sem P1 por marca e sem B/C**: não há fonte confiável aqui, e inventar o significado de um código de fabricante é pior que "sem descrição" (o aviso do fallback é neutro: "depende da marca e do modelo"). Pendente: documentação de VW/GM/Fiat/Hyundai.
 - **Não testado no carro**: resposta real ao modo 04 e ao modo 02 do adaptador e do Fox; se o carro aceita apagar com a ignição ligada e motor desligado; a releitura logo depois (`settleMs` = 1,5 s pode precisar de ajuste).
 
+## Painel sem cortes (2026-12-16, 2.6.0)
+
+Spec `docs/superpowers/specs/2026-12-16-painel-visual-design.md` (capturas antes/depois em `-img/`). A identidade do Painel não mudou; foram corrigidos encaixes: a marcha saía cortada embaixo no Grande (`SpeedArea` agora dá 8 dp de folga; a faixa do meio mede ~219 dp), no Extra o giro quebrava em "240"/"0" e o ZERAR em "ZERA"/"R" (`RpmArea.sp` limita o giro pela largura da coluna; sem quebra de linha) e a linha de baixo cortava o carrinho das portas (itens menores abaixo de 760 dp). Com a faixa do meio baixa (aviso/SHIFT, Extra) o bloco de consumo fica compacto (`ConsumptionSize.compact`, < 200 dp: números menores, sem a linha do R$). Gráfico do acelerador com área mais visível. **Não testado no carro.** Prévia: `DashPreviewActivity --ez obd true --ez moving true [--es size Extra] [--es mode Sport --ei rpm 3850]`.
+
 ## Falhas e Conexão com mais clareza (2026-12-15, 2.4.0)
 
 Spec `docs/superpowers/specs/2026-12-15-obd-falhas-conexao-design.md` (análise com dados falsos e capturas antes/depois). Prévias: `ObdClientPreviewActivity --es tab Falhas --ez mock true [--es faults some|none]` e `--es tab Conexao [--es state connected|connecting|notpaired|btoff|noperm] [--ez found true]`.

@@ -70,6 +70,7 @@ fun GearBadge(gear: Int?, suggestion: GearModel.Suggestion, stage: DashModel.Shi
             BasicText(
                 it,
                 style = JancarType.tileLabel.copy(color = hintColor(suggestion, stage), fontSize = 26.sp, fontWeight = FontWeight.W600),
+                maxLines = 1, softWrap = false,
             )
         }
     }

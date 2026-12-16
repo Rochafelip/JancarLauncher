@@ -52,3 +52,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 14. 2.4.0: aba OBD › Falhas no carro: ler as falhas e conferir o veredito/contadores; apagar (confirmação no topo) e ver o apagamento aparecer no **Registro de falhas** com o desfecho e o quadro congelado; ler de novo e ver "visto em N leituras". Aba Conexão: derrubar a conexão (carro desligado) e conferir a frase de ajuda e os eventos legíveis.
 
 15. 2.5.0: aba OBD › Falhas: com o pendrive conectado, "Exportar para o pendrive" grava `JancarLauncher/falhas-<data>.html`; abrir no celular/PC e conferir códigos, causas, apagamentos e leituras. Sem pendrive, a mensagem diz que ficou na memória do app.
+
+16. 2.6.0: Painel sem cortes: marcha inteira no tamanho Grande, giro e ZERAR sem quebrar no Extra, linha de baixo com o carrinho das portas, bloco de consumo compacto com a faixa SHIFT/aviso. Conferir no carro, nos três tamanhos, andando e na troca de marcha.
