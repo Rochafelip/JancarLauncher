@@ -1,6 +1,6 @@
 package com.rocha.jancarlauncher.ui.setup
 
-enum class SetupStep { Nome, Foto, Paleta, Combustivel, Adaptador, Permissoes }
+enum class SetupStep { Nome, Foto, Marcas, Paleta, Combustivel, Adaptador, Permissoes }
 
 /** Ordem dos passos do assistente. Só o nome é obrigatório; terminar só no último passo. */
 class SetupFlow {

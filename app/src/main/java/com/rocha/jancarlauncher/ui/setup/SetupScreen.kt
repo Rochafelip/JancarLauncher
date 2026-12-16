@@ -44,6 +44,7 @@ import com.rocha.jancarlauncher.profile.CarProfile
 import com.rocha.jancarlauncher.profile.DataSource
 import com.rocha.jancarlauncher.profile.Palette
 import com.rocha.jancarlauncher.profile.PaletteExtractor
+import com.rocha.jancarlauncher.ui.car3d.ClusterScale
 import com.rocha.jancarlauncher.ui.components.OnPhotoSurfaces
 import com.rocha.jancarlauncher.ui.components.PhotoBackdrop
 import com.rocha.jancarlauncher.ui.components.focusRing
@@ -79,6 +80,10 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
     var flex by remember { mutableStateOf(true) }
     var source by remember { mutableStateOf(DataSource.CanRaisePq) }
     var mask by remember { mutableStateOf(false) }
+    var rpmMaxK by remember { mutableStateOf(ClusterScale.FOX.rpmMaxK) }
+    var redFromK by remember { mutableStateOf(ClusterScale.FOX.redFromK) }
+    var speedMax by remember { mutableStateOf(ClusterScale.FOX.speedMax) }
+    val markerFlow = remember(photoFile) { MarkerFlow() }
     var builtInPhoto by remember { mutableStateOf<String?>(null) }
     val builtIns = remember {
         BuiltInProfiles.list({ d -> ctx.assets.list(d)?.toList().orEmpty() }, { p -> runCatching { ctx.assets.open(p).bufferedReader().readText() }.getOrNull() })
@@ -118,6 +123,10 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
                             }
                             PhotoPickerSheet(id, onPicked = { f -> photoFile = f; palette = null; builtInPhoto = null })
                         }
+                        SetupStep.Marcas -> SettingsCard("Marcar na foto") {
+                            BasicText("Para mostrar faróis, setas e portas abertas no lugar certo da foto, na tela do carro.", style = JancarType.body.copy(color = c.muted))
+                            MarkerStep(photoFile, markerFlow)
+                        }
                         SetupStep.Paleta -> SettingsCard("Cor de destaque") {
                             val p = palette ?: remember(photoFile) {
                                 photoFile?.let { f -> BitmapFactory.decodeFile(f.path)?.let { b ->
@@ -139,6 +148,9 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
                         SetupStep.Combustivel -> SettingsCard("Tanque, motor e dados") {
                             Stepper("Tanque", "${tank.toInt()} L", { tank = (tank - 5f).coerceAtLeast(20f) }, { tank = (tank + 5f).coerceAtMost(120f) })
                             Stepper("Motor", "${"%.1f".format(java.util.Locale.US, disp)} L", { disp = (disp - 0.1f).coerceAtLeast(0.6f) }, { disp = (disp + 0.1f).coerceAtMost(6f) })
+                            Stepper("Giro máx.", "${rpmMaxK * 1000}", { val n = ClusterScale.sanitized(rpmMaxK - 1, redFromK, speedMax); rpmMaxK = n.rpmMaxK; redFromK = n.redFromK }, { val n = ClusterScale.sanitized(rpmMaxK + 1, redFromK, speedMax); rpmMaxK = n.rpmMaxK; redFromK = n.redFromK })
+                            Stepper("Faixa vermelha", "${"%.1f".format(java.util.Locale.US, redFromK)} mil", { redFromK = ClusterScale.sanitized(rpmMaxK, redFromK - 0.5f, speedMax).redFromK }, { redFromK = ClusterScale.sanitized(rpmMaxK, redFromK + 0.5f, speedMax).redFromK })
+                            Stepper("Velocímetro", "$speedMax km/h", { speedMax = ClusterScale.sanitized(rpmMaxK, redFromK, speedMax - 20).speedMax }, { speedMax = ClusterScale.sanitized(rpmMaxK, redFromK, speedMax + 20).speedMax })
                             SettingsButton(if (flex) "Flex (gasolina e etanol) · toque para mudar" else "Só gasolina · toque para mudar", onClick = { flex = !flex })
                             SettingsButton(
                                 if (source == DataSource.CanRaisePq) "Dados do carro: CAN Raise (velocidade, portas, setas) · toque para mudar" else "Dados do carro: só pelo OBD · toque para mudar",
@@ -173,6 +185,8 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
                                 id = id, name = name.trim().ifEmpty { "Meu carro" }, brand = brand, model = null, year = null,
                                 photo = photo, palette = palette, tankLiters = tank, displacementL = disp, flex = flex,
                                 source = source, hasPaintMask = mask,
+                                cluster = ClusterScale.sanitized(rpmMaxK, redFromK, speedMax),
+                                markers = if (photoFile != null) markerFlow.result().takeUnless { it.isEmpty() } else null,
                             )
                             scope.launch { app.activateProfile(p); onDone() }
                         })
@@ -189,7 +203,7 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
 private fun Stepper(label: String, value: String, onMinus: () -> Unit, onPlus: () -> Unit) {
     val c = JTheme.colors
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        BasicText(label, style = JancarType.body.copy(color = c.muted), modifier = Modifier.size(width = 90.dp, height = 24.dp))
+        BasicText(label, style = JancarType.body.copy(color = c.muted), modifier = Modifier.size(width = 130.dp, height = 24.dp))
         SettingsButton("−", onClick = onMinus)
         BasicText(value, style = JancarType.chip.copy(color = c.fg), modifier = Modifier.size(width = 90.dp, height = 24.dp))
         SettingsButton("+", onClick = onPlus)

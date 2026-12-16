@@ -13,6 +13,9 @@ data class CarMarkers(
     val turnRight: Offset?,
     val doors: Map<CarPhoto.Door, Offset>,
 ) {
+    /** Nada marcado (o cliente pulou tudo). */
+    fun isEmpty(): Boolean = head == null && fog == null && turnLeft == null && turnRight == null && doors.isEmpty()
+
     fun toSpec(): CarPhoto.Spec = CarPhoto.Spec(
         head = listOfNotNull(head?.let { glow(it, HEAD_R) }),
         fog = listOfNotNull(fog?.let { glow(it, FOG_R) }),

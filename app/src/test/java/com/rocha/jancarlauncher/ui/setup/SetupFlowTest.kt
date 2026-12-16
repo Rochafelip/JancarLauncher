@@ -14,6 +14,7 @@ class SetupFlowTest {
     @Test fun skipAdvancesFromFoto() {
         val f = SetupFlow(); f.next()
         assertEquals(SetupStep.Foto, f.step)
+        assertTrue(f.skip()); assertEquals(SetupStep.Marcas, f.step)
         assertTrue(f.skip()); assertEquals(SetupStep.Paleta, f.step)
     }
 
@@ -24,6 +25,13 @@ class SetupFlowTest {
         assertTrue(f.canFinish)
         assertFalse(f.next())
         assertFalse(f.skip())
+    }
+
+    @Test fun orderIsNomeFotoMarcasPaleta() {
+        assertEquals(
+            listOf(SetupStep.Nome, SetupStep.Foto, SetupStep.Marcas, SetupStep.Paleta, SetupStep.Combustivel, SetupStep.Adaptador, SetupStep.Permissoes),
+            SetupStep.values().toList(),
+        )
     }
 
     @Test fun backWalksBack() {
