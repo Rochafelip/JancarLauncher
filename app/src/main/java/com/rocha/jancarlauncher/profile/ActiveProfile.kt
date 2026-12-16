@@ -8,10 +8,13 @@ val LocalActiveProfile = staticCompositionLocalOf<CarProfile?> { null }
 object ActiveProfile {
     const val BUILT_IN_WALLPAPER = "asset:home_wallpaper"
 
-    /** Foto do fundo: a do perfil, ou a embutida se não há perfil/foto ou o arquivo `file:` sumiu. */
+    /** Fundo sem foto de carro: instalação nova, perfil sem foto ou arquivo sumido. */
+    const val GENERIC = "generic"
+
+    /** Foto do fundo: a do perfil; sem perfil, sem foto ou com o arquivo `file:` sumido vale o fundo genérico (nunca o carro do dono). */
     fun wallpaperSource(p: CarProfile?, fileExists: (String) -> Boolean): String {
-        val photo = p?.photo ?: return BUILT_IN_WALLPAPER
-        return if (photo.startsWith("file:") && !fileExists(photo)) BUILT_IN_WALLPAPER else photo
+        val photo = p?.photo ?: return GENERIC
+        return if (photo.startsWith("file:") && !fileExists(photo)) GENERIC else photo
     }
 
     /**

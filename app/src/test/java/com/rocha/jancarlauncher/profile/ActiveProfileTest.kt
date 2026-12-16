@@ -8,9 +8,9 @@ class ActiveProfileTest {
         CarProfile("x", "X", null, null, null, photo, palette, null, null, false, DataSource.Obd, false)
     private val asset = "asset:home_wallpaper"
 
-    @Test fun nullProfile_isBuiltInAsset() = assertEquals(asset, ActiveProfile.wallpaperSource(null) { true })
-    @Test fun noPhoto_isBuiltInAsset() = assertEquals(asset, ActiveProfile.wallpaperSource(p(null)) { true })
-    @Test fun missingFile_fallsBackWithoutCrash() = assertEquals(asset, ActiveProfile.wallpaperSource(p("file:x.jpg")) { false })
+    @Test fun nullProfile_isGeneric() = assertEquals(ActiveProfile.GENERIC, ActiveProfile.wallpaperSource(null) { true })
+    @Test fun noPhoto_isGeneric() = assertEquals(ActiveProfile.GENERIC, ActiveProfile.wallpaperSource(p(null)) { true })
+    @Test fun missingFile_fallsBackWithoutCrash() = assertEquals(ActiveProfile.GENERIC, ActiveProfile.wallpaperSource(p("file:x.jpg")) { false })
     @Test fun existingFile_isUsed() = assertEquals("file:x.jpg", ActiveProfile.wallpaperSource(p("file:x.jpg")) { it == "file:x.jpg" })
     @Test fun assetPhoto_isItself() = assertEquals(asset, ActiveProfile.wallpaperSource(p(asset)) { false })
 
