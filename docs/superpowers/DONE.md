@@ -46,3 +46,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 11. 2.1.2: aba OBD › Viagens no carro: resumo de Hoje/Semana/Tudo com a cor da média e as barras das últimas viagens; a viagem atual atualiza "agora" enquanto anda; cartões antigos abrem os selos (parado, giro, água, bateria); verde/vermelho batem com a sensação do dono (acima/abaixo da média dele).
 
 12. 2.2.0: aba OBD › Viagens: definir a meta do mês (tocar o cartão), ver o gasto/projeção bater com as viagens e os preços do Painel; a cor muda ao passar da meta; as dicas só aparecem com viagens suficientes e fazem sentido para o seu uso. Sem preço do litro o cartão pede os preços.
+
+13. 2.3.0: exportar no carro: com o pendrive conectado, "Relatório do mês" e "Todas as viagens (CSV)" gravam em `JancarLauncher/` no pendrive (precisa de `pm grant ... WRITE_EXTERNAL_STORAGE`); abrir o arquivo no celular/PC; sem permissão ou sem pendrive a mensagem diz onde o arquivo ficou. Conferir se o pendrive aparece em `/storage/<id>` e se grava na raiz ou só na pasta do app.

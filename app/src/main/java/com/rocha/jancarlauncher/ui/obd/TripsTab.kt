@@ -39,6 +39,11 @@ import com.rocha.jancarlauncher.obd.TripTips
 import com.rocha.jancarlauncher.obd.TripCost
 import com.rocha.jancarlauncher.obd.TripVisual
 import com.rocha.jancarlauncher.obd.TripCsv
+import com.rocha.jancarlauncher.obd.TripReport
+import com.rocha.jancarlauncher.system.UsbExport
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.rocha.jancarlauncher.obd.TripPeriod
 import com.rocha.jancarlauncher.obd.TripRecord
 import com.rocha.jancarlauncher.obd.TripStats
@@ -99,15 +104,34 @@ fun TripsTab(
             TripCard(t, all, avg, all.filter { o -> o !== t }, gasCents, ethCents, now, previous = trips.getOrNull(i + 1))
         }
         val ctx = androidx.compose.ui.platform.LocalContext.current
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
         var exported by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
-        com.rocha.jancarlauncher.ui.settings.SettingsButton("Exportar viagens (CSV)", {
-            exported = runCatching {
-                val dir = java.io.File(ctx.getExternalFilesDir(null) ?: ctx.filesDir, "viagens").apply { mkdirs() }
-                val f = java.io.File(dir, "viagens-" + java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.US).format(java.util.Date()) + ".csv")
-                f.writeText(TripCsv.build(trips, gasCents, ethCents))
-                "Salvo em:\n${f.absolutePath}"
-            }.getOrElse { "Não foi possível salvar: ${it.message}" }
-        })
+        /** Grava no pendrive (raiz ou pasta do app no pendrive); sem ele, na memória do app. */
+        fun export(name: String, content: () -> String) {
+            scope.launch {
+                exported = withContext(Dispatchers.IO) {
+                    runCatching {
+                        val vols = UsbExport.volumes()
+                        val onStick = ctx.getExternalFilesDirs(null).drop(1).filterNotNull().map { java.io.File(it, "viagens") }
+                        val targets = vols.map { java.io.File(it, UsbExport.DIR) } + onStick
+                        val appDir = java.io.File(ctx.getExternalFilesDir(null) ?: ctx.filesDir, "viagens")
+                        UsbExport.message(UsbExport.save(targets, appDir, name, content()), targets.isNotEmpty())
+                    }.getOrElse { "Não foi possível salvar: ${it.message}" }
+                }
+            }
+        }
+        val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.US).format(java.util.Date())
+        val carName = (ctx.applicationContext as? com.rocha.jancarlauncher.JancarApp)?.activeProfile?.value?.name
+        BasicText("EXPORTAR", style = JancarType.caption.copy(color = c.muted), modifier = Modifier.padding(top = 4.dp))
+        BasicText("Grava no pendrive, se houver um conectado; senão, na memória do app.", style = JancarType.body.copy(color = c.muted, fontSize = 14.sp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            com.rocha.jancarlauncher.ui.settings.SettingsButton("Relatório do mês (HTML)", {
+                export(TripReport.fileName(now)) { TripReport.build(all, now, gasCents, ethCents, goalCents, carName) }
+            })
+            com.rocha.jancarlauncher.ui.settings.SettingsButton("Todas as viagens (CSV)", {
+                export("viagens-$stamp.csv") { TripCsv.build(trips, gasCents, ethCents) }
+            })
+        }
         exported?.let { BasicText(it, style = JancarType.body.copy(color = c.muted, fontSize = 15.sp)) }
     }
 }

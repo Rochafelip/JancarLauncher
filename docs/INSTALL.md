@@ -94,6 +94,7 @@ GitHub (precisa de internet, ex.: roteador do celular) ou por um APK no pendrive
 ```
 adb shell appops set com.rocha.jancarlauncher REQUEST_INSTALL_PACKAGES allow
 adb shell pm grant com.rocha.jancarlauncher android.permission.READ_EXTERNAL_STORAGE
+adb shell pm grant com.rocha.jancarlauncher android.permission.WRITE_EXTERNAL_STORAGE   # exportar viagens para o pendrive
 ```
 
 A primeira deixa o launcher abrir a tela de instalação do Android; a segunda só é usada se a central não tiver
