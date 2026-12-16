@@ -20,9 +20,14 @@ object ProfileMigration {
      */
     suspend fun runOnce(store: ProfileStore, settings: SettingsStore) {
         if (settings.profileMigrated.first()) return
-        if (settings.everConfigured.first() && store.load("fox") == null) {
-            store.save(foxProfile())
-            settings.setActiveProfileId("fox")
+        if (settings.everConfigured.first()) {
+            // Quem já usava o app via a faixa sobre o Android Auto: o modo seguro (padrão ligado
+            // para instalações novas) não pode escondê-la sem aviso depois da atualização.
+            settings.setAaSafeModeIfUnset(false)
+            if (store.load("fox") == null) {
+                store.save(foxProfile())
+                settings.setActiveProfileId("fox")
+            }
         }
         settings.setProfileMigrated()
     }

@@ -128,6 +128,8 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     /** Modo seguro do Android Auto: sem faixa por cima e consulta lenta enquanto ele está na frente. Padrão ligado. */
     val aaSafeMode: Flow<Boolean> = ds.data.map { it[aaSafeModeKey] ?: true }
     suspend fun setAaSafeMode(on: Boolean) { ds.edit { it[aaSafeModeKey] = on } }
+    /** Grava o desligado só se o dono nunca escolheu (migração de quem já usava a faixa). */
+    suspend fun setAaSafeModeIfUnset(on: Boolean) { ds.edit { if (aaSafeModeKey !in it) it[aaSafeModeKey] = on } }
 
     /** Última fonte que estava tocando (`media/LastSource.encode`), para retomar ao ligar. */
     val lastSource: Flow<String?> = ds.data.map { it[lastSourceKey] }

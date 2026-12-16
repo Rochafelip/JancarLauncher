@@ -62,6 +62,24 @@ class ProfileMigrationTest {
         assertEquals(1, store.list().size)
     }
 
+    @Test fun existingInstall_safeModeOff_whenNeverChosen() = runBlocking {
+        settings.setHomeLayout("Grade")
+        ProfileMigration.runOnce(store, settings)
+        assertFalse(settings.aaSafeMode.first())
+    }
+
+    @Test fun existingInstall_keepsExplicitSafeModeChoice() = runBlocking {
+        settings.setHomeLayout("Grade")
+        settings.setAaSafeMode(true)
+        ProfileMigration.runOnce(store, settings)
+        assertTrue(settings.aaSafeMode.first())
+    }
+
+    @Test fun cleanInstall_safeModeStaysOn() = runBlocking {
+        ProfileMigration.runOnce(store, settings)
+        assertTrue(settings.aaSafeMode.first())
+    }
+
     @Test fun cleanInstall_isNotMigrated() = runBlocking {
         ProfileMigration.runOnce(store, settings)
         assertTrue(store.list().isEmpty())
