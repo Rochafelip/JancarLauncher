@@ -24,8 +24,6 @@ fun MusicResumeSection() {
                 "Com o Android Auto ou o CarPlay na frente, quem decide é o celular.",
             style = JancarType.body.copy(color = c.muted),
         )
-        SettingsButton(if (on) "Ligado · toque para desligar" else "Desligado · toque para ligar", accent = on, onClick = {
-            scope.launch { app.settings.setResumeMusic(!on) }
-        })
+        SettingsToggle(on, onChange = { scope.launch { app.settings.setResumeMusic(it) } })
     }
 }

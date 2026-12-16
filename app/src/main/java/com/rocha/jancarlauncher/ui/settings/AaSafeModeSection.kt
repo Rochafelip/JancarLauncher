@@ -23,8 +23,6 @@ fun AaSafeModeSection() {
             "Sem faixa por cima do Android Auto e consulta mais lenta, para ele não reiniciar. Desligue só para testar.",
             style = JancarType.body.copy(color = c.muted),
         )
-        SettingsButton(if (on) "Ligado · toque para desligar" else "Desligado · toque para ligar", accent = on, onClick = {
-            scope.launch { app.settings.setAaSafeMode(!on) }
-        })
+        SettingsToggle(on, onChange = { scope.launch { app.settings.setAaSafeMode(it) } })
     }
 }

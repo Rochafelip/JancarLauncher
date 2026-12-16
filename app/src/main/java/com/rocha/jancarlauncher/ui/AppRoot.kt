@@ -375,22 +375,22 @@ fun AppRoot(
             Screen.Settings -> com.rocha.jancarlauncher.ui.settings.SettingsScreen(
                 onBack = { screen = Screen.Home },
                 sections = listOf(
-                    { com.rocha.jancarlauncher.ui.settings.SettingsGroup("Aparência") },
-                    { com.rocha.jancarlauncher.ui.settings.ThemeSection(
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Group("Aparência"),
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.ThemeSection(
                         themeLabel = com.rocha.jancarlauncher.ui.home.HomeLayout.fromName(homeLayoutName).let { "${it.letter} · ${it.label}" },
                         onOpenThemes = { themesRequest = true; screen = Screen.Home },
                     ) },
-                    { com.rocha.jancarlauncher.ui.settings.UiSizeSection() },
-                    { com.rocha.jancarlauncher.ui.settings.SettingsGroup("Carro") },
-                    { com.rocha.jancarlauncher.ui.settings.ObdSection(onOpen = { obdReturn = Screen.Settings; screen = Screen.Obd }) },
-                    { com.rocha.jancarlauncher.ui.settings.MusicResumeSection() },
-                    { com.rocha.jancarlauncher.ui.settings.AaSafeModeSection() },
-                    { com.rocha.jancarlauncher.ui.settings.SetupSection(onOpen = { setupRequest = true }) },
-                    { com.rocha.jancarlauncher.ui.settings.WheelKeysSection() },
-                    { com.rocha.jancarlauncher.ui.settings.SettingsGroup("Sistema") },
-                    { com.rocha.jancarlauncher.ui.settings.AndroidSettingsSection(onOpen = { actions.openSettings(SettingsActions.MAIN) }) },
-                    { com.rocha.jancarlauncher.ui.settings.UpdateSection() },
-                    { com.rocha.jancarlauncher.ui.settings.CrashReportSection() },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.UiSizeSection() },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Group("Carro"),
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.ObdSection(onOpen = { obdReturn = Screen.Settings; screen = Screen.Obd }) },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.MusicResumeSection() },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.AaSafeModeSection() },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.SetupSection(onOpen = { setupRequest = true }) },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.WheelKeysSection() },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Group("Sistema"),
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.AndroidSettingsSection(onOpen = { actions.openSettings(SettingsActions.MAIN) }) },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.UpdateSection() },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.CrashReportSection() },
                 ),
             )
             Screen.Off -> ScreenOffScreen(onWake = { screen = ScreenOffPolicy.afterWake(Screen.Off) })

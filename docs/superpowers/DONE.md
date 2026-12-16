@@ -54,3 +54,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 15. 2.5.0: aba OBD › Falhas: com o pendrive conectado, "Exportar para o pendrive" grava `JancarLauncher/falhas-<data>.html`; abrir no celular/PC e conferir códigos, causas, apagamentos e leituras. Sem pendrive, a mensagem diz que ficou na memória do app.
 
 16. 2.6.0: Painel sem cortes: marcha inteira no tamanho Grande, giro e ZERAR sem quebrar no Extra, linha de baixo com o carrinho das portas, bloco de consumo compacto com a faixa SHIFT/aviso. Conferir no carro, nos três tamanhos, andando e na troca de marcha.
+
+17. 2.7.0: Ajustes em duas colunas (Normal/Grande) e interruptores de verdade em "Retomar a música" e "Modo seguro do Android Auto". Conferir no carro e a navegação por D-pad entre as colunas.

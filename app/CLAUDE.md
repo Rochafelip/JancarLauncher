@@ -276,6 +276,10 @@ Spec/plano: fase 3 de `docs/superpowers/plans/2026-12-15-produto-multicarro.md`.
 
 Spec `docs/superpowers/specs/2026-12-16-painel-visual-design.md` (capturas antes/depois em `-img/`). A identidade do Painel não mudou; foram corrigidos encaixes: a marcha saía cortada embaixo no Grande (`SpeedArea` agora dá 8 dp de folga; a faixa do meio mede ~219 dp), no Extra o giro quebrava em "240"/"0" e o ZERAR em "ZERA"/"R" (`RpmArea.sp` limita o giro pela largura da coluna; sem quebra de linha) e a linha de baixo cortava o carrinho das portas (itens menores abaixo de 760 dp). Com a faixa do meio baixa (aviso/SHIFT, Extra) o bloco de consumo fica compacto (`ConsumptionSize.compact`, < 200 dp: números menores, sem a linha do R$). Gráfico do acelerador com área mais visível. **Não testado no carro.** Prévia: `DashPreviewActivity --ez obd true --ez moving true [--es size Extra] [--es mode Sport --ei rpm 3850]`.
 
+## Ajustes em duas colunas (2026-12-16, 2.7.0)
+
+Spec `docs/superpowers/specs/2026-12-16-ajustes-visual-design.md`. Com **720 dp ou mais** de largura útil (Normal e Grande, o padrão) os cartões dos Ajustes ficam em **2 colunas** (cabeçalhos de grupo em linha inteira, cartões vizinhos com a mesma altura; regra em `ui/settings/SettingsLayout`); o Extra (~660 dp) segue em 1. `SettingsScreen` recebe `List<SettingsEntry>` (`Group`/`Card`, no `AppRoot`). `SettingsToggle` (interruptor com Ligado/Desligado) substitui o botão "Ligado · toque para desligar". O assistente (`SetupScreen`) usa os mesmos cartões e não mudou. Prévia: `SettingsPreviewActivity [--es size Extra] [--ez light true]`. **Não conferido**: D-pad nos cartões em duas colunas (a ordem do foco é por fileira) e a central real.
+
 ## Falhas e Conexão com mais clareza (2026-12-15, 2.4.0)
 
 Spec `docs/superpowers/specs/2026-12-15-obd-falhas-conexao-design.md` (análise com dados falsos e capturas antes/depois). Prévias: `ObdClientPreviewActivity --es tab Falhas --ez mock true [--es faults some|none]` e `--es tab Conexao [--es state connected|connecting|notpaired|btoff|noperm] [--ez found true]`.

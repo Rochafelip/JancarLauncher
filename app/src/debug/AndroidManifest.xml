@@ -36,6 +36,12 @@
             android:exported="true"
             android:taskAffinity="com.rocha.jancarlauncher.obdclientpreview"
             android:screenOrientation="landscape" />
+        <!-- Prévia dos Ajustes (só debug, ver SettingsPreviewActivity). -->
+        <activity
+            android:name=".SettingsPreviewActivity"
+            android:exported="true"
+            android:taskAffinity="com.rocha.jancarlauncher.settingspreview"
+            android:screenOrientation="landscape" />
         <!-- Prévia da Home com mídia falsa (player nos 12 temas): só no build debug (ver HomePreviewActivity). -->
         <activity
             android:name=".HomePreviewActivity"

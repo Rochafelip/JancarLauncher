@@ -6,6 +6,20 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -38,7 +52,7 @@ import com.rocha.jancarlauncher.ui.theme.JancarType
  * novo entra como uma seção (Relatório de erros, Atualizar, Retomar a música); a versão instalada fica no fim.
  */
 @Composable
-fun SettingsScreen(onBack: () -> Unit, sections: List<@Composable () -> Unit>) {
+fun SettingsScreen(onBack: () -> Unit, sections: List<SettingsEntry>) {
     val c = JTheme.colors
     Box(Modifier.fillMaxSize().background(c.bg)) {
         PhotoBackdrop(dim = 0.86f)
@@ -52,9 +66,26 @@ fun SettingsScreen(onBack: () -> Unit, sections: List<@Composable () -> Unit>) {
                     Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 20.dp, bottom = 32.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    sections.forEach { it() }
-                    SettingsCard("Versão instalada") {
-                        BasicText(BuildConfig.VERSION_NAME, style = JancarType.body.copy(color = c.muted))
+                    val all = sections + SettingsEntry.Card { SettingsCard("Versão instalada") { BasicText(BuildConfig.VERSION_NAME, style = JancarType.body.copy(color = c.muted)) } }
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val cols = SettingsLayout.columns(maxWidth.value)
+                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            SettingsLayout.rows(all.map { it is SettingsEntry.Group }, cols).forEach { row ->
+                                if (row.size == 1 && all[row[0]] is SettingsEntry.Group) {
+                                    SettingsGroup((all[row[0]] as SettingsEntry.Group).title)
+                                } else if (cols == 1) {
+                                    (all[row[0]] as SettingsEntry.Card).content()
+                                } else {
+                                    CompositionLocalProvider(LocalEqualHeight provides true) {
+                                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                                            for (i in 0 until cols) {
+                                                Box(Modifier.weight(1f).fillMaxHeight()) { row.getOrNull(i)?.let { (all[it] as SettingsEntry.Card).content() } }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -68,7 +99,7 @@ fun SettingsCard(title: String, content: @Composable ColumnScope.() -> Unit) {
     val c = JTheme.colors
     val shape = RoundedCornerShape(Dimens.RadiusCard)
     Column(
-        Modifier.fillMaxWidth().clip(shape).background(c.surface).border(1.dp, c.surfaceBorder, shape).padding(20.dp),
+        Modifier.fillMaxWidth().then(if (LocalEqualHeight.current) Modifier.fillMaxHeight() else Modifier).clip(shape).background(c.surface).border(1.dp, c.surfaceBorder, shape).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         BasicText(title, style = JancarType.panelTitle.copy(color = c.fg))
@@ -99,4 +130,37 @@ fun SettingsButton(label: String, onClick: () -> Unit, modifier: Modifier = Modi
 fun SettingsGroup(title: String) {
     val c = JTheme.colors
     BasicText(title.uppercase(), style = JancarType.caption.copy(color = c.faint, letterSpacing = 1.sp), modifier = Modifier.padding(top = 6.dp))
+}
+
+/** Verdadeiro dentro de uma fileira de duas colunas: os cartões vizinhos ficam com a mesma altura. */
+private val LocalEqualHeight = compositionLocalOf { false }
+
+/** Uma linha da lista dos Ajustes: cabeçalho de grupo ou cartão de seção. */
+sealed interface SettingsEntry {
+    data class Group(val title: String) : SettingsEntry
+    class Card(val content: @Composable () -> Unit) : SettingsEntry
+}
+
+/** Interruptor dos Ajustes: trilho com bolinha (azul ligado) e o texto Ligado/Desligado; o toque em qualquer parte alterna. */
+@Composable
+fun SettingsToggle(on: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+    val c = JTheme.colors
+    val shape = RoundedCornerShape(Dimens.RadiusButton)
+    Row(
+        modifier
+            .heightIn(min = 56.dp)
+            .clip(shape)
+            .background(c.surfaceHover)
+            .focusRing().clickable(role = Role.Switch) { onChange(!on) }
+            .padding(horizontal = 20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Box(Modifier.width(52.dp).height(30.dp).clip(RoundedCornerShape(15.dp)).background(if (on) c.accent else c.faint)) {
+            Box(
+                Modifier.offset(x = if (on) 25.dp else 3.dp, y = 3.dp).size(24.dp).clip(CircleShape).background(c.bg),
+            )
+        }
+        BasicText(if (on) "Ligado" else "Desligado", style = JancarType.chip.copy(color = c.fg))
+    }
 }
