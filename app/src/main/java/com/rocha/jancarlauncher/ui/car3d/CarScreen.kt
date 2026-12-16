@@ -232,7 +232,9 @@ private fun CarScreenContent(
                                 body = ph.body,
                                 paint = paint,
                             )
-                            PhotoLoad.Missing -> BasicText(if (generic) "Sem foto do carro. Escolha uma em Ajustes › Carro › Refazer o assistente" else "Foto do carro não encontrada", style = JancarType.body.copy(color = c.faint))
+                            PhotoLoad.Missing -> BasicText(if (generic) "Sem foto do carro. Escolha uma em Ajustes › Carro › Refazer o assistente" else "Foto do carro não encontrada",
+                                style = JancarType.body.copy(color = c.muted, textAlign = androidx.compose.ui.text.style.TextAlign.Center),
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
                             PhotoLoad.Loading -> {}
                         }
                     }

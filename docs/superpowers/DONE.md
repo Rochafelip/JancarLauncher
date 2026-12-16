@@ -62,3 +62,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 19. 2.9.0: Home: botões do topo todos do mesmo tamanho (mínimo 56 dp) nos 6 temas, brilho com ícone de controles deslizantes, player do tema Central sem cortar o título, folga entre player e chips no tema Carro. Conferir na central, nos três tamanhos e no claro, principalmente o tema Grade (coluna da direita mais larga) e o Carro no Extra (agora com a barra no lugar do cartão).
 
 20. 2.10.0: Gaveta com rótulos sem corte ("Não instalado", nome em até 2 linhas) e apps ausentes mais legíveis (70% de opacidade na Grade, 65% no estilo Atual). Conferir na central com os apps reais instalados, nos três tamanhos e no claro.
+
+21. 2.11.0: tela do Carro genérica conferida com prévia (foto recortada, foto comum, em retrato, sem foto; escalas de relógio); aviso "sem foto" centralizado. Conferir com a foto real de um cliente. Limite conhecido: foto em retrato fica estreita e os balões das portas cobrem boa parte dela.

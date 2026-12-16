@@ -292,6 +292,10 @@ Spec `docs/superpowers/specs/2026-12-16-cinco-telas-design.md` (capturas em `-im
 
 `ui/drawer/DrawerTag` (testado) dá a etiqueta de cada bloco em letra normal ("Não instalado", "App", "Sistema"; antes caixa-alta virava "NÃO INST…"). Na Grade o texto tem `weight(1f)`, nome em até 2 linhas e ausentes a 70%; no estilo Atual os ausentes subiram de 40% para 65% (`AppTile`). Prévia: `DrawerPreviewActivity [--es apps none|some|all] [--es size …] [--ez light true]`, com apps de mentira; o estilo vem de `ThemeSetActivity --es style drawer=Grade|Atual`. **Não conferido**: a central real e a navegação por D-pad.
 
+## Tela do Carro genérica conferida (2026-12-16, 2.11.0)
+
+A prévia `CarPreviewActivity` agora abre a tela **genérica** com perfil falso (nada é gravado em `ProfileStore`; as fotos de teste vão para `filesDir/profile/preview-*`): `--es profile generic --es photo png|jpg|portrait|none [--ez marks true] [--es scale diesel|sport] [--es size Normal|Grande|Extra]`. Conferido: foto recortada (solta) e comum (cartão arredondado), escala de relógio de diesel (5 mil rpm, 240 km/h) e esportivo (9 mil, 280), balões das portas e farol/seta nos pontos marcados. A tela se ajusta sozinha à área (`fit`), então o tamanho da interface quase não a muda. O aviso de "sem foto" agora é centralizado e mais claro. **Limite conhecido**: foto em retrato vira uma coluna estreita (~120 dp) com os balões por cima. **Não conferido**: foto real de cliente e a central.
+
 ## Falhas e Conexão com mais clareza (2026-12-15, 2.4.0)
 
 Spec `docs/superpowers/specs/2026-12-15-obd-falhas-conexao-design.md` (análise com dados falsos e capturas antes/depois). Prévias: `ObdClientPreviewActivity --es tab Falhas --ez mock true [--es faults some|none]` e `--es tab Conexao [--es state connected|connecting|notpaired|btoff|noperm] [--ez found true]`.

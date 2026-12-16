@@ -44,6 +44,9 @@ import com.rocha.jancarlauncher.ui.theme.JancarTheme
  * - headSize, headPower, fogSize, fogPower (--ef): tamanho e intensidade das luzes da foto (1 = o desenho
  *   original; sem o extra vale o padrão de [CarPhoto.TUNING]). Ex.: `--ez lights true --ez fog true --ef fogPower 2.5`.
  *   Achou os números bons? Copie para `CarPhoto.TUNING`.
+ * - profile (--es): `generic` abre a tela genérica (a de qualquer carro que não seja o Fox) com um perfil falso, sem gravar nada.
+ *   photo (--es): png (recortada) | jpg (foto comum) | portrait (foto em pé) | none. marks (--ez): marcas de exemplo na foto.
+ *   scale (--es): diesel (giro até 5 mil, velocímetro 240) | sport (giro até 9 mil). size (--es Normal|Grande|Extra): tamanho da interface.
  * Reabrir com outros extras (`-f 0x10008000` limpa a tarefa) para ver a porta abrindo/fechando.
  */
 class CarPreviewActivity : ComponentActivity() {
@@ -81,7 +84,10 @@ class CarPreviewActivity : ComponentActivity() {
         val light = intent.getBooleanExtra("light", false)
         val obd = intent.getBooleanExtra("obd", false)
         val demo = intent.getBooleanExtra("demo", false)
+        val generic = intent.getStringExtra("profile") == "generic"
+        val fakeProfile = if (generic) previewProfile(intent.getStringExtra("photo"), intent.getBooleanExtra("marks", false), intent.getStringExtra("scale")) else null
         setContent {
+            com.rocha.jancarlauncher.ui.theme.UiScaleProvider(com.rocha.jancarlauncher.ui.theme.UiScale.Size.fromName(intent.getStringExtra("size"))) {
             JancarTheme(dark = !light) {
                 if (demo) {
                     DemoCar(tuning, DashModel.DriveMode.fromName(intent.getStringExtra("mode"))) { finish() }
@@ -100,9 +106,51 @@ class CarPreviewActivity : ComponentActivity() {
                     mode = mode, onModeChange = { mode = it },
                     lightTuning = tuning,
                     paint = paint, onPaintChange = { paint = it },
+                    profile = fakeProfile,
+                    screenMode = if (generic) com.rocha.jancarlauncher.ui.car3d.CarScreenMode.Generic else com.rocha.jancarlauncher.ui.car3d.CarScreenMode.Fox,
                 )
             }
+            }
         }
+    }
+
+    /** Perfil falso para a prévia genérica; as fotos de teste saem da foto do Fox e da foto de fundo da Home, gravadas em `filesDir/profile`. */
+    private fun previewProfile(photo: String?, marks: Boolean, scale: String?): com.rocha.jancarlauncher.profile.CarProfile {
+        val dir = java.io.File(filesDir, "profile").apply { mkdirs() }
+        fun save(name: String, bmp: android.graphics.Bitmap, fmt: android.graphics.Bitmap.CompressFormat) {
+            java.io.File(dir, name).outputStream().use { bmp.compress(fmt, 90, it) }
+        }
+        val fox = assets.open("car/photo.png").use { android.graphics.BitmapFactory.decodeStream(it) }
+        val wall = android.graphics.BitmapFactory.decodeResource(resources, R.drawable.home_wallpaper)
+        val ref = when (photo) {
+            "png" -> { save("preview-cutout.png", fox, android.graphics.Bitmap.CompressFormat.PNG); "file:preview-cutout.png" }
+            "jpg" -> { save("preview-card.jpg", wall, android.graphics.Bitmap.CompressFormat.JPEG); "file:preview-card.jpg" }
+            "portrait" -> {
+                val m = android.graphics.Matrix().apply { postRotate(90f) }
+                save("preview-portrait.jpg", android.graphics.Bitmap.createBitmap(wall, 0, 0, wall.width, wall.height, m, true), android.graphics.Bitmap.CompressFormat.JPEG)
+                "file:preview-portrait.jpg"
+            }
+            else -> null
+        }
+        val sc = when (scale) {
+            "diesel" -> com.rocha.jancarlauncher.ui.car3d.ClusterScale.sanitized(5, 4.2f, 240)
+            "sport" -> com.rocha.jancarlauncher.ui.car3d.ClusterScale.sanitized(9, 7.5f, 280)
+            else -> com.rocha.jancarlauncher.ui.car3d.ClusterScale.FOX
+        }
+        val m = if (marks) com.rocha.jancarlauncher.ui.car3d.CarMarkers(
+            head = androidx.compose.ui.geometry.Offset(0.28f, 0.52f), fog = androidx.compose.ui.geometry.Offset(0.30f, 0.70f),
+            turnLeft = androidx.compose.ui.geometry.Offset(0.22f, 0.58f), turnRight = androidx.compose.ui.geometry.Offset(0.12f, 0.57f),
+            doors = mapOf(
+                CarPhoto.Door.FrontLeft to androidx.compose.ui.geometry.Offset(0.60f, 0.52f), CarPhoto.Door.RearLeft to androidx.compose.ui.geometry.Offset(0.78f, 0.45f),
+                CarPhoto.Door.Trunk to androidx.compose.ui.geometry.Offset(0.90f, 0.30f), CarPhoto.Door.FrontRight to androidx.compose.ui.geometry.Offset(0.40f, 0.20f),
+                CarPhoto.Door.RearRight to androidx.compose.ui.geometry.Offset(0.70f, 0.15f),
+            ),
+        ) else null
+        return com.rocha.jancarlauncher.profile.CarProfile(
+            id = "preview", name = "Meu carro", brand = null, model = null, year = null, photo = ref, palette = null,
+            tankLiters = 50f, displacementL = 1.0f, flex = true, source = com.rocha.jancarlauncher.profile.DataSource.Obd,
+            hasPaintMask = false, cluster = sc, markers = m,
+        )
     }
 }
 
