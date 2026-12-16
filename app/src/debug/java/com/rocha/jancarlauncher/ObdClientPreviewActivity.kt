@@ -10,6 +10,8 @@ import com.rocha.jancarlauncher.obd.Limit
 import com.rocha.jancarlauncher.obd.ObdProblem
 import com.rocha.jancarlauncher.obd.PidCatalog
 import com.rocha.jancarlauncher.obd.SampleRing
+import com.rocha.jancarlauncher.obd.TripRecord
+import com.rocha.jancarlauncher.ui.obd.TripsTab
 import com.rocha.jancarlauncher.ui.obd.ObdScreen
 import com.rocha.jancarlauncher.ui.obd.ObdTab
 import com.rocha.jancarlauncher.ui.obdclient.ObdConnectionBody
@@ -82,7 +84,8 @@ class ObdClientPreviewActivity : ComponentActivity() {
                             ObdSensorsBody(live, connected, known, other, MOCK_VALUES, rings, mapOf(0x05 to Limit(null, 85f)))
                         } else ObdSensorsBody(live, connected, emptyList(), emptyList(), emptyMap())
                     },
-                    tripsTab = {}, faultsTab = {},
+                    tripsTab = { if (mock) MockTrips.show() },
+                    faultsTab = {},
                 )
             }
             }
@@ -97,3 +100,33 @@ private val MOCK_VALUES: Map<Int, Float> = mapOf(
     0x33 to 93f, 0x42 to 14.1f, 0x43 to 31f, 0x44 to 1.0f, 0x45 to 12f, 0x46 to 29f, 0x47 to 16f, 0x49 to 15f,
     0x4A to 15f, 0x4C to 15f, 0x4D to 0f, 0x52 to 27f, 0x5C to 92f, 0x5E to 0.9f,
 )
+
+/** Viagens falsas (só debug): uma ao vivo e 8 nos últimos 10 dias, com economia, paradas, água quente e bateria baixa. */
+private object MockTrips {
+    private const val H = 3_600_000L
+    private fun trip(ago: Long, minutes: Int, km: Double, kml: Double, maxKmh: Float, stoppedMin: Int = 3, water: Float? = 91f, batt: Float? = 13.8f): TripRecord {
+        val start = System.currentTimeMillis() - ago
+        val liters = km / kml
+        return TripRecord(
+            startWallMs = start, endWallMs = start + minutes * 60_000L, movingS = minutes * 60.0, km = km, liters = liters,
+            ethanolLiters = liters * 0.27, maxKmh = maxKmh, stoppedS = stoppedMin * 60.0, rpmSum = 2300.0 * minutes * 60, rpmS = minutes * 60.0,
+            maxCoolantC = water, minBatteryV = batt, bestKml = kml * 1.4, worstKml = kml * 0.6,
+        )
+    }
+
+    @androidx.compose.runtime.Composable
+    fun show() {
+        val live = trip(23 * 60_000L, 23, 9.4, 12.6, 78f).copy(recentKmPerLiter = 14.1)
+        val old = listOf(
+            trip(3 * H, 41, 28.4, 13.9, 104f, 6),
+            trip(9 * H, 18, 7.2, 9.1, 62f, 7),
+            trip(26 * H, 55, 44.0, 14.8, 112f, 4),
+            trip(30 * H, 22, 9.8, 10.5, 70f, 9, water = 108f),
+            trip(50 * H, 37, 21.5, 12.3, 95f, 5, batt = 11.8f),
+            trip(75 * H, 64, 52.0, 15.2, 118f, 3),
+            trip(150 * H, 28, 12.0, 11.0, 84f, 6),
+            trip(220 * H, 47, 31.6, 13.1, 99f, 5),
+        )
+        TripsTab(live, old, 589, 419)
+    }
+}

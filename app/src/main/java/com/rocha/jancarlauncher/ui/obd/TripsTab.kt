@@ -25,6 +25,16 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import com.rocha.jancarlauncher.obd.Efficiency
+import com.rocha.jancarlauncher.obd.TripCost
+import com.rocha.jancarlauncher.obd.TripVisual
 import com.rocha.jancarlauncher.obd.TripCsv
 import com.rocha.jancarlauncher.obd.TripPeriod
 import com.rocha.jancarlauncher.obd.TripRecord
@@ -37,9 +47,25 @@ import com.rocha.jancarlauncher.ui.theme.JTheme
 import com.rocha.jancarlauncher.ui.theme.JancarType
 import kotlinx.coroutines.delay
 
+private val Good = Color(0xFF22C55E)
+private val Warn = Color(0xFFF59E0B)
+private val Bad = Color(0xFFEF4444)
+private val ptBr = java.util.Locale.forLanguageTag("pt-BR")
+
+@Composable
+private fun effColor(e: Efficiency): Color = when (e) {
+    Efficiency.Good -> Good
+    Efficiency.Low -> Bad
+    Efficiency.Normal -> JTheme.colors.fg
+    Efficiency.Unknown -> JTheme.colors.faint
+}
+
+private fun kml(v: Double?): String = v?.let { String.format(ptBr, "%.1f", it.coerceAtMost(99.9)) } ?: "—"
+
 /**
- * Aba Viagens: resumo do período (Hoje/Semana/Tudo), a viagem de agora (ao vivo, com o relógio andando) e as
- * anteriores, uma por ligada do carro; toque num cartão antigo abre os detalhes. Sem gráfico.
+ * Aba Viagens: resumo do período em números grandes com o gráfico das últimas viagens, a viagem de agora em destaque
+ * e as anteriores com o km/L colorido (verde acima da sua média, vermelho abaixo) e uma barra de comparação.
+ * Toque num cartão antigo abre os detalhes.
  */
 @Composable
 fun TripsTab(current: TripRecord?, trips: List<TripRecord>, gasCents: Int?, ethCents: Int?) {
@@ -56,21 +82,14 @@ fun TripsTab(current: TripRecord?, trips: List<TripRecord>, gasCents: Int?, ethC
         )
         return
     }
-    SummaryCard(all, gasCents, ethCents, now)
-    TripStats.bestWorst(all)?.let { (best, worst) ->
-        BasicText(
-            String.format(java.util.Locale.forLanguageTag("pt-BR"), "Melhor: %.1f km/L · Pior: %.1f km/L", best.kmPerLiter, worst.kmPerLiter),
-            style = JancarType.body.copy(color = c.muted, fontSize = 15.sp),
-        )
-    }
-    current?.let {
-        TripCard("VIAGEM ATUAL", it, trips, gasCents, ethCents, now, live = true)
-    }
+    val avg = TripSummary.of(all, TripPeriod.Tudo, now).kmPerLiter
+    SummaryCard(all, avg, gasCents, ethCents, now)
+    current?.let { LiveCard(it, all, avg, gasCents, ethCents, now) }
     if (trips.isNotEmpty()) {
         BasicText("ANTERIORES", style = JancarType.caption.copy(color = c.muted), modifier = Modifier.padding(top = 4.dp))
-        trips.forEachIndexed { i, t -> TripCard(null, t, all.filter { o -> o !== t }, gasCents, ethCents, now, previous = trips.getOrNull(i + 1)) }
-    }
-    if (trips.isNotEmpty()) {
+        trips.forEachIndexed { i, t ->
+            TripCard(t, all, avg, all.filter { o -> o !== t }, gasCents, ethCents, now, previous = trips.getOrNull(i + 1))
+        }
         val ctx = androidx.compose.ui.platform.LocalContext.current
         var exported by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
         com.rocha.jancarlauncher.ui.settings.SettingsButton("Exportar viagens (CSV)", {
@@ -86,22 +105,93 @@ fun TripsTab(current: TripRecord?, trips: List<TripRecord>, gasCents: Int?, ethC
 }
 
 @Composable
-private fun SummaryCard(all: List<TripRecord>, gasCents: Int?, ethCents: Int?, now: Long) {
+private fun Stat(label: String, value: String, unit: String? = null, color: Color = JTheme.colors.fg, note: String? = null, noteColor: Color = JTheme.colors.muted, size: Int = 34, modifier: Modifier = Modifier) {
+    val c = JTheme.colors
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        BasicText(label, style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+        Row(verticalAlignment = Alignment.Bottom) {
+            BasicText(value, style = JancarType.clockLarge.copy(color = color, fontSize = size.sp, lineHeight = (size + 2).sp, fontWeight = FontWeight.W500, letterSpacing = 0.sp, fontFeatureSettings = "tnum"), maxLines = 1, softWrap = false)
+            if (unit != null) {
+                Spacer(Modifier.width(4.dp))
+                BasicText(unit, style = JancarType.tileLabel.copy(color = c.muted, fontSize = 15.sp), maxLines = 1, softWrap = false, modifier = Modifier.padding(bottom = 4.dp))
+            }
+        }
+        if (note != null) BasicText(note, style = JancarType.appTag.copy(color = noteColor, fontSize = 13.sp), maxLines = 1, softWrap = false)
+    }
+}
+
+@Composable
+private fun SummaryCard(all: List<TripRecord>, avg: Double?, gasCents: Int?, ethCents: Int?, now: Long) {
     val c = JTheme.colors
     var period by rememberSaveable { mutableStateOf(TripPeriod.Hoje) }
     val summary = TripSummary.of(all, period, now)
     val baseline = TripSummary.of(all, TripPeriod.Tudo, now)
     CardBox(highlight = false) {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            TripPeriod.entries.forEach { p -> PeriodChip(p.label, p == period) { period = p } }
-        }
-        BasicText(TripText.summaryTitle(period, summary), style = JancarType.appTag.copy(color = c.muted), modifier = Modifier.padding(top = 4.dp))
-        if (summary.count > 0) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                TripPeriod.entries.forEach { p -> PeriodChip(p.label, p == period) { period = p } }
+            }
+            Spacer(Modifier.weight(1f))
             BasicText(
-                TripText.summaryMain(summary, gasCents, ethCents),
-                style = JancarType.panelTitle.copy(color = c.fg, fontWeight = FontWeight.W500, fontSize = 20.sp),
+                when (summary.count) { 0 -> "nenhuma viagem"; 1 -> "1 viagem"; else -> "${summary.count} viagens" },
+                style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp),
             )
-            BasicText(TripText.summaryEfficiency(summary, baseline, period), style = JancarType.body.copy(color = c.muted, fontSize = 15.sp))
+        }
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.padding(top = 10.dp)) {
+            val wide = maxWidth >= 860.dp
+            if (summary.count == 0) {
+                BasicText("Sem viagens neste período.", style = JancarType.body.copy(color = c.muted))
+            } else {
+                val cost = TripCost.reais(summary.liters, summary.ethanolLiters, gasCents, ethCents)
+                val delta = TripVisual.delta(summary, baseline, period)
+                val lvl = TripVisual.level(summary.kmPerLiter, avg)
+                val bars = TripVisual.lastBars(all.sortedByDescending { it.startWallMs }, 10)
+                val stats: @Composable (Modifier) -> Unit = { m ->
+                    Row(m, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Stat("DISTÂNCIA", String.format(ptBr, "%.1f", summary.km), "km", size = 28)
+                        Stat("TEMPO", TripText.duration(summary.driveS), size = 28)
+                        if (cost != null) Stat("GASTO", TripCost.text(cost), size = 28)
+                        Stat(
+                            "MÉDIA", kml(summary.kmPerLiter), "km/L", effColor(lvl),
+                            note = delta?.let { String.format(ptBr, "%s %.1f vs. média", if (it > 0) "▲" else "▼", abs(it)) },
+                            noteColor = if ((delta ?: 0.0) > 0) Good else Bad, size = 28,
+                        )
+                    }
+                }
+                if (wide) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                        stats(Modifier.weight(2.3f))
+                        if (bars.size >= 2) BarChart(bars, all, avg, Modifier.weight(1f))
+                    }
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        stats(Modifier)
+                        if (bars.size >= 2) BarChart(bars, all, avg, Modifier.fillMaxWidth())
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun abs(d: Double) = if (d < 0) -d else d
+
+/** Barras do km/L das últimas viagens (a mais nova à direita), na cor do nível de cada uma. */
+@Composable
+private fun BarChart(bars: List<TripRecord>, all: List<TripRecord>, avg: Double?, modifier: Modifier) {
+    val c = JTheme.colors
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        BasicText("ÚLTIMAS VIAGENS · km/L", style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+        Row(Modifier.fillMaxWidth().height(56.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.Bottom) {
+            bars.forEachIndexed { i, r ->
+                val lv = TripVisual.level(r.kmPerLiter, avg)
+                val col = if (lv == Efficiency.Normal) c.accent else effColor(lv)
+                val last = i == bars.lastIndex
+                Box(
+                    Modifier.weight(1f).fillMaxHeight(TripVisual.barFraction(r.kmPerLiter, all).coerceAtLeast(0.06f))
+                        .clip(RoundedCornerShape(3.dp)).background(col.copy(alpha = if (last) 1f else 0.55f)),
+                )
+            }
         }
     }
 }
@@ -111,7 +201,7 @@ private fun PeriodChip(label: String, selected: Boolean, onClick: () -> Unit) {
     val c = JTheme.colors
     Box(
         Modifier
-            .heightIn(min = 52.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(if (selected) c.accent.copy(alpha = 0.25f) else c.surfaceHover)
             .focusRing().clickable(role = Role.Tab, onClick = onClick)
@@ -131,41 +221,95 @@ private fun CardBox(highlight: Boolean, modifier: Modifier = Modifier, content: 
             .fillMaxWidth()
             .clip(shape)
             .background(c.surface)
-            .border(1.dp, if (highlight) c.accent.copy(alpha = 0.6f) else c.surfaceBorder, shape)
+            .border(if (highlight) 1.5.dp else 1.dp, if (highlight) c.accent.copy(alpha = 0.7f) else c.surfaceBorder, shape)
             .padding(horizontal = 18.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) { content() }
 }
 
-/** A atual ([live]) mostra tudo e fica aberta; as anteriores abrem os detalhes ao toque. */
+@Composable
+private fun ChipRow(items: List<String>, color: Color = JTheme.colors.muted) {
+    val c = JTheme.colors
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items.forEach {
+            BasicText(
+                it, style = JancarType.appTag.copy(color = color, fontSize = 13.sp), maxLines = 1,
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(c.surfaceHover).padding(horizontal = 12.dp, vertical = 6.dp),
+            )
+        }
+    }
+}
+
+/** A viagem de agora: tudo aberto, km/L grande e o "agora" ao lado. */
+@Composable
+private fun LiveCard(r: TripRecord, all: List<TripRecord>, avg: Double?, gasCents: Int?, ethCents: Int?, now: Long) {
+    val c = JTheme.colors
+    val lvl = TripVisual.level(r.kmPerLiter, avg)
+    val cost = TripCost.reais(r.liters, r.ethanolLiters, gasCents, ethCents)?.let { TripCost.text(it) }
+    CardBox(highlight = true) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.size(9.dp).clip(RoundedCornerShape(50)).background(Good))
+            BasicText("VIAGEM ATUAL", style = JancarType.appTag.copy(color = c.accent))
+            BasicText("${TripText.whenText(r, now)} · ${TripText.elapsed(r, now)}", style = JancarType.appTag.copy(color = c.muted))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(22.dp), verticalAlignment = Alignment.Bottom) {
+            Stat("MÉDIA DA VIAGEM", kml(r.kmPerLiter), "km/L", effColor(lvl), modifier = Modifier.weight(1.1f))
+            Stat("AGORA", kml(r.recentKmPerLiter), "km/L", c.accent, note = "últimos 5 min", modifier = Modifier.weight(1f))
+            Stat("DISTÂNCIA", String.format(ptBr, "%.1f", r.km), "km", size = 28, modifier = Modifier.weight(1f))
+            Stat("TEMPO", TripText.duration(r.movingS), size = 28, modifier = Modifier.weight(1f))
+            if (cost != null) Stat("GASTO", cost, size = 28, modifier = Modifier.weight(1f))
+        }
+        BasicText(TripText.speeds(r), style = JancarType.body.copy(color = c.muted, fontSize = 15.sp))
+        val chips = TripVisual.chips(r)
+        if (chips.isNotEmpty()) ChipRow(chips)
+        TripText.segments(r)?.let { BasicText(it, style = JancarType.body.copy(color = c.muted, fontSize = 15.sp)) }
+    }
+}
+
+/** Viagem anterior: km e tempo à esquerda, km/L colorido com barra à direita; toque abre os detalhes. */
 @Composable
 private fun TripCard(
-    label: String?, r: TripRecord, others: List<TripRecord>, gasCents: Int?, ethCents: Int?, now: Long, live: Boolean = false,
+    r: TripRecord, all: List<TripRecord>, avg: Double?, others: List<TripRecord>, gasCents: Int?, ethCents: Int?, now: Long,
     previous: TripRecord? = null,
 ) {
     val c = JTheme.colors
     var open by rememberSaveable(r.startWallMs) { mutableStateOf(false) }
-    val details = live || open
-    val extra = listOfNotNull(
-        if (live) TripText.recent(r) else null,
-        TripText.stopsAndEngine(r),
-        TripText.segments(r),
-    )
+    val extra = listOfNotNull(TripText.segments(r))
     val hints = TripText.hints(r, others) + listOfNotNull(previous?.let { TripStats.deltaText(TripStats.compare(it, r)) })
-    val canOpen = !live && (extra.isNotEmpty() || hints.isNotEmpty())
+    val chips = TripVisual.chips(r)
+    val canOpen = extra.isNotEmpty() || hints.isNotEmpty() || chips.isNotEmpty()
+    val lvl = TripVisual.level(r.kmPerLiter, avg)
+    val col = if (lvl == Efficiency.Normal) c.accent else effColor(lvl)
+    val cost = TripCost.reais(r.liters, r.ethanolLiters, gasCents, ethCents)?.let { TripCost.text(it) }
     val modifier = if (canOpen) Modifier.focusRing().clickable(role = Role.Button) { open = !open } else Modifier
-    CardBox(highlight = live, modifier = modifier) {
-        BasicText(
-            listOfNotNull(label, TripText.whenText(r, now), if (live) TripText.elapsed(r, now) else null).joinToString(" · "),
-            style = JancarType.appTag.copy(color = if (live) c.accent else c.muted),
-        )
-        BasicText(TripText.main(r, gasCents, ethCents), style = JancarType.panelTitle.copy(color = c.fg, fontWeight = FontWeight.W500, fontSize = 20.sp))
-        BasicText(TripText.speeds(r), style = JancarType.body.copy(color = c.muted, fontSize = 15.sp))
-        if (details) {
+    CardBox(highlight = false, modifier = modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                BasicText(TripText.whenText(r, now).uppercase(), style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+                BasicText(
+                    listOfNotNull(String.format(ptBr, "%.1f km", r.km), TripText.duration(r.movingS), cost).joinToString("  ·  "),
+                    style = JancarType.panelTitle.copy(color = c.fg, fontWeight = FontWeight.W500, fontSize = 20.sp),
+                )
+                BasicText(TripText.speeds(r), style = JancarType.body.copy(color = c.muted, fontSize = 14.sp))
+            }
+            Column(Modifier.width(230.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    BasicText(kml(r.kmPerLiter), style = JancarType.clockLarge.copy(color = col, fontSize = 34.sp, lineHeight = 36.sp, fontWeight = FontWeight.W500, letterSpacing = 0.sp, fontFeatureSettings = "tnum"))
+                    Spacer(Modifier.width(4.dp))
+                    BasicText("km/L", style = JancarType.tileLabel.copy(color = c.muted, fontSize = 15.sp), modifier = Modifier.padding(bottom = 4.dp))
+                }
+                Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)).background(c.surfaceHover)) {
+                    Box(Modifier.fillMaxHeight().fillMaxWidth(TripVisual.barFraction(r.kmPerLiter, all)).clip(RoundedCornerShape(50)).background(col))
+                }
+            }
+            if (canOpen) BasicText("›", style = JancarType.panelTitle.copy(color = c.faint, fontSize = 26.sp), modifier = Modifier.graphicsLayer { rotationZ = if (open) 90f else 0f })
+        }
+        if (open) {
+            if (chips.isNotEmpty()) ChipRow(chips)
             extra.forEach { BasicText(it, style = JancarType.body.copy(color = c.muted, fontSize = 15.sp)) }
             if (hints.isNotEmpty()) BasicText(hints.joinToString(" · "), style = JancarType.body.copy(color = c.accent, fontSize = 15.sp))
-        } else if (canOpen) {
-            BasicText("toque para ver detalhes", style = JancarType.appTag.copy(color = c.faint))
+        } else if (hints.isNotEmpty()) {
+            BasicText(hints.first(), style = JancarType.appTag.copy(color = c.accent, fontSize = 13.sp))
         }
     }
 }
