@@ -21,7 +21,27 @@ object PhotoImporter {
     /** Graus a girar para a foto ficar em pé, pela etiqueta EXIF de orientação (3 = 180°, 6 = 90°, 8 = 270°; o resto = 0). */
     fun rotationDegrees(exifOrientation: Int): Int = when (exifOrientation) { 3 -> 180; 6 -> 90; 8 -> 270; else -> 0 }
 
-    /** Grava JPEG q85 em `filesDir/profile/photo-<id>.jpg`; `null` em qualquer falha (arquivo ruim, sem memória). */
+    /**
+     * Verdade se a foto tem fundo transparente de verdade: pelo menos 2% dos pixels da amostra com alfa < 250
+     * (cantos transparentes sem querer não contam).
+     */
+    fun hasTransparency(pixels: IntArray): Boolean {
+        if (pixels.isEmpty()) return false
+        val clear = pixels.count { (it ushr 24) < 250 }
+        return clear * 50 >= pixels.size
+    }
+
+    /** Amostra de até ~4096 pixels numa grade, para [hasTransparency]. */
+    private fun sample(b: Bitmap): IntArray {
+        if (!b.hasAlpha()) return IntArray(0)
+        val step = maxOf(1, Math.sqrt(b.width.toDouble() * b.height / 4096).toInt())
+        val out = ArrayList<Int>()
+        var y = 0
+        while (y < b.height) { var x = 0; while (x < b.width) { out += b.getPixel(x, y); x += step }; y += step }
+        return out.toIntArray()
+    }
+
+    /** Grava JPEG q85 (ou PNG, se a foto tem fundo transparente) em `filesDir/profile/photo-<id>.jpg`; `null` em qualquer falha (arquivo ruim, sem memória). */
     fun import(context: Context, uri: Uri, id: String): File? = runCatching {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
@@ -43,8 +63,11 @@ object PhotoImporter {
         val decoded = if (degrees == 0) raw else Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, Matrix().apply { postRotate(degrees.toFloat()) }, true)
         val scaled = if (decoded.width > tw || decoded.height > th) Bitmap.createScaledBitmap(decoded, tw, th, true) else decoded
         val dir = File(context.filesDir, "profile").apply { mkdirs() }
-        val out = File(dir, "photo-" + id.replace(Regex("[^A-Za-z0-9_-]"), "_") + ".jpg")
-        out.outputStream().use { scaled.compress(Bitmap.CompressFormat.JPEG, 85, it) }
+        val png = hasTransparency(sample(scaled))
+        val base = "photo-" + id.replace(Regex("[^A-Za-z0-9_-]"), "_")
+        File(dir, base + (if (png) ".jpg" else ".png")).delete() // troca de formato: não deixa a foto antiga
+        val out = File(dir, base + (if (png) ".png" else ".jpg"))
+        out.outputStream().use { if (png) scaled.compress(Bitmap.CompressFormat.PNG, 100, it) else scaled.compress(Bitmap.CompressFormat.JPEG, 85, it) }
         out
     }.getOrNull()
 

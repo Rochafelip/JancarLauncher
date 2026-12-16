@@ -1,6 +1,8 @@
 package com.rocha.jancarlauncher.profile
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PhotoImporterTest {
@@ -15,4 +17,10 @@ class PhotoImporterTest {
         val (w, h) = PhotoImporter.targetSize(100000, 10)
         assertEquals(1024, w); assertEquals(1, h)
     }
+
+    private fun px(n: Int, transparent: Int) = IntArray(n) { if (it < transparent) 0x00000000 else 0xFF112233.toInt() }
+    @Test fun hasTransparency_trueForCutout() = assertTrue(PhotoImporter.hasTransparency(px(1000, 500)))
+    @Test fun hasTransparency_falseForOpaque() = assertFalse(PhotoImporter.hasTransparency(px(1000, 0)))
+    @Test fun hasTransparency_ignoresTinyCorners() = assertFalse(PhotoImporter.hasTransparency(px(1000, 10)))
+    @Test fun hasTransparency_emptyIsFalse() = assertFalse(PhotoImporter.hasTransparency(IntArray(0)))
 }
