@@ -6,7 +6,10 @@ import androidx.activity.compose.setContent
 import com.rocha.jancarlauncher.obd.AdapterFinder
 import com.rocha.jancarlauncher.obd.Found
 import com.rocha.jancarlauncher.obd.ObdClient
+import com.rocha.jancarlauncher.obd.Limit
 import com.rocha.jancarlauncher.obd.ObdProblem
+import com.rocha.jancarlauncher.obd.PidCatalog
+import com.rocha.jancarlauncher.obd.SampleRing
 import com.rocha.jancarlauncher.ui.obd.ObdScreen
 import com.rocha.jancarlauncher.ui.obd.ObdTab
 import com.rocha.jancarlauncher.ui.obdclient.ObdConnectionBody
@@ -16,11 +19,13 @@ import com.rocha.jancarlauncher.ui.theme.JancarTheme
 /**
  * Só debug: tela OBD Cliente com estados falsos (sem Bluetooth).
  * `adb shell am start -f 0x10008000 -n com.rocha.jancarlauncher/.ObdClientPreviewActivity
- *  [--es state connected|connecting|notpaired|btoff|noperm] [--ez found true] [--ez light true]`
+ *  [--es state connected|connecting|notpaired|btoff|noperm] [--ez found true] [--ez light true]
+ *  [--ez mock true]` (mock: 30 sensores com valores, gráficos e um alerta, para ver a aba Sensores cheia)
  */
 class ObdClientPreviewActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val mock = intent.getBooleanExtra("mock", false)
         val state = intent.getStringExtra("state") ?: "connected"
         val light = intent.getBooleanExtra("light", false)
         val vlink = Found("V-LINK", "00:1D:A5:68:98:8B", true)
@@ -32,7 +37,7 @@ class ObdClientPreviewActivity : ComponentActivity() {
             "noperm" -> ObdClient.Live(ObdClient.Status.NoAdapter, problem = ObdProblem.NoPermission)
             else -> ObdClient.Live(
                 ObdClient.Status.Connected, "V-LINK", batteryV = 14.1f, speedKmh = 0f,
-                supported = setOf(0x0C, 0x0D, 0x10, 0x05),
+                supported = if (mock) MOCK_VALUES.keys + setOf(0x20, 0x40, 0x4F, 0x5B, 0x70) else setOf(0x0C, 0x0D, 0x10, 0x05),
             )
         }
         val bonded = if (state == "notpaired" || state == "btoff") listOf(phone) else listOf(vlink, phone)
@@ -65,7 +70,17 @@ class ObdClientPreviewActivity : ComponentActivity() {
                     },
                     sensorsTab = {
                         val connected = live.status == ObdClient.Status.Connected || live.status == ObdClient.Status.NoFuelData
-                        ObdSensorsBody(live, connected, emptyList(), emptyList(), emptyMap())
+                        if (mock) {
+                            val (known, other) = PidCatalog.split(live.supported)
+                            val rings = known.associate { p ->
+                                p.pid to SampleRing().also { r ->
+                                    val base = MOCK_VALUES.getValue(p.pid)
+                                    repeat(120) { i -> r.add(base * (1f + 0.12f * kotlin.math.sin(i / 9f + p.pid)) + (i % 7) * 0.01f) }
+                                }
+                            }
+                            // Temperatura da água com limite acima de 85 °C: este sensor aparece em alerta.
+                            ObdSensorsBody(live, connected, known, other, MOCK_VALUES, rings, mapOf(0x05 to Limit(null, 85f)))
+                        } else ObdSensorsBody(live, connected, emptyList(), emptyList(), emptyMap())
                     },
                     tripsTab = {}, faultsTab = {},
                 )
@@ -74,3 +89,11 @@ class ObdClientPreviewActivity : ComponentActivity() {
         }
     }
 }
+
+/** Valores falsos plausíveis de um carro flex 1.0 parado em marcha lenta quente (só debug). */
+private val MOCK_VALUES: Map<Int, Float> = mapOf(
+    0x04 to 24f, 0x05 to 88f, 0x06 to 2.3f, 0x07 to -1.6f, 0x0B to 36f, 0x0C to 850f, 0x0D to 0f, 0x0E to 14.5f,
+    0x0F to 31f, 0x10 to 3.2f, 0x11 to 15f, 0x14 to 0.45f, 0x15 to 0.74f, 0x1F to 1260f, 0x21 to 0f, 0x2F to 54f,
+    0x33 to 93f, 0x42 to 14.1f, 0x43 to 31f, 0x44 to 1.0f, 0x45 to 12f, 0x46 to 29f, 0x47 to 16f, 0x49 to 15f,
+    0x4A to 15f, 0x4C to 15f, 0x4D to 0f, 0x52 to 27f, 0x5C to 92f, 0x5E to 0.9f,
+)
