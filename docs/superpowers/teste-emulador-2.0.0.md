@@ -18,6 +18,6 @@ Observações (a decidir, não confirmadas como erro):
 
 Sem problema: Home, Boas-vindas, Ajustes (modo seguro do AA ligado numa instalação limpa), Painel sem dados, OBD (abas Conexão, Sensores, Viagens e Falhas vazias com textos claros).
 
-- [ ] 6. **Tela do carro (`Screen.Car`) mostra o Fox** com perfil de outro carro: título "FOX", foto recortada do Fox e painel de instrumentos do Fox (tanque 50 L, escala 0–8). Já era limitação conhecida; para um cliente é um erro visível, porque o botão do carro no Painel abre o carro de outra pessoa. Opções: esconder o botão quando o perfil não é o Fox, ou fazer uma tela genérica.
+- [x] 6. (corrigido na 2.1.0: tela do carro genérica) **Tela do carro (`Screen.Car`) mostra o Fox** com perfil de outro carro: título "FOX", foto recortada do Fox e painel de instrumentos do Fox (tanque 50 L, escala 0–8). Já era limitação conhecida; para um cliente é um erro visível, porque o botão do carro no Painel abre o carro de outra pessoa. Opções: esconder o botão quando o perfil não é o Fox, ou fazer uma tela genérica.
 - [ ] 7. Gaveta: o cabeçalho diz "0 apps instalados" mas a grade mostra 14 itens (VLC, NewPipe… e "NFSU2", "Jogos" de fato instalados no emulador). O número não bate com o que se vê.
 - [ ] 8. Gaveta e Ajustes trazem itens específicos da central da Jancar (Música BT, EQ, Veículo, Teclas do volante) para qualquer cliente; num carro/central diferente eles não abrem nada útil. Só observação.
