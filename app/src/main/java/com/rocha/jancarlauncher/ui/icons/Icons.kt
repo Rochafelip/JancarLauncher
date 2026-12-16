@@ -68,9 +68,11 @@ object JIcons {
         dot(14.5f, 7.2f, 1.5f)
         dot(17.2f, 11f, 1.5f)
     }
-    val Brightness = icon("Brightness", 1.7f) {
-        circle(12f, 12f, 4f)
-        line("M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7")
+    /** Brilho: dois controles deslizantes (diferente do meio-sol de claro/escuro). */
+    val Sliders = icon("Sliders", 1.7f) {
+        line("M3 8h18M3 16h18")
+        circle(9f, 8f, 2.6f)
+        circle(15f, 16f, 2.6f)
     }
     val Grid = icon("Grid") {
         for (cy in listOf(6f, 12f, 18f)) for (cx in listOf(6f, 12f, 18f)) dot(cx, cy, 1.6f)

@@ -86,7 +86,7 @@ private fun Panel(dark: Boolean, launchTests: List<Pair<String, () -> Unit>>, mo
             BasicText("Quinta-feira, 5 de novembro", style = JancarType.date.copy(color = c.muted))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 JIconButton(JIcons.ThemeToggle, "tema", {})
-                JIconButton(JIcons.Brightness, "brilho", {})
+                JIconButton(JIcons.Sliders, "brilho", {})
                 JIconButton(JIcons.Grid, "gaveta", {})
                 JIconButton(JIcons.Back, "voltar", {})
             }

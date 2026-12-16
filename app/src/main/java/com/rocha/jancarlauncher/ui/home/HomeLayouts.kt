@@ -167,7 +167,8 @@ fun HomeParts.StatusLine(showLabel: Boolean = true) {
  * [apagar tela]. 5 dp dentro do grupo e 13 dp entre grupos (a soma é a mesma de antes: 6 botões a 10 dp); o "Apagar tela" fica por último, isolado.
  */
 @Composable
-fun HomeParts.TopButtons(size: Dp = Dimens.TopButton, iconSize: Dp = Dimens.TopButtonIcon, vertical: Boolean = false) {
+fun HomeParts.TopButtons(requested: Dp = Dimens.TopButton, iconSize: Dp = Dimens.TopButtonIcon, vertical: Boolean = false) {
+    val size = TopButtonMetrics.clamp(requested.value).dp
     val groups: List<@Composable () -> Unit> = listOf(
         { JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", onOpenObd, size = size, iconSize = iconSize) },
         {
@@ -175,7 +176,7 @@ fun HomeParts.TopButtons(size: Dp = Dimens.TopButton, iconSize: Dp = Dimens.TopB
                 JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", onToggleTheme,
                 size = size, iconSize = iconSize, onLongClick = onOpenThemes,
             )
-            JIconButton(JIcons.Brightness, "Ajustar brilho", onToggleBrightness, size = size, iconSize = iconSize)
+            JIconButton(JIcons.Sliders, "Ajustar brilho", onToggleBrightness, size = size, iconSize = iconSize)
         },
         {
             JIconButton(JIcons.Grid, "Ver todos os apps", onOpenDrawer, size = size, iconSize = iconSize)
@@ -328,7 +329,7 @@ private fun LayoutDock(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSize()
         }
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             p.StatusLine(showLabel = false)
-            p.TopButtons(size = 56.dp, iconSize = 22.dp)
+            p.TopButtons(requested = 56.dp, iconSize = 22.dp)
         }
     }
     Bar(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = if (tight) 10.dp else 22.dp)) {
@@ -449,7 +450,7 @@ private fun LayoutTocando(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSiz
         Box(Modifier.weight(1f)) { p.Clock(timeSize = if (tight) 56 else 72) }
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             p.StatusLine(showLabel = false)
-            p.TopButtons(size = 56.dp, iconSize = 22.dp)
+            p.TopButtons(requested = 56.dp, iconSize = 22.dp)
         }
     }
     Row(Modifier.align(Alignment.CenterStart).fillMaxWidth().padding(horizontal = 48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
@@ -472,7 +473,7 @@ private fun BoxScope.LayoutCentral(p: HomeParts) {
     Column(Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", p.onOpenObd, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
         JIconButton(JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", p.onToggleTheme, size = 52.dp, iconSize = 20.dp, onLongClick = p.onOpenThemes, shape = CircleShape)
-        JIconButton(JIcons.Brightness, "Ajustar brilho", p.onToggleBrightness, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
+        JIconButton(JIcons.Sliders, "Ajustar brilho", p.onToggleBrightness, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
         Spacer(Modifier.height(14.dp))
         JIconButton(JIcons.Power, "Apagar tela", p.onScreenOff, size = 52.dp, iconSize = 20.dp, shape = CircleShape)
     }
@@ -504,7 +505,7 @@ private fun LayoutCarro(p: HomeParts) = BoxWithConstraints(Modifier.fillMaxSize(
             }
             Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 p.StatusLine(showLabel = false)
-                p.TopButtons(size = 56.dp, iconSize = 22.dp)
+                p.TopButtons(requested = 56.dp, iconSize = 22.dp)
                 CarSummaryCard(p.onOpenDash, Modifier.width(380.dp))
             }
         }
@@ -524,14 +525,14 @@ private fun BoxScope.LayoutGrade(p: HomeParts) {
         p.shortcuts.forEach { RoundIcon(it, size = 52.dp, iconSize = 20.dp) }
     }
     // Player no canto de cima à esquerda, embaixo dos atalhos (espaço livre sobre o para-brisa).
-    // Largura = o que sobra ao lado da coluna de blocos (380 dp + 32 de margem + 16 de folga), no máximo 420: com largura fixa o
+    // Largura = o que sobra ao lado da coluna de blocos (420 dp + 32 de margem + 16 de folga), no máximo 420: com largura fixa o
     // cartão encostava no bloco "Auto" no Grande e entrava nele no Extra (2026-12-06).
-    p.Player(card = true, modifier = Modifier.align(Alignment.TopStart).padding(start = 32.dp, top = 96.dp, end = 32.dp + 380.dp + 16.dp).widthIn(max = 420.dp).fillMaxWidth())
+    p.Player(card = true, modifier = Modifier.align(Alignment.TopStart).padding(start = 32.dp, top = 96.dp, end = 32.dp + 420.dp + 16.dp).widthIn(max = 420.dp).fillMaxWidth())
     Box(Modifier.align(Alignment.BottomStart).padding(start = 40.dp, bottom = 34.dp)) {
         p.Clock(timeSize = 96, dateExtra = p.wifi.takeIf { it.connected }?.ssid)
     }
-    Column(Modifier.align(Alignment.TopEnd).width(380.dp).padding(end = 32.dp, top = 28.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        p.TopButtons(size = 52.dp, iconSize = 20.dp)
+    Column(Modifier.align(Alignment.TopEnd).width(420.dp).padding(end = 32.dp, top = 28.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        p.TopButtons(requested = 56.dp, iconSize = 22.dp)
         p.apps.chunked(2).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) { row.forEach { CompactTile(it, Modifier.weight(1f), height = 150.dp, iconSize = 34.dp, topLeft = true) } }
         }
