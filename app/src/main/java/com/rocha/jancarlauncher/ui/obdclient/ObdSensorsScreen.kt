@@ -54,6 +54,16 @@ import com.rocha.jancarlauncher.obd.SensorAlertRule
 import com.rocha.jancarlauncher.obd.SensorLimits
 import com.rocha.jancarlauncher.ui.components.Sparkline
 import com.rocha.jancarlauncher.ui.components.focusRing
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.graphics.Color
+import com.rocha.jancarlauncher.obd.Mark
+import com.rocha.jancarlauncher.obd.SensorChecklist
+import com.rocha.jancarlauncher.obd.SensorDisplay
+import com.rocha.jancarlauncher.obd.SensorFilter
+import com.rocha.jancarlauncher.obd.SensorGroup
+import com.rocha.jancarlauncher.obd.SensorGroups
+import com.rocha.jancarlauncher.obd.SensorSummary
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -108,81 +118,217 @@ fun ObdSensorsBody(
     onLimit: (Int, Limit) -> Unit = { _, _ -> },
 ) {
     val c = JTheme.colors
-    val answering = known.count { values[it.pid] != null }
-    SensorsCard(live, connected)
-    BasicText(
-        when {
-            !connected -> "Adaptador desconectado. Conecte na aba Conexão."
-            known.isEmpty() -> "O carro não informou nenhum sensor com leitura numérica."
-            else -> "$answering respondendo de ${known.size} que o carro informa. Toque num sensor para definir alertas."
-        },
-        style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp),
-    )
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        known.chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach {
-                    SensorCell(it, values[it.pid], rings[it.pid], limits[it.pid], { l -> onLimit(it.pid, l) }, Modifier.weight(1f))
-                }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
-            }
+    val plan = remember(known) { SensorGroups.plan(known) }
+    val alerts = SensorSummary.alertPids(values, limits)
+    val available = remember(known) { known.map { SensorGroups.groupOf(it.pid) }.toSet() }
+    var rawFilter by remember { mutableStateOf<SensorFilter>(SensorFilter.All) }
+    val filter = rawFilter.valid(available, alerts.size)
+    var editing by rememberSaveable { mutableStateOf<Int?>(null) }
+
+    val line = SensorSummary.statusLine(connected, known.size, alerts.size)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        val parts = line.split(" · ")
+        parts.forEachIndexed { i, p ->
+            if (i > 0) BasicText("  ·  ", style = JancarType.body.copy(color = c.faint, fontSize = 16.sp))
+            val red = alerts.isNotEmpty() && p.endsWith("em alerta")
+            BasicText(p, style = JancarType.body.copy(color = if (red) AlertRed else c.fg, fontSize = 16.sp, fontWeight = if (red) FontWeight.W600 else FontWeight.W400))
         }
-        if (other.isNotEmpty()) {
-            BasicText(
-                "Também informados, sem leitura numérica aqui: " + other.joinToString(", ") { "%02X".format(it) },
-                style = JancarType.appTag.copy(color = c.faint, fontSize = 13.sp),
-                modifier = Modifier.padding(top = 6.dp),
-            )
+    }
+    ChecklistLine(live, connected)
+    if (!connected) {
+        BasicText("Conecte o adaptador na aba Conexão.", style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp))
+        return
+    }
+    if (known.isEmpty()) {
+        BasicText("O carro não informou nenhum sensor com leitura numérica.", style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp))
+        return
+    }
+
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val cols = SensorDisplay.columns(maxWidth.value)
+        val keyCols = SensorDisplay.keyColumns(maxWidth.value)
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            FilterRow(filter, alerts.size, SensorGroup.values().filter { it in available }) { rawFilter = it }
+            when (filter) {
+                SensorFilter.All -> {
+                    if (plan.keys.isNotEmpty()) {
+                        SensorGrid(plan.keys, keyCols, values, rings, limits, alerts, editing, { editing = if (editing == it) null else it }, onLimit, big = true)
+                    }
+                    val flagged = plan.groups.values.flatten().filter { it.pid in alerts }
+                    if (flagged.isNotEmpty()) {
+                        Section("Em alerta", AlertRed)
+                        SensorGrid(flagged, cols, values, rings, limits, alerts, editing, { editing = if (editing == it) null else it }, onLimit)
+                    }
+                    plan.groups.forEach { (g, items) ->
+                        val rest = items.filter { it.pid !in alerts }
+                        if (rest.isNotEmpty()) {
+                            Section(g.title)
+                            SensorGrid(rest, cols, values, rings, limits, alerts, editing, { editing = if (editing == it) null else it }, onLimit)
+                        }
+                    }
+                }
+                SensorFilter.Alerts -> SensorGrid(known.filter { it.pid in alerts }, cols, values, rings, limits, alerts, editing, { editing = if (editing == it) null else it }, onLimit)
+                is SensorFilter.Group -> SensorGrid(
+                    known.filter { SensorGroups.groupOf(it.pid) == filter.g }, cols, values, rings, limits, alerts, editing,
+                    { editing = if (editing == it) null else it }, onLimit,
+                )
+            }
+            if (other.isNotEmpty() && filter == SensorFilter.All) {
+                BasicText(
+                    "Também informados, sem leitura numérica aqui: " + other.joinToString(", ") { "%02X".format(it) },
+                    style = JancarType.appTag.copy(color = c.faint, fontSize = 13.sp),
+                    modifier = Modifier.padding(top = 6.dp),
+                )
+            }
         }
     }
 }
 
-private val AlertRed = androidx.compose.ui.graphics.Color(0xFFEF4444)
+private val AlertRed = Color(0xFFEF4444)
+private val OkGreen = Color(0xFF22C55E)
+
+/** Linha de selos do checklist "o que o app usa"; toque abre a lista completa. Abre sozinha se algo falta. */
+@Composable
+private fun ChecklistLine(live: ObdClient.Live, connected: Boolean) {
+    val c = JTheme.colors
+    val rows = remember(live.supported, connected, live.batteryV) { SensorChecklist.rows(live.supported, connected, live.batteryV) }
+    val auto = SensorSummary.checklistExpanded(rows.map { it.mark })
+    var open by rememberSaveable(auto) { mutableStateOf(auto) }
+    val shape = RoundedCornerShape(Dimens.RadiusButton)
+    Row(
+        Modifier.fillMaxWidth().clip(shape).background(c.surface).focusRing().clickable(role = Role.Button) { open = !open }
+            .horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BasicText("O que o app usa", style = JancarType.appTag.copy(color = c.faint, fontSize = 13.sp))
+        rows.forEach { r ->
+            val (sym, col) = when (r.mark) { Mark.Yes -> "✓" to OkGreen; Mark.No -> "✗" to AlertRed; Mark.Unknown -> "—" to c.faint }
+            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                BasicText(r.label, style = JancarType.body.copy(color = c.fg, fontSize = 14.sp), maxLines = 1)
+                BasicText(sym, style = JancarType.body.copy(color = col, fontSize = 14.sp))
+            }
+        }
+        BasicText(if (open) "ocultar" else "detalhes", style = JancarType.appTag.copy(color = c.accent, fontSize = 13.sp))
+    }
+    if (open) SensorsCard(live, connected)
+}
+
+@Composable
+private fun FilterRow(current: SensorFilter, alerts: Int, groups: List<SensorGroup>, onPick: (SensorFilter) -> Unit) {
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterPill("Todos", current == SensorFilter.All, null) { onPick(SensorFilter.All) }
+        if (alerts > 0) FilterPill("Alertas ($alerts)", current == SensorFilter.Alerts, AlertRed) { onPick(SensorFilter.Alerts) }
+        groups.forEach { g -> FilterPill(g.title, (current as? SensorFilter.Group)?.g == g, null) { onPick(SensorFilter.Group(g)) } }
+    }
+}
+
+@Composable
+private fun FilterPill(label: String, selected: Boolean, tint: Color?, onClick: () -> Unit) {
+    val c = JTheme.colors
+    val shape = RoundedCornerShape(Dimens.RadiusButton)
+    BasicText(
+        label,
+        style = JancarType.chip.copy(color = tint ?: if (selected) c.fg else c.muted, fontSize = 15.sp, fontWeight = if (selected) FontWeight.W600 else FontWeight.W500),
+        modifier = Modifier.heightIn(min = 44.dp).clip(shape)
+            .background(if (selected) c.surfaceHover else c.surface)
+            .then(if (selected) Modifier.border(1.5.dp, tint ?: c.accent, shape) else Modifier)
+            .focusRing().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp, vertical = 11.dp),
+    )
+}
+
+@Composable
+private fun Section(title: String, color: Color? = null) {
+    val c = JTheme.colors
+    BasicText(title.uppercase(), style = JancarType.appTag.copy(color = color ?: c.faint, fontSize = 13.sp), modifier = Modifier.padding(top = 4.dp))
+}
+
+/**
+ * Grade de [columns] colunas. A fileira da célula em edição vira: ela sozinha, em largura total, e as vizinhas numa
+ * fileira normal logo abaixo — as outras fileiras não mudam de altura.
+ */
+@Composable
+private fun SensorGrid(
+    items: List<PidInfo>, columns: Int, values: Map<Int, Float?>, rings: Map<Int, SampleRing>, limits: Map<Int, Limit>,
+    alerts: Set<Int>, editing: Int?, onToggle: (Int) -> Unit, onLimit: (Int, Limit) -> Unit, big: Boolean = false,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        items.chunked(columns).forEach { row ->
+            val edited = row.firstOrNull { it.pid == editing }
+            val groups = if (edited == null) listOf(row) else listOf(listOf(edited), row - edited)
+            groups.filter { it.isNotEmpty() }.forEach { g ->
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    g.forEach {
+                        SensorCell(
+                            it, values[it.pid], rings[it.pid], limits[it.pid], it.pid in alerts, it.pid == editing, big,
+                            { onToggle(it.pid) }, { l -> onLimit(it.pid, l) }, Modifier.weight(1f),
+                        )
+                    }
+                    if (edited == null) repeat(columns - g.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun SensorCell(
-    info: PidInfo, value: Float?, ring: SampleRing?, limit: Limit?, onLimit: (Limit) -> Unit, modifier: Modifier,
+    info: PidInfo, value: Float?, ring: SampleRing?, limit: Limit?, alert: Boolean, editing: Boolean, big: Boolean,
+    onToggle: () -> Unit, onLimit: (Limit) -> Unit, modifier: Modifier,
 ) {
     val c = JTheme.colors
-    var editing by rememberSaveable(info.pid) { mutableStateOf(false) }
-    val alert = SensorAlertRule.check(value, limit?.min, limit?.max)
     val shape = RoundedCornerShape(Dimens.RadiusButton)
+    val samples = ring?.values().orEmpty()
+    val graph = SensorDisplay.hasGraph(info.pid) && samples.size >= 2
+    val range = if (graph) SensorDisplay.range(samples, info.unit) else null
     Column(
         modifier.clip(shape).background(c.surface)
             .then(if (alert) Modifier.border(2.dp, AlertRed, shape) else Modifier)
-            .focusRing().clickable(role = Role.Button) { editing = !editing }
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .focusRing().clickable(role = Role.Button, onClick = onToggle)
+            .padding(horizontal = 16.dp, vertical = if (big) 10.dp else 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                BasicText(info.name, style = JancarType.body.copy(color = c.fg, fontSize = 17.sp), maxLines = 2)
-                BasicText("PID %02X".format(info.pid), style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+        if (big) {
+            BasicText(SensorDisplay.shortName(info), style = JancarType.body.copy(color = c.muted, fontSize = 15.sp), maxLines = 1)
+            Row(verticalAlignment = Alignment.Bottom) {
+                BasicText(
+                    info.format(value),
+                    style = JancarType.clockLarge.copy(
+                        color = if (alert) AlertRed else if (value == null) c.faint else c.fg, fontSize = 40.sp, lineHeight = 42.sp,
+                        fontWeight = FontWeight.W500, letterSpacing = 0.sp, fontFeatureSettings = "tnum",
+                    ),
+                )
+                if (info.unit.isNotEmpty()) {
+                    Spacer(Modifier.width(6.dp))
+                    BasicText(info.unit, style = JancarType.tileLabel.copy(color = c.muted), modifier = Modifier.padding(bottom = 5.dp))
+                }
+                if (range != null) {
+                    Spacer(Modifier.width(12.dp))
+                    Sparkline(samples, c.accent, Modifier.weight(1f).height(30.dp).padding(bottom = 4.dp), range)
+                }
             }
-            Spacer(Modifier.width(10.dp))
-            BasicText(
-                info.format(value),
-                style = JancarType.clockLarge.copy(
-                    color = if (alert) AlertRed else if (value == null) c.faint else c.fg, fontSize = 30.sp, lineHeight = 32.sp,
-                    fontWeight = FontWeight.W500, letterSpacing = 0.sp, fontFeatureSettings = "tnum",
-                ),
-            )
-            if (info.unit.isNotEmpty()) {
-                Spacer(Modifier.width(6.dp))
-                BasicText(info.unit, style = JancarType.tileLabel.copy(color = c.muted))
+        } else {
+            Row(Modifier.heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
+                BasicText(SensorDisplay.shortName(info), style = JancarType.body.copy(color = c.fg, fontSize = 16.sp), maxLines = 1, modifier = Modifier.weight(1f))
+                Spacer(Modifier.width(8.dp))
+                BasicText(
+                    info.format(value),
+                    style = JancarType.clockLarge.copy(
+                        color = if (alert) AlertRed else if (value == null) c.faint else c.fg, fontSize = 28.sp, lineHeight = 30.sp,
+                        fontWeight = FontWeight.W500, letterSpacing = 0.sp, fontFeatureSettings = "tnum",
+                    ),
+                )
+                if (info.unit.isNotEmpty()) {
+                    Spacer(Modifier.width(5.dp))
+                    BasicText(info.unit, style = JancarType.tileLabel.copy(color = c.muted, fontSize = 16.sp))
+                }
             }
         }
-        if (ring != null && ring.min != null) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Sparkline(ring.values(), c.accent, Modifier.weight(1f).height(22.dp))
-                Spacer(Modifier.width(10.dp))
-                BasicText(
-                    "mín ${info.format(ring.min)} · máx ${info.format(ring.max)}",
-                    style = JancarType.appTag.copy(color = c.muted, fontSize = 12.sp),
-                )
-            }
+        if (range != null && !big) Sparkline(samples, c.accent, Modifier.fillMaxWidth().height(20.dp), range)
+        if (!big && ring != null && SensorDisplay.showMinMax(ring.min, ring.max, info.unit) && graph) {
+            BasicText("mín ${info.format(ring.min)} · máx ${info.format(ring.max)}", style = JancarType.appTag.copy(color = c.muted, fontSize = 12.sp))
         }
         if (editing) {
+            BasicText("PID %02X · %s".format(info.pid, info.name), style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
             val step = if (info.unit == "V" || info.unit == "g/s") 0.5f else 1f
             val base = value ?: 0f
             LimitRow("Alerta abaixo de", limit?.min, step, base) { onLimit(Limit(it, limit?.max)) }

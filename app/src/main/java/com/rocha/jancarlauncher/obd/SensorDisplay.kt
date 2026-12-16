@@ -27,6 +27,9 @@ object SensorDisplay {
     /** 3 colunas a partir de 900 dp de largura útil, senão 2. */
     fun columns(widthDp: Float): Int = if (widthDp >= 900f) 3 else 2
 
+    /** Cartões dos principais são mais compactos: 3 por fileira a partir de 600 dp. */
+    fun keyColumns(widthDp: Float): Int = if (widthDp >= 600f) 3 else 2
+
     /** Menor largura do eixo do gráfico, para ruído pequeno não virar onda. */
     fun floor(unit: String): Float = when (unit) {
         "rpm" -> 50f

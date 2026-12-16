@@ -23,6 +23,10 @@ class SensorDisplayTest {
         assertEquals(2, SensorDisplay.columns(780f)); assertEquals(2, SensorDisplay.columns(0f))
     }
 
+    @Test fun keyColumns_threeAt600() {
+        assertEquals(3, SensorDisplay.keyColumns(600f)); assertEquals(2, SensorDisplay.keyColumns(599f))
+    }
+
     @Test fun range_flatSeries_hasFloorWidth() {
         val r = SensorDisplay.range(List(10) { 0f }, "km/h")!!
         assertEquals(1f, r.endInclusive - r.start, 0.0001f)
