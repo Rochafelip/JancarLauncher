@@ -10,6 +10,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.width
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -62,18 +66,18 @@ private val ACCENTS = listOf(0xFF5E9FE0, 0xFFE05E5E, 0xFFE0A15E, 0xFFD6C84A, 0xF
  * e ativá-lo; [onSkip] = "Configurar depois" (vale o visual de sempre).
  */
 @Composable
-fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
+fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit, startStep: SetupStep = SetupStep.Nome, startPhoto: File? = null) {
     val ctx = LocalContext.current
     val app = ctx.applicationContext as JancarApp
     val c = JTheme.colors
     val scope = rememberCoroutineScope()
-    val flow = remember { SetupFlow() }
+    val flow = remember { SetupFlow(startStep) }
     var step by remember { mutableStateOf(flow.step) }
     val id = remember { "car-" + System.currentTimeMillis() }
 
     var name by remember { mutableStateOf("") }
     var brand by remember { mutableStateOf<String?>(null) }
-    var photoFile by remember { mutableStateOf<File?>(null) }
+    var photoFile by remember { mutableStateOf<File?>(startPhoto) }
     var palette by remember { mutableStateOf<Palette?>(null) }
     var tank by remember { mutableStateOf(50f) }
     var disp by remember { mutableStateOf(1.0f) }
@@ -90,12 +94,25 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
     }
 
     fun go(ok: Boolean) { if (ok) step = flow.step }
+    fun open(i: Intent) {
+        // Sem essa tela no firmware: cai nos Ajustes gerais (mesmo caminho dos chips da Home).
+        runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure {
+            com.rocha.jancarlauncher.launch.SystemSettingsOpener(com.rocha.jancarlauncher.launch.ContextSettingsStarter(ctx)).open(com.rocha.jancarlauncher.launch.SettingsActions.MAIN)
+        }
+    }
+    var resumes by remember { mutableStateOf(0) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { resumes++ }
 
     Box(Modifier.fillMaxSize().background(c.bg)) {
         PhotoBackdrop(dim = 0.86f)
         OnPhotoSurfaces {
             Column(Modifier.fillMaxSize().padding(horizontal = 64.dp, vertical = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 BasicText("Configurar o seu carro · ${step.ordinal + 1} de ${SetupStep.values().size}", style = JancarType.h1.copy(color = c.fg, fontSize = 24.sp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SetupStep.values().forEach { st ->
+                        Box(Modifier.weight(1f).height(5.dp).clip(RoundedCornerShape(3.dp)).background(if (st.ordinal <= step.ordinal) c.accent else c.surfaceHover))
+                    }
+                }
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     when (step) {
                         SetupStep.Nome -> SettingsCard("Como se chama o seu carro?") {
@@ -104,6 +121,9 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
                                 value = name, onValueChange = { name = it.take(30) }, singleLine = true,
                                 textStyle = JancarType.body.copy(color = c.fg, fontSize = 22.sp), cursorBrush = SolidColor(c.accent),
                                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.surfaceHover).padding(16.dp),
+                                decorationBox = { inner ->
+                                    Box { if (name.isEmpty()) BasicText("Meu carro", style = JancarType.body.copy(color = c.faint, fontSize = 22.sp)); inner() }
+                                },
                             )
                             if (builtIns.isNotEmpty()) {
                                 BasicText("Ou comece por um modelo pronto:", style = JancarType.body.copy(color = c.muted))
@@ -117,14 +137,13 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
                         }
                         SetupStep.Foto -> SettingsCard("Foto do seu carro") {
                             BasicText("Ela vira o fundo da tela inicial. Uma foto de lado ou de 3/4, com o carro no meio, fica melhor.", style = JancarType.body.copy(color = c.muted))
+                            PhotoPickerSheet(id, onPicked = { f -> photoFile = f; palette = null; builtInPhoto = null }, label = if (photoFile != null) "Trocar a foto" else "Escolher a foto do carro")
                             val preview = remember(photoFile) { photoFile?.let { f -> BitmapFactory.decodeFile(f.path)?.asImageBitmap() } }
                             preview?.let { b ->
-                                Image(b, null, Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(12.dp)), contentScale = ContentScale.Crop)
+                                Image(b, null, Modifier.fillMaxWidth().height(130.dp).clip(RoundedCornerShape(12.dp)), contentScale = ContentScale.Crop)
                             }
-                            PhotoPickerSheet(id, onPicked = { f -> photoFile = f; palette = null; builtInPhoto = null })
                         }
                         SetupStep.Marcas -> SettingsCard("Marcar na foto") {
-                            BasicText("Para mostrar faróis, setas e portas abertas no lugar certo da foto, na tela do carro.", style = JancarType.body.copy(color = c.muted))
                             MarkerStep(photoFile, markerFlow)
                         }
                         SetupStep.Paleta -> SettingsCard("Cor de destaque") {
@@ -135,6 +154,13 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
                                 } } ?: PaletteExtractor.DEFAULT
                             }.also { palette = it }
                             BasicText(if (photoFile != null) "Tirada da sua foto. Toque em outra para trocar." else "Escolha a cor dos botões e destaques.", style = JancarType.body.copy(color = c.muted))
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                                BasicText("Prévia", style = JancarType.body.copy(color = c.muted))
+                                Box(Modifier.clip(RoundedCornerShape(12.dp)).background(Color(p.accent).copy(alpha = 0.22f)).padding(horizontal = 20.dp, vertical = 14.dp)) {
+                                    BasicText("Botão", style = JancarType.chip.copy(color = Color(p.accent)))
+                                }
+                                Box(Modifier.width(120.dp).height(8.dp).clip(RoundedCornerShape(4.dp)).background(Color(p.accent)))
+                            }
                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 (listOf(p.accent) + ACCENTS).distinct().forEach { a ->
                                     Box(
@@ -146,31 +172,45 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
                             }
                         }
                         SetupStep.Combustivel -> SettingsCard("Tanque, motor e dados") {
-                            Stepper("Tanque", "${tank.toInt()} L", { tank = (tank - 5f).coerceAtLeast(20f) }, { tank = (tank + 5f).coerceAtMost(120f) })
-                            Stepper("Motor", "${"%.1f".format(java.util.Locale.US, disp)} L", { disp = (disp - 0.1f).coerceAtLeast(0.6f) }, { disp = (disp + 0.1f).coerceAtMost(6f) })
-                            Stepper("Giro máx.", "${rpmMaxK * 1000}", { val n = ClusterScale.sanitized(rpmMaxK - 1, redFromK, speedMax); rpmMaxK = n.rpmMaxK; redFromK = n.redFromK }, { val n = ClusterScale.sanitized(rpmMaxK + 1, redFromK, speedMax); rpmMaxK = n.rpmMaxK; redFromK = n.redFromK })
-                            Stepper("Faixa vermelha", "${"%.1f".format(java.util.Locale.US, redFromK)} mil", { redFromK = ClusterScale.sanitized(rpmMaxK, redFromK - 0.5f, speedMax).redFromK }, { redFromK = ClusterScale.sanitized(rpmMaxK, redFromK + 0.5f, speedMax).redFromK })
-                            Stepper("Velocímetro", "$speedMax km/h", { speedMax = ClusterScale.sanitized(rpmMaxK, redFromK, speedMax - 20).speedMax }, { speedMax = ClusterScale.sanitized(rpmMaxK, redFromK, speedMax + 20).speedMax })
-                            SettingsButton(if (flex) "Flex (gasolina e etanol) · toque para mudar" else "Só gasolina · toque para mudar", onClick = { flex = !flex })
-                            SettingsButton(
-                                if (source == DataSource.CanRaisePq) "Dados do carro: CAN Raise (velocidade, portas, setas) · toque para mudar" else "Dados do carro: só pelo OBD · toque para mudar",
-                                onClick = { source = if (source == DataSource.CanRaisePq) DataSource.Obd else DataSource.CanRaisePq },
-                            )
+                            val tankMotor: @Composable () -> Unit = {
+                                Stepper("Tanque", "${tank.toInt()} L", { tank = (tank - 5f).coerceAtLeast(20f) }, { tank = (tank + 5f).coerceAtMost(120f) })
+                                Stepper("Motor", "${"%.1f".format(java.util.Locale.US, disp)} L", { disp = (disp - 0.1f).coerceAtLeast(0.6f) }, { disp = (disp + 0.1f).coerceAtMost(6f) })
+                                Stepper("Giro máx.", "${rpmMaxK * 1000}", { val n = ClusterScale.sanitized(rpmMaxK - 1, redFromK, speedMax); rpmMaxK = n.rpmMaxK; redFromK = n.redFromK }, { val n = ClusterScale.sanitized(rpmMaxK + 1, redFromK, speedMax); rpmMaxK = n.rpmMaxK; redFromK = n.redFromK })
+                            }
+                            val dials: @Composable () -> Unit = {
+                                Stepper("Faixa vermelha", "${"%.1f".format(java.util.Locale.US, redFromK)} mil", { redFromK = ClusterScale.sanitized(rpmMaxK, redFromK - 0.5f, speedMax).redFromK }, { redFromK = ClusterScale.sanitized(rpmMaxK, redFromK + 0.5f, speedMax).redFromK })
+                                Stepper("Velocímetro", "$speedMax km/h", { speedMax = ClusterScale.sanitized(rpmMaxK, redFromK, speedMax - 20).speedMax }, { speedMax = ClusterScale.sanitized(rpmMaxK, redFromK, speedMax + 20).speedMax })
+                            }
+                            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                                if (maxWidth >= 680.dp) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) { tankMotor() }
+                                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) { dials() }
+                                    }
+                                } else {
+                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { tankMotor(); dials() }
+                                }
+                            }
+                            BasicText("Toque nos botões para mudar:", style = JancarType.body.copy(color = c.muted))
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                SettingsButton(if (flex) "Flex · gasolina e etanol" else "Só gasolina", onClick = { flex = !flex }, modifier = Modifier.weight(1f))
+                                SettingsButton(
+                                    if (source == DataSource.CanRaisePq) "Dados: CAN Raise + OBD" else "Dados: só OBD",
+                                    onClick = { source = if (source == DataSource.CanRaisePq) DataSource.Obd else DataSource.CanRaisePq },
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
                         }
                         SetupStep.Adaptador -> SettingsCard("Adaptador OBD") {
                             BasicText("O adaptador ELM327 é pareado e escolhido em Ajustes › Carro › OBD › Conexão (a busca de adaptadores só roda com o carro parado). Pode fazer isso depois.", style = JancarType.body.copy(color = c.muted))
+                            SettingsButton("Abrir o Bluetooth do Android", onClick = { open(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) })
                         }
                         SetupStep.Permissoes -> SettingsCard("Permissões") {
-                            BasicText("Para a faixa sobre o Android Auto e a música na Home. Cada botão abre a tela do Android.", style = JancarType.body.copy(color = c.muted))
-                            fun open(i: Intent) {
-                                // Sem essa tela no firmware: cai nos Ajustes gerais (mesmo caminho dos chips da Home).
-                                runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure {
-                                    com.rocha.jancarlauncher.launch.SystemSettingsOpener(com.rocha.jancarlauncher.launch.ContextSettingsStarter(ctx)).open(com.rocha.jancarlauncher.launch.SettingsActions.MAIN)
-                                }
-                            }
-                            SettingsButton("Uso de apps (saber o app da frente)", onClick = { open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) })
-                            SettingsButton("Aparecer sobre outros apps", onClick = { open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${ctx.packageName}"))) })
-                            SettingsButton("Acesso às notificações (música do celular)", onClick = { open(Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")) })
+                            BasicText("Para a faixa sobre o Android Auto e a música na Home. Cada botão abre a tela do Android; ao voltar, o estado se atualiza.", style = JancarType.body.copy(color = c.muted))
+                            val granted = remember(resumes) { Permissions.read(ctx) }
+                            SettingsButton(Permissions.label("Uso de apps (saber o app da frente)", granted.usage), accent = granted.usage, onClick = { open(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) })
+                            SettingsButton(Permissions.label("Aparecer sobre outros apps", granted.overlay), accent = granted.overlay, onClick = { open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${ctx.packageName}"))) })
+                            SettingsButton(Permissions.label("Acesso às notificações (música do celular)", granted.notifications), accent = granted.notifications, onClick = { open(Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")) })
                         }
                     }
                 }
@@ -202,10 +242,30 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit) {
 @Composable
 private fun Stepper(label: String, value: String, onMinus: () -> Unit, onPlus: () -> Unit) {
     val c = JTheme.colors
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        BasicText(label, style = JancarType.body.copy(color = c.muted), modifier = Modifier.size(width = 130.dp, height = 24.dp))
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        BasicText(label, style = JancarType.body.copy(color = c.muted), modifier = Modifier.width(120.dp), maxLines = 1)
         SettingsButton("−", onClick = onMinus)
-        BasicText(value, style = JancarType.chip.copy(color = c.fg), modifier = Modifier.size(width = 90.dp, height = 24.dp))
+        Box(Modifier.width(96.dp), contentAlignment = Alignment.Center) { BasicText(value, style = JancarType.chip.copy(color = c.fg), maxLines = 1) }
         SettingsButton("+", onClick = onPlus)
+    }
+}
+
+/** Estado das três permissões que o assistente pede (lidas ao abrir o passo e ao voltar das Configurações). */
+internal data class Permissions(val usage: Boolean, val overlay: Boolean, val notifications: Boolean) {
+    companion object {
+        fun label(base: String, granted: Boolean) = if (granted) "$base · concedida" else "$base · pendente"
+
+        fun read(ctx: android.content.Context): Permissions {
+            val usage = runCatching {
+                val ops = ctx.getSystemService(android.content.Context.APP_OPS_SERVICE) as android.app.AppOpsManager
+                @Suppress("DEPRECATION")
+                ops.checkOpNoThrow(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), ctx.packageName) == android.app.AppOpsManager.MODE_ALLOWED
+            }.getOrDefault(false)
+            val overlay = runCatching { Settings.canDrawOverlays(ctx) }.getOrDefault(false)
+            val notifications = runCatching {
+                Settings.Secure.getString(ctx.contentResolver, "enabled_notification_listeners")?.contains(ctx.packageName) == true
+            }.getOrDefault(false)
+            return Permissions(usage, overlay, notifications)
+        }
     }
 }

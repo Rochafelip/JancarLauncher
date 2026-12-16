@@ -3,9 +3,9 @@ package com.rocha.jancarlauncher.ui.setup
 enum class SetupStep { Nome, Foto, Marcas, Paleta, Combustivel, Adaptador, Permissoes }
 
 /** Ordem dos passos do assistente. Só o nome é obrigatório; terminar só no último passo. */
-class SetupFlow {
+class SetupFlow(start: SetupStep = SetupStep.Nome) {
     private val steps = SetupStep.values()
-    private var i = 0
+    private var i = steps.indexOf(start)
 
     val step: SetupStep get() = steps[i]
     val canFinish: Boolean get() = i == steps.lastIndex

@@ -34,6 +34,12 @@ class SetupFlowTest {
         )
     }
 
+    @Test fun canStartAtAnyStep() {
+        val f = SetupFlow(SetupStep.Combustivel)
+        assertEquals(SetupStep.Combustivel, f.step)
+        assertTrue(f.next()); assertEquals(SetupStep.Adaptador, f.step)
+    }
+
     @Test fun backWalksBack() {
         val f = SetupFlow(); f.next(); f.next()
         assertTrue(f.back()); assertEquals(SetupStep.Foto, f.step)

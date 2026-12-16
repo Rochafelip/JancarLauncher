@@ -56,3 +56,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 16. 2.6.0: Painel sem cortes: marcha inteira no tamanho Grande, giro e ZERAR sem quebrar no Extra, linha de baixo com o carrinho das portas, bloco de consumo compacto com a faixa SHIFT/aviso. Conferir no carro, nos três tamanhos, andando e na troca de marcha.
 
 17. 2.7.0: Ajustes em duas colunas (Normal/Grande) e interruptores de verdade em "Retomar a música" e "Modo seguro do Android Auto". Conferir no carro e a navegação por D-pad entre as colunas.
+
+18. 2.8.0: assistente de configuração com barra de progresso, botão de foto no topo, prévia da cor, ajustes em duas colunas e estado das permissões. Conferir com um cliente novo (instalação limpa) e com a foto de um carro de verdade.

@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
@@ -28,6 +29,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.rocha.jancarlauncher.ui.car3d.CarPhoto
 import com.rocha.jancarlauncher.ui.settings.SettingsButton
 import com.rocha.jancarlauncher.ui.theme.JTheme
@@ -49,11 +51,12 @@ fun MarkerStep(photoFile: File?, flow: MarkerFlow) {
     var tick by remember { mutableStateOf(0) } // o fluxo é uma classe simples: o contador refaz a tela
     var box by remember { mutableStateOf(Size.Zero) }
     val current = flow.current.also { tick }
-    BasicText(
-        current?.prompt ?: "Pronto. Toque em Próximo.",
-        style = JancarType.chip.copy(color = c.fg),
-    )
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        BasicText(
+            current?.prompt ?: "Pronto. Toque em Próximo.",
+            style = JancarType.chip.copy(color = c.fg, fontSize = 20.sp),
+            modifier = Modifier.weight(1f),
+        )
         SettingsButton("Não aparece", onClick = { flow.skip(); tick++ })
         SettingsButton("Desfazer", onClick = { flow.undo(); tick++ })
     }
@@ -81,4 +84,4 @@ fun MarkerStep(photoFile: File?, flow: MarkerFlow) {
 }
 
 /** Altura da foto no passo: baixa o bastante para os botões e a foto caberem sem rolar (área útil ~534 dp). */
-private val PHOTO_H = 170.dp
+private val PHOTO_H = 160.dp

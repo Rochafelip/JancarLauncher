@@ -26,7 +26,7 @@ import java.io.File
  * imagens copiadas para `Android/data/<app>/files/fotos`. [onPicked] recebe o JPEG já reduzido ([PhotoImporter.import]).
  */
 @Composable
-fun PhotoPickerSheet(profileId: String, onPicked: (File) -> Unit, modifier: Modifier = Modifier) {
+fun PhotoPickerSheet(profileId: String, onPicked: (File) -> Unit, modifier: Modifier = Modifier, label: String = "Escolher a foto do carro") {
     val ctx = LocalContext.current
     val c = JTheme.colors
     var local by remember { mutableStateOf<List<File>>(emptyList()) }
@@ -38,7 +38,7 @@ fun PhotoPickerSheet(profileId: String, onPicked: (File) -> Unit, modifier: Modi
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri -> if (uri != null) take(uri) }
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        SettingsButton("Escolher a foto do carro", accent = true, onClick = {
+        SettingsButton(label, accent = true, onClick = {
             msg = null
             try { picker.launch("image/*") } catch (_: ActivityNotFoundException) {
                 local = PhotoImporter.listLocal(ctx)

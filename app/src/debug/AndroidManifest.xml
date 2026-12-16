@@ -36,6 +36,11 @@
             android:exported="true"
             android:taskAffinity="com.rocha.jancarlauncher.obdclientpreview"
             android:screenOrientation="landscape" />
+        <activity
+            android:name=".SetupPreviewActivity"
+            android:exported="true"
+            android:taskAffinity="com.rocha.jancarlauncher.setuppreview"
+            android:screenOrientation="landscape" />
         <!-- Prévia dos Ajustes (só debug, ver SettingsPreviewActivity). -->
         <activity
             android:name=".SettingsPreviewActivity"
