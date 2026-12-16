@@ -23,4 +23,6 @@ data class CarProfile(
     val source: DataSource,
     val hasPaintMask: Boolean,
     val version: Int = 1,
+    /** Escala dos relógios da tela do carro; o padrão é a do Fox. */
+    val cluster: com.rocha.jancarlauncher.ui.car3d.ClusterScale = com.rocha.jancarlauncher.ui.car3d.ClusterScale.FOX,
 )

@@ -1,5 +1,6 @@
 package com.rocha.jancarlauncher.profile
 
+import com.rocha.jancarlauncher.ui.car3d.ClusterScale
 import org.json.JSONObject
 import java.io.File
 
@@ -42,6 +43,7 @@ class ProfileStore(private val dir: File) {
         p.palette?.let { put("palette", JSONObject().put("p", it.primary).put("b", it.background).put("a", it.accent)) }
         p.tankLiters?.let { put("tank", it.toDouble()) }; p.displacementL?.let { put("disp", it.toDouble()) }
         put("flex", p.flex); put("source", p.source.name); put("mask", p.hasPaintMask)
+        put("cluster", JSONObject().put("r", p.cluster.rpmMaxK).put("f", p.cluster.redFromK.toDouble()).put("s", p.cluster.speedMax))
     }
 
     private fun fromJson(o: JSONObject) = CarProfile(
@@ -56,6 +58,9 @@ class ProfileStore(private val dir: File) {
         source = DataSource.valueOf(o.getString("source")),
         hasPaintMask = o.optBoolean("mask", false),
         version = o.optInt("version", 1),
+        cluster = runCatching {
+            o.optJSONObject("cluster")?.let { ClusterScale.sanitized(it.getInt("r"), it.getDouble("f").toFloat(), it.getInt("s")) }
+        }.getOrNull() ?: ClusterScale.FOX,
     )
 
     private companion object { const val KNOWN_VERSION = 1 }

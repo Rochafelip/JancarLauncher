@@ -22,6 +22,18 @@ class ProfileStoreTest {
         assertEquals(full, s.load("fox"))
     }
 
+    @Test fun roundTrip_keepsCluster() {
+        val p = full.copy(cluster = com.rocha.jancarlauncher.ui.car3d.ClusterScale(9, 7f, 240))
+        val s = store(); s.save(p)
+        assertEquals(p, s.load("fox"))
+    }
+
+    @Test fun oldFile_withoutCluster_isFox() {
+        val s = store()
+        val p = s.parse("""{"id":"old","name":"Velho","source":"Obd","version":1}""")!!
+        assertEquals(com.rocha.jancarlauncher.ui.car3d.ClusterScale.FOX, p.cluster)
+    }
+
     @Test fun roundTrip_minimal() {
         val p = CarProfile("a", "A", null, null, null, null, null, null, null, false, DataSource.Obd, false)
         val s = store(); s.save(p)
