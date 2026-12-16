@@ -126,6 +126,7 @@ fun ObdRoute(onBack: () -> Unit) {
     val currentTrip by app.obd.currentTrip.collectAsState()
     val gasCents by app.settings.gasPriceCents.collectAsState(initial = null)
     val ethCents by app.settings.ethanolPriceCents.collectAsState(initial = null)
+    val goalCents by app.settings.monthlyGoalCents.collectAsState(initial = null)
     var trips by remember { mutableStateOf(emptyList<com.rocha.jancarlauncher.obd.TripRecord>()) }
     // Recarrega a lista quando a viagem atual some (acabou de ser fechada e gravada).
     LaunchedEffect(currentTrip == null) { trips = withContext(Dispatchers.IO) { app.tripStore.list() } }
@@ -134,7 +135,7 @@ fun ObdRoute(onBack: () -> Unit) {
         onBack = onBack,
         connectionTab = { com.rocha.jancarlauncher.ui.obdclient.ObdConnectionTab() },
         sensorsTab = { com.rocha.jancarlauncher.ui.obdclient.ObdSensorsTab() },
-        tripsTab = { TripsTab(currentTrip, trips, gasCents, ethCents) },
+        tripsTab = { TripsTab(currentTrip, trips, gasCents, ethCents, goalCents) { scope.launch { app.settings.setMonthlyGoalCents(it) } } },
         faultsTab = {
             FaultsTab(
                 canScan = ScanGate.allowed(live.speedKmh),

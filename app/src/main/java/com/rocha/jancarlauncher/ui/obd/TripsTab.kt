@@ -33,6 +33,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import com.rocha.jancarlauncher.obd.Efficiency
+import com.rocha.jancarlauncher.obd.BudgetLevel
+import com.rocha.jancarlauncher.obd.TripBudget
+import com.rocha.jancarlauncher.obd.TripTips
 import com.rocha.jancarlauncher.obd.TripCost
 import com.rocha.jancarlauncher.obd.TripVisual
 import com.rocha.jancarlauncher.obd.TripCsv
@@ -68,7 +71,10 @@ private fun kml(v: Double?): String = v?.let { String.format(ptBr, "%.1f", it.co
  * Toque num cartão antigo abre os detalhes.
  */
 @Composable
-fun TripsTab(current: TripRecord?, trips: List<TripRecord>, gasCents: Int?, ethCents: Int?) {
+fun TripsTab(
+    current: TripRecord?, trips: List<TripRecord>, gasCents: Int?, ethCents: Int?,
+    goalCents: Int? = null, onGoal: (Int) -> Unit = {},
+) {
     val c = JTheme.colors
     // O "há N min" da viagem atual anda sozinho, mesmo sem dado novo do OBD.
     val now by produceState(System.currentTimeMillis()) {
@@ -84,7 +90,9 @@ fun TripsTab(current: TripRecord?, trips: List<TripRecord>, gasCents: Int?, ethC
     }
     val avg = TripSummary.of(all, TripPeriod.Tudo, now).kmPerLiter
     SummaryCard(all, avg, gasCents, ethCents, now)
+    BudgetCard(all, gasCents, ethCents, goalCents, onGoal, now)
     current?.let { LiveCard(it, all, avg, gasCents, ethCents, now) }
+    TipsCard(TripTips.tips(all, TripBudget.spent(all, now, gasCents, ethCents)))
     if (trips.isNotEmpty()) {
         BasicText("ANTERIORES", style = JancarType.caption.copy(color = c.muted), modifier = Modifier.padding(top = 4.dp))
         trips.forEachIndexed { i, t ->
@@ -310,6 +318,86 @@ private fun TripCard(
             if (hints.isNotEmpty()) BasicText(hints.joinToString(" · "), style = JancarType.body.copy(color = c.accent, fontSize = 15.sp))
         } else if (hints.isNotEmpty()) {
             BasicText(hints.first(), style = JancarType.appTag.copy(color = c.accent, fontSize = 13.sp))
+        }
+    }
+}
+
+private fun reaisWhole(v: Double) = "R$ " + String.format(ptBr, "%,.0f", v)
+
+@Composable
+private fun PillBtn(label: String, onClick: () -> Unit) {
+    val c = JTheme.colors
+    Box(
+        Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(Dimens.RadiusButton)).background(c.surfaceHover)
+            .focusRing().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center,
+    ) { BasicText(label, style = JancarType.chip.copy(color = c.fg)) }
+}
+
+/** Meta de gasto do mês: gasto, projeção e custo por km; toque no cartão abre os botões −/+ da meta. */
+@Composable
+private fun BudgetCard(all: List<TripRecord>, gasCents: Int?, ethCents: Int?, goalCents: Int?, onGoal: (Int) -> Unit, now: Long) {
+    val c = JTheme.colors
+    var editing by rememberSaveable { mutableStateOf(false) }
+    val st = TripBudget.status(all, now, gasCents, ethCents, goalCents)
+    val col = when (st?.level) { BudgetLevel.Over -> Bad; BudgetLevel.Warn -> Warn; BudgetLevel.Ok -> Good; else -> c.accent }
+    CardBox(highlight = false, modifier = if (st != null) Modifier.focusRing().clickable(role = Role.Button) { editing = !editing } else Modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            BasicText("META DO MÊS", style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+            Spacer(Modifier.weight(1f))
+            if (st != null) BasicText(if (st.daysLeft == 1) "resta 1 dia" else "restam ${st.daysLeft} dias", style = JancarType.appTag.copy(color = c.muted, fontSize = 13.sp))
+        }
+        if (st == null) {
+            BasicText("Defina o preço do litro no Painel para acompanhar o gasto do mês.", style = JancarType.body.copy(color = c.muted, fontSize = 15.sp))
+            return@CardBox
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(22.dp), verticalAlignment = Alignment.Bottom) {
+            Stat("GASTO NO MÊS", reaisWhole(st.spent), color = col, size = 30)
+            if (st.goal != null) Stat("META", reaisWhole(st.goal), size = 30)
+            if (st.goal != null) Stat("PROJEÇÃO", reaisWhole(st.projected), color = col, size = 30)
+            st.costPerKm?.let { Stat("CUSTO POR KM", "R$ " + String.format(ptBr, "%.2f", it), size = 30) }
+        }
+        if (st.goal != null) {
+            Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(c.surfaceHover)) {
+                Box(Modifier.fillMaxHeight().fillMaxWidth((st.spent / st.goal).toFloat().coerceIn(0.02f, 1f)).clip(RoundedCornerShape(50)).background(col))
+            }
+            BasicText(
+                when (st.level) {
+                    BudgetLevel.Over -> "Meta estourada em ${reaisWhole(st.spent - st.goal)}."
+                    BudgetLevel.Warn -> "No ritmo atual o mês fecha ${reaisWhole(st.projected - st.goal)} acima da meta."
+                    else -> "No ritmo atual o mês fecha dentro da meta."
+                },
+                style = JancarType.body.copy(color = col, fontSize = 15.sp),
+            )
+        } else {
+            BasicText("Toque para definir uma meta de gasto do mês.", style = JancarType.body.copy(color = c.muted, fontSize = 15.sp))
+        }
+        if (editing) {
+            Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                val cur = goalCents ?: 0
+                PillBtn("−50") { onGoal(TripBudget.step(cur, -5000)) }
+                PillBtn("−10") { onGoal(TripBudget.step(cur, -1000)) }
+                BasicText(if (cur > 0) reaisWhole(cur / 100.0) else "sem meta", style = JancarType.panelTitle.copy(color = c.fg, fontSize = 20.sp), modifier = Modifier.padding(horizontal = 10.dp))
+                PillBtn("+10") { onGoal(TripBudget.step(cur.coerceAtLeast(0), 1000)) }
+                PillBtn("+50") { onGoal(TripBudget.step(cur.coerceAtLeast(0), 5000)) }
+                if (cur > 0) PillBtn("desligar") { onGoal(0) }
+            }
+        }
+    }
+}
+
+/** Dicas tiradas das viagens do próprio dono. Some se não há nenhuma. */
+@Composable
+private fun TipsCard(tips: List<String>) {
+    val c = JTheme.colors
+    if (tips.isEmpty()) return
+    CardBox(highlight = false) {
+        BasicText("COMO ECONOMIZAR", style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+        tips.forEach {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                BasicText("•", style = JancarType.body.copy(color = c.accent, fontSize = 16.sp))
+                BasicText(it, style = JancarType.body.copy(color = c.fg, fontSize = 16.sp))
+            }
         }
     }
 }

@@ -107,8 +107,12 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     private val profileMigratedKey = booleanPreferencesKey("profile_migrated")
     private val setupSkippedKey = booleanPreferencesKey("setup_skipped")
     private val sensorLimitsKey = stringPreferencesKey("sensor_limits")
+    private val monthlyGoalKey = intPreferencesKey("monthly_goal_cents")
 
     /** Limites de alerta por sensor, texto de [com.rocha.jancarlauncher.obd.SensorLimits]. */
+    /** Meta de gasto do mês em centavos; null = sem meta. */
+    val monthlyGoalCents: Flow<Int?> = ds.data.map { it[monthlyGoalKey] }
+    suspend fun setMonthlyGoalCents(cents: Int) { ds.edit { if (cents > 0) it[monthlyGoalKey] = cents else it.remove(monthlyGoalKey) } }
     val sensorLimits: Flow<String> = ds.data.map { it[sensorLimitsKey] ?: "" }
     suspend fun setSensorLimits(s: String) { ds.edit { it[sensorLimitsKey] = s } }
 

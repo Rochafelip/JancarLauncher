@@ -127,6 +127,7 @@ private object MockTrips {
             trip(150 * H, 28, 12.0, 11.0, 84f, 6),
             trip(220 * H, 47, 31.6, 13.1, 99f, 5),
         )
-        TripsTab(live, old, 589, 419)
+        val goal = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Int?>(30000) }
+        TripsTab(live, old, 589, 419, goal.value) { goal.value = it.takeIf { g -> g > 0 } }
     }
 }
