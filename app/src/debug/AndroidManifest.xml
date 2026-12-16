@@ -67,5 +67,11 @@
             android:noHistory="true"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- Prévia da Gaveta com apps de mentira: só no build debug (ver DrawerPreviewActivity). -->
+        <activity
+            android:name=".DrawerPreviewActivity"
+            android:exported="true"
+            android:taskAffinity="com.rocha.jancarlauncher.drawerpreview"
+            android:screenOrientation="landscape" />
     </application>
 </manifest>

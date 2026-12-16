@@ -220,7 +220,7 @@ fun AppTile(
     Pressable(
         onClick = onClick,
         shape = RoundedCornerShape(Dimens.RadiusAppTile),
-        modifier = modifier.alpha(if (enabled) 1f else 0.4f),
+        modifier = modifier.alpha(if (enabled) 1f else 0.65f),
         description = name,
     ) { _, _ ->
         Column(

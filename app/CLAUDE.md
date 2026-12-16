@@ -288,6 +288,10 @@ Spec `docs/superpowers/specs/2026-12-16-assistente-visual-design.md` (capturas a
 
 Spec `docs/superpowers/specs/2026-12-16-cinco-telas-design.md` (capturas em `-img/`, matriz em `home-matriz/`). `TopButtonMetrics` (`ui/home`) garante botões do topo de **no mínimo 56 dp** (`TopButtons(requested = …)` aplica o `clamp`; antes o Grade usava 52 e o último botão saía espremido); o tema **Grade** ganhou coluna de 420 dp (a fileira de 6 botões mede 385 dp e o recuo de 32 dp entra na largura). O **brilho** usa `JIcons.Sliders` (controles deslizantes) para não parecer o meio-sol do claro/escuro (`JIcons.Brightness` saiu). Tema **Central**: botões laterais de 56 dp e barra do player de 560 dp. Tema **Carro**: relógio de 64 sp abaixo de 500 dp de altura (Grande), 12 dp garantidos sob o player e, no Extra, a **barra** de 64 dp no lugar do cartão empilhado (senão os blocos eram espremidos). Prévia: `HomePreviewActivity --ez photo true` mostra a foto do Fox como fundo (perfil Fox falso, só em debug). **Não conferido**: a central real.
 
+## Gaveta legível (2026-12-16, 2.10.0)
+
+`ui/drawer/DrawerTag` (testado) dá a etiqueta de cada bloco em letra normal ("Não instalado", "App", "Sistema"; antes caixa-alta virava "NÃO INST…"). Na Grade o texto tem `weight(1f)`, nome em até 2 linhas e ausentes a 70%; no estilo Atual os ausentes subiram de 40% para 65% (`AppTile`). Prévia: `DrawerPreviewActivity [--es apps none|some|all] [--es size …] [--ez light true]`, com apps de mentira; o estilo vem de `ThemeSetActivity --es style drawer=Grade|Atual`. **Não conferido**: a central real e a navegação por D-pad.
+
 ## Falhas e Conexão com mais clareza (2026-12-15, 2.4.0)
 
 Spec `docs/superpowers/specs/2026-12-15-obd-falhas-conexao-design.md` (análise com dados falsos e capturas antes/depois). Prévias: `ObdClientPreviewActivity --es tab Falhas --ez mock true [--es faults some|none]` e `--es tab Conexao [--es state connected|connecting|notpaired|btoff|noperm] [--ez found true]`.

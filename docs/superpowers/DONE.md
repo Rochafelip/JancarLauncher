@@ -60,3 +60,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 18. 2.8.0: assistente de configuração com barra de progresso, botão de foto no topo, prévia da cor, ajustes em duas colunas e estado das permissões. Conferir com um cliente novo (instalação limpa) e com a foto de um carro de verdade.
 
 19. 2.9.0: Home: botões do topo todos do mesmo tamanho (mínimo 56 dp) nos 6 temas, brilho com ícone de controles deslizantes, player do tema Central sem cortar o título, folga entre player e chips no tema Carro. Conferir na central, nos três tamanhos e no claro, principalmente o tema Grade (coluna da direita mais larga) e o Carro no Extra (agora com a barra no lugar do cartão).
+
+20. 2.10.0: Gaveta com rótulos sem corte ("Não instalado", nome em até 2 linhas) e apps ausentes mais legíveis (70% de opacidade na Grade, 65% no estilo Atual). Conferir na central com os apps reais instalados, nos três tamanhos e no claro.

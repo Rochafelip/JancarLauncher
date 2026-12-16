@@ -63,11 +63,7 @@ private fun DrawerIcon.vector(): ImageVector = when (this) {
 /** Um app da gaveta pronto para desenhar: ícone, nome, etiqueta e se está instalado. */
 private class DrawerItem(val entry: DrawerEntry, val enabled: Boolean, val onClick: () -> Unit) {
     val icon get() = entry.icon.vector()
-    val tag get() = when {
-        !enabled -> "NÃO INSTALADO"
-        entry.tag == Kind.App -> "APP"
-        else -> "SISTEMA"
-    }
+    val tag get() = DrawerTag.of(enabled, entry.tag)
 }
 
 @Composable
@@ -146,7 +142,7 @@ private fun DrawerAtual(items: List<DrawerItem>, installed: Int, onBack: () -> U
     }
 }
 
-/** Grade grande: 4×3 blocos na tela toda; app não instalado diz "NÃO INSTALADO". */
+/** Grade grande: 4×3 blocos na tela toda; app não instalado diz "Não instalado". */
 @Composable
 private fun DrawerGrade(items: List<DrawerItem>, installed: Int, onBack: () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val c = JTheme.colors
@@ -157,14 +153,14 @@ private fun DrawerGrade(items: List<DrawerItem>, installed: Int, onBack: () -> U
         items.chunked(4).forEach { row ->
             Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 row.forEach { item ->
-                    Pressable(onClick = item.onClick, shape = RoundedCornerShape(18.dp), modifier = Modifier.weight(1f).fillMaxHeight().alpha(if (item.enabled) 1f else 0.5f), description = item.entry.name) { _, _ ->
+                    Pressable(onClick = item.onClick, shape = RoundedCornerShape(18.dp), modifier = Modifier.weight(1f).fillMaxHeight().alpha(if (item.enabled) 1f else 0.7f), description = item.entry.name) { _, _ ->
                         Row(Modifier.fillMaxSize().padding(horizontal = if (tightW) 10.dp else 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (tightW) 10.dp else 16.dp)) {
                             Box(Modifier.size(if (tightW) 40.dp else 56.dp).background(c.surfaceHover, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
                                 JIcon(item.icon, c.icon, if (tightW) 22.dp else 28.dp)
                             }
-                            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                BasicText(item.entry.name, style = JancarType.tileLabel.copy(color = c.fg, fontSize = 19.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                BasicText(item.tag, style = JancarType.appTag.copy(color = c.muted, letterSpacing = 0.5.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                BasicText(item.entry.name, style = JancarType.tileLabel.copy(color = c.fg, fontSize = 19.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                BasicText(item.tag, style = JancarType.appTag.copy(color = c.muted, letterSpacing = 0.2.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
