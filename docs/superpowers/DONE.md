@@ -70,3 +70,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 23. 2.13.0: painel sobre o Android Auto com botões ⏮⏯⏭ de 48 dp nos três estilos (a Barra tinha 44 e o Compacto 40; o cartão do Compacto ficou mais largo, 180 dp). Conferir no carro com o AA aberto: tocar os botões sem mover o cartão e arrastar o cartão sem acionar botão.
 
 24. 2.13.1: assistente com o teclado na tela: a activity redimensiona (`adjustResize`), o campo do nome rola para ficar à vista e o ✓ do teclado fecha o teclado; "Configurar depois" e "Próximo" ficam visíveis. Conferido só no emulador; conferir na central se ela tiver teclado.
+
+25. 2.14.0: tela do Carro genérica com foto em pé: a foto inteira num cartão (altura da caixa) e, ao lado, uma lista de cápsulas âmbar com as portas abertas, sem balões por cima dela. Conferir com uma foto real de cliente em retrato.

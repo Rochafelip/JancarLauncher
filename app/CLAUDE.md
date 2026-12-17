@@ -294,7 +294,7 @@ Spec `docs/superpowers/specs/2026-12-16-cinco-telas-design.md` (capturas em `-im
 
 ## Tela do Carro genérica conferida (2026-12-16, 2.11.0)
 
-A prévia `CarPreviewActivity` agora abre a tela **genérica** com perfil falso (nada é gravado em `ProfileStore`; as fotos de teste vão para `filesDir/profile/preview-*`): `--es profile generic --es photo png|jpg|portrait|none [--ez marks true] [--es scale diesel|sport] [--es size Normal|Grande|Extra]`. Conferido: foto recortada (solta) e comum (cartão arredondado), escala de relógio de diesel (5 mil rpm, 240 km/h) e esportivo (9 mil, 280), balões das portas e farol/seta nos pontos marcados. A tela se ajusta sozinha à área (`fit`), então o tamanho da interface quase não a muda. O aviso de "sem foto" agora é centralizado e mais claro. **Limite conhecido**: foto em retrato vira uma coluna estreita (~120 dp) com os balões por cima. **Não conferido**: foto real de cliente e a central.
+A prévia `CarPreviewActivity` agora abre a tela **genérica** com perfil falso (nada é gravado em `ProfileStore`; as fotos de teste vão para `filesDir/profile/preview-*`): `--es profile generic --es photo png|jpg|portrait|none [--ez marks true] [--es scale diesel|sport] [--es size Normal|Grande|Extra]`. Conferido: foto recortada (solta) e comum (cartão arredondado), escala de relógio de diesel (5 mil rpm, 240 km/h) e esportivo (9 mil, 280), balões das portas e farol/seta nos pontos marcados. A tela se ajusta sozinha à área (`fit`), então o tamanho da interface quase não a muda. O aviso de "sem foto" agora é centralizado e mais claro. **Foto em retrato (2.14.0)**: ver "Foto em pé" abaixo. **Não conferido**: foto real de cliente e a central.
 
 ## Telas pequenas conferidas (2026-12-16, 2.12.0)
 
@@ -303,6 +303,10 @@ Prévia de debug única: `ScreensPreviewActivity --es screen brilho|limite|preco
 ## Painel sobre o AA com botões de 48 dp (2026-12-16, 2.13.0)
 
 Conferidos no emulador (`OverlayPreviewActivity` com a Calculadora por trás: `--es pkg com.android.calculator2`, abrir o app com `monkey -p com.android.calculator2 -c android.intent.category.LAUNCHER 1`; precisa de `appops set … SYSTEM_ALERT_WINDOW allow` e `GET_USAGE_STATS allow`): os 3 estilos em normal, perto da troca e SHIFT, com e sem player, título longo. Única mudança: botões do player de 48 dp em todos (`barBtn` 44→48 e `compBtn` 40→48) e cartão Compacto de 150 para 180 dp para a fileira caber. **Não conferido**: o Android Auto de verdade e o toque no carro.
+
+## Foto em pé na tela do Carro (2026-12-16, 2.14.0)
+
+`PhotoFrame.isPortrait(largura, altura)` (largura < 90% da altura) com foto comum (cartão) muda a tela do Carro genérica: a foto inteira num cartão na altura da caixa (372×210 dp, ~157 dp de largura) e, à direita, uma lista de cápsulas âmbar com o nome de cada porta aberta (`OpenDoorsList`); os balões por cima da foto saem (`CarPhotoView(showTags = false)`). Farol e setas continuam acendendo na foto. Capturas em `docs/superpowers/specs/2026-12-16-cinco-telas-img/carro-retrato/`. **Não conferido**: foto real em retrato de cliente (a de teste é uma foto de paisagem girada) e a central.
 
 ## Assistente com o teclado na tela (2026-12-16, 2.13.1)
 

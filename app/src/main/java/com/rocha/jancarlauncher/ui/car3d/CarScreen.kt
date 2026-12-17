@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.size
@@ -214,7 +215,12 @@ private fun CarScreenContent(
                 ) {
                     Box(Modifier.size(width = PHOTO_W, height = PHOTO_H), contentAlignment = Alignment.Center) {
                         when (val ph = photo) {
-                            is PhotoLoad.Ready -> CarPhotoView(
+                            is PhotoLoad.Ready -> {
+                            val portrait = ph.frame == com.rocha.jancarlauncher.profile.PhotoFrame.Frame.Card &&
+                                com.rocha.jancarlauncher.profile.PhotoFrame.isPortrait(ph.image.width, ph.image.height)
+                            Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Box(if (portrait) Modifier.fillMaxHeight().aspectRatio(ph.image.width.toFloat() / ph.image.height, matchHeightConstraintsFirst = true) else Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            CarPhotoView(
                                 ph.image, spec,
                                 headlights = r.anyHeadlight,
                                 highBeam = r.highBeamOn == true,
@@ -231,7 +237,12 @@ private fun CarScreenContent(
                                 tuning = lightTuning,
                                 body = ph.body,
                                 paint = paint,
+                                showTags = !portrait,
                             )
+                            }
+                            if (portrait) OpenDoorsList(r.doors, Modifier.weight(1f))
+                            }
+                            }
                             PhotoLoad.Missing -> BasicText(if (generic) "Sem foto do carro. Escolha uma em Ajustes › Carro › Refazer o assistente" else "Foto do carro não encontrada",
                                 style = JancarType.body.copy(color = c.muted, textAlign = androidx.compose.ui.text.style.TextAlign.Center),
                                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
@@ -268,6 +279,19 @@ private val PHOTO_W = 372.dp
 private val PHOTO_H = 210.dp
 private val PHOTO_TOP = 4.dp
 private val ClusterBg = Color(0xFF060709)
+
+/** Foto em pé: sem balões sobre ela, as portas abertas aparecem numa lista ao lado (cápsulas âmbar com o nome). */
+@Composable
+private fun OpenDoorsList(doors: DashModel.Doors, modifier: Modifier = Modifier) {
+    val open = CarPhoto.openDoors(doors)
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.Start) {
+        CarPhoto.Door.entries.filter { it in open }.forEach { d ->
+            Box(Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(50)).background(DoorAmber).padding(horizontal = 10.dp, vertical = 4.dp)) {
+                BasicText(d.label, style = JancarType.caption.copy(color = Color(0xFF17130B), fontWeight = androidx.compose.ui.text.font.FontWeight.W700))
+            }
+        }
+    }
+}
 
 /** Foto solta ocupa a caixa; foto comum vira um cartão arredondado na proporção dela. */
 private fun photoModifier(ph: PhotoLoad.Ready): Modifier = when (ph.frame) {

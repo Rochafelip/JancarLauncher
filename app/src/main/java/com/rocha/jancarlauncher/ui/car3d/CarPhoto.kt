@@ -231,7 +231,7 @@ private val HighGlow = Color(0xFF9CC4FF)
 /** Lâmpada halógena do farol de milha: branco mais quente que o farol. */
 private val FogGlow = Color(0xFFFFEBB8)
 private val TurnGlow = Color(0xFFFFA22E)
-private val DoorAmber = Color(0xFFF2A93B)
+internal val DoorAmber = Color(0xFFF2A93B)
 
 /**
  * A foto do carro com as luzes e portas por cima. As luzes acendem/apagam com fade curto (como lâmpada) e as
@@ -253,6 +253,8 @@ fun CarPhotoView(
     /** Só a lataria ([PhotoLoad.Ready.body]); com [paint] diferente de Original, é desenhada tingida por cima. */
     body: ImageBitmap? = null,
     paint: CarPaint = CarPaint.Original,
+    /** Balões das portas por cima da foto; desligado quando a tela lista as portas ao lado (foto em pé). */
+    showTags: Boolean = true,
 ) {
     val paintFilter = remember(paint) { paint.matrix()?.let { ColorFilter.colorMatrix(ColorMatrix(it)) } }
     val head by animateFloatAsState(if (headlights) 1f else 0f, tween(if (headlights) 90 else 220), label = "head")
@@ -297,7 +299,7 @@ fun CarPhotoView(
         glows(spec.fog, fog, FogGlow, origin, size, 2.4f, tuning.fog)
         glows(spec.turnLeft, left, TurnGlow, origin, size, 2.2f)
         glows(spec.turnRight, right, TurnGlow, origin, size, 2.2f)
-        doorTags(spec, doorLevels, labels, origin, size)
+        if (showTags) doorTags(spec, doorLevels, labels, origin, size)
     }
 }
 
