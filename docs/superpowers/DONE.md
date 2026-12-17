@@ -68,3 +68,5 @@ Estado em 2026-11-05. **Tudo foi verificado no emulador (Android 15, API 35, 102
 22. 2.12.0: telas pequenas conferidas com prévia (brilho, limite de velocidade, preço do litro, relatório de erros, galeria de temas, Boas-vindas) nos 3 tamanhos e no claro; só o controle de brilho mudou (botão de arrastar 26 dp, traço 6 dp). Conferir o controle de brilho com o dedo na central.
 
 23. 2.13.0: painel sobre o Android Auto com botões ⏮⏯⏭ de 48 dp nos três estilos (a Barra tinha 44 e o Compacto 40; o cartão do Compacto ficou mais largo, 180 dp). Conferir no carro com o AA aberto: tocar os botões sem mover o cartão e arrastar o cartão sem acionar botão.
+
+24. 2.13.1: assistente com o teclado na tela: a activity redimensiona (`adjustResize`), o campo do nome rola para ficar à vista e o ✓ do teclado fecha o teclado; "Configurar depois" e "Próximo" ficam visíveis. Conferido só no emulador; conferir na central se ela tiver teclado.

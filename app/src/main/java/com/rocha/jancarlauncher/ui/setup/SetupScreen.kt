@@ -25,6 +25,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.focus.onFocusEvent
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -76,6 +83,9 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit, startStep: SetupStep = S
     val id = remember { "car-" + System.currentTimeMillis() }
 
     var name by remember { mutableStateOf("") }
+    val focusManager = LocalFocusManager.current
+    val nameVisible = remember { BringIntoViewRequester() }
+    val nameScope = rememberCoroutineScope()
     var brand by remember { mutableStateOf<String?>(null) }
     var photoFile by remember { mutableStateOf<File?>(startPhoto) }
     var palette by remember { mutableStateOf<Palette?>(null) }
@@ -119,8 +129,12 @@ fun SetupScreen(onDone: () -> Unit, onSkip: () -> Unit, startStep: SetupStep = S
                             BasicText("Se a central não tiver teclado, toque em Próximo: o nome fica \"Meu carro\" e dá para mudar depois.", style = JancarType.body.copy(color = c.muted))
                             BasicTextField(
                                 value = name, onValueChange = { name = it.take(30) }, singleLine = true,
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                                keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
                                 textStyle = JancarType.body.copy(color = c.fg, fontSize = 22.sp), cursorBrush = SolidColor(c.accent),
-                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.surfaceHover).padding(16.dp),
+                                modifier = Modifier.fillMaxWidth().bringIntoViewRequester(nameVisible)
+                                    .onFocusEvent { if (it.isFocused) nameScope.launch { kotlinx.coroutines.delay(350); nameVisible.bringIntoView() } }
+                                    .clip(RoundedCornerShape(12.dp)).background(c.surfaceHover).padding(16.dp),
                                 decorationBox = { inner ->
                                     Box { if (name.isEmpty()) BasicText("Meu carro", style = JancarType.body.copy(color = c.faint, fontSize = 22.sp)); inner() }
                                 },

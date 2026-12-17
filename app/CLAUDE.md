@@ -282,7 +282,7 @@ Spec `docs/superpowers/specs/2026-12-16-ajustes-visual-design.md`. Com **720 dp 
 
 ## Assistente com retorno em cada passo (2026-12-16, 2.8.0)
 
-Spec `docs/superpowers/specs/2026-12-16-assistente-visual-design.md` (capturas antes/depois em `-img/`). Barra de progresso de 7 segmentos; Foto: botão "Escolher/Trocar a foto" **antes** da prévia; Marcar na foto: prompt e botões na mesma linha, foto inteira à vista; Nome com o texto de exemplo "Meu carro"; Paleta com prévia (botão e barra na cor escolhida); Tanque, motor e dados em **2 colunas** (≥ 680 dp úteis; Extra empilha), valor centralizado e dois botões curtos (combustível; fonte dos dados); Adaptador com "Abrir o Bluetooth do Android"; Permissões mostram "concedida"/"pendente" (`Permissions.read`, relido ao voltar das Configurações). Ganchos de prévia: `SetupFlow(start)`, `SetupScreen(startStep, startPhoto)`. Prévia: `SetupPreviewActivity --es step Nome|Foto|Marcas|Paleta|Combustivel|Adaptador|Permissoes [--ez nophoto true] [--es size Extra]` ("Concluir" grava um perfil de verdade: só no emulador). **Não conferido**: teclado na tela cobre os botões do rodapé no passo Nome (a central pode não ter teclado); passos Motor/dados e Permissões ainda rolam um pouco; foto sem fundo transparente e em retrato; central real.
+Spec `docs/superpowers/specs/2026-12-16-assistente-visual-design.md` (capturas antes/depois em `-img/`). Barra de progresso de 7 segmentos; Foto: botão "Escolher/Trocar a foto" **antes** da prévia; Marcar na foto: prompt e botões na mesma linha, foto inteira à vista; Nome com o texto de exemplo "Meu carro"; Paleta com prévia (botão e barra na cor escolhida); Tanque, motor e dados em **2 colunas** (≥ 680 dp úteis; Extra empilha), valor centralizado e dois botões curtos (combustível; fonte dos dados); Adaptador com "Abrir o Bluetooth do Android"; Permissões mostram "concedida"/"pendente" (`Permissions.read`, relido ao voltar das Configurações). Ganchos de prévia: `SetupFlow(start)`, `SetupScreen(startStep, startPhoto)`. Prévia: `SetupPreviewActivity --es step Nome|Foto|Marcas|Paleta|Combustivel|Adaptador|Permissoes [--ez nophoto true] [--es size Extra]` ("Concluir" grava um perfil de verdade: só no emulador). **Não conferido**: passos Motor/dados e Permissões ainda rolam um pouco; foto sem fundo transparente e em retrato; central real.
 
 ## Home: botões do topo e folgas (2026-12-16, 2.9.0)
 
@@ -303,6 +303,10 @@ Prévia de debug única: `ScreensPreviewActivity --es screen brilho|limite|preco
 ## Painel sobre o AA com botões de 48 dp (2026-12-16, 2.13.0)
 
 Conferidos no emulador (`OverlayPreviewActivity` com a Calculadora por trás: `--es pkg com.android.calculator2`, abrir o app com `monkey -p com.android.calculator2 -c android.intent.category.LAUNCHER 1`; precisa de `appops set … SYSTEM_ALERT_WINDOW allow` e `GET_USAGE_STATS allow`): os 3 estilos em normal, perto da troca e SHIFT, com e sem player, título longo. Única mudança: botões do player de 48 dp em todos (`barBtn` 44→48 e `compBtn` 40→48) e cartão Compacto de 150 para 180 dp para a fileira caber. **Não conferido**: o Android Auto de verdade e o toque no carro.
+
+## Assistente com o teclado na tela (2026-12-16, 2.13.1)
+
+`MainActivity` tem `windowSoftInputMode=adjustResize`: com o teclado aberto no passo Nome a janela encolhe, o rodapé ("Configurar depois", "Próximo") continua à vista e o campo rola até aparecer inteiro (`BringIntoViewRequester` com 350 ms de espera, o tempo de a janela encolher). O ✓ do teclado (`ImeAction.Done`) tira o foco e fecha o teclado. A escala automática cai junto com a altura da janela (mínimo 0,7), então o Tamanho Extra não muda nada com o teclado aberto. **Não conferido**: a central real (pode nem ter teclado).
 
 ## Falhas e Conexão com mais clareza (2026-12-15, 2.4.0)
 
