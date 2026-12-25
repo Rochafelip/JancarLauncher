@@ -74,8 +74,14 @@ object AppTargets {
         "com.github.pires.obd.reader", "com.github.pires.obd.reader.activity.MainActivity",
     )
 
+    // Launcher de fábrica da central (o do rollback em docs/INSTALL.md); abre sem trocar o padrão: o botão HOME volta para este app.
+    val FACTORY_LAUNCHER = AppTarget(
+        "factory", "Launcher original", Kind.System,
+        "com.android.launcher3", "com.jancar.launcher.act.ActLauncher",
+    )
+
     val all: List<AppTarget> = listOf(
-        ANDROID_AUTO, CARPLAY, RADIO, MUSIC, BT_MUSIC, VIDEO, CALLS, GALLERY, FILES, EQ, VEHICLE, SCRCPY, OBD,
+        ANDROID_AUTO, CARPLAY, RADIO, MUSIC, BT_MUSIC, VIDEO, CALLS, GALLERY, FILES, EQ, VEHICLE, SCRCPY, OBD, FACTORY_LAUNCHER,
     )
 
     fun byId(id: String): AppTarget? = all.firstOrNull { it.id == id }

@@ -32,6 +32,8 @@ data class SysSample(
     val storageFreeMb: Int,
     /** Quanto o relógio atrasou além dos 2 s esperados: CPU/sistema sufocado (a causa mais comum de "travada"). */
     val lagMs: Int,
+    /** Android Auto/CarPlay estava na frente nesta leitura (para cruzar com as travadas). */
+    val projection: Boolean = false,
 )
 
 /**
@@ -39,7 +41,12 @@ data class SysSample(
  * então o histórico mostra o que houve antes). Cruzar limite grava uma linha no registro de eventos (Relatório de erros).
  * Só leitura, sem root: o que o Android bloqueia (ex.: /proc/stat) aparece como "—".
  */
-class SystemMonitor(private val context: Context, private val scope: CoroutineScope, private val log: RingLog) {
+class SystemMonitor(
+    private val context: Context,
+    private val scope: CoroutineScope,
+    private val log: RingLog,
+    private val foreground: () -> String? = { null },
+) {
     private val _samples = MutableStateFlow<List<SysSample>>(emptyList())
     val samples: StateFlow<List<SysSample>> get() = _samples
 
@@ -98,6 +105,7 @@ class SystemMonitor(private val context: Context, private val scope: CoroutineSc
             load1 = read("/proc/loadavg")?.let { SysReadings.load1(it) },
             cpuMhz = cpuMhz(), tempC = temp, tempZone = zone,
             appCpuPct = appCpu, appPssMb = pss, storageFreeMb = sf.toInt(), lagMs = lag,
+            projection = projectionLabel(foreground()) != null,
         )
     }
 
@@ -129,7 +137,7 @@ class SystemMonitor(private val context: Context, private val scope: CoroutineSc
         if (nowHot != hot) { hot = nowHot; log.add("sistema", "temperatura ${if (nowHot) "alta" else "normal"}: ${s.tempC?.toInt()}°C (${s.tempZone}) cpu=${s.cpuMhz}MHz") }
         val nowTight = s.lowMemory || s.ramAvailMb < LOW_MB
         if (nowTight != tight) { tight = nowTight; log.add("sistema", "RAM ${if (nowTight) "no limite" else "folgada"}: livre=${s.ramAvailMb}MB de ${s.ramTotalMb}MB") }
-        if (s.lagMs >= LAG_LOG_MS) log.add("sistema", "travada: relógio atrasou ${s.lagMs}ms (cpu=${s.cpuPct?.toInt()}% ram livre=${s.ramAvailMb}MB temp=${s.tempC?.toInt()}°C)")
+        if (s.lagMs >= LAG_LOG_MS) log.add("sistema", "travada: relógio atrasou ${s.lagMs}ms${if (s.projection) " com o Android Auto/CarPlay na frente" else ""} (cpu=${s.cpuPct?.toInt()}% ram livre=${s.ramAvailMb}MB temp=${s.tempC?.toInt()}°C)")
     }
 
     companion object {

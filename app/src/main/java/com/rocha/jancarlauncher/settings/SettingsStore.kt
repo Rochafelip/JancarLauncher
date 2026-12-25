@@ -23,6 +23,11 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     private val fuelBlendKey = stringPreferencesKey("fuel_blend")
     private val homeLayoutKey = stringPreferencesKey("home_layout")
     private val uiSizeKey = stringPreferencesKey("ui_size")
+    private val wallpaperKey = stringPreferencesKey("wallpaper")
+
+    /** Papel de parede escolhido (ver `WallpaperChoice`); null = a foto do carro. */
+    val wallpaper: Flow<String?> = ds.data.map { it[wallpaperKey] }
+    suspend fun setWallpaper(choice: String?) { ds.edit { if (choice == null) it.remove(wallpaperKey) else it[wallpaperKey] = choice } }
 
     /** Tamanho da interface (nome do `UiScale.Size`); null = nunca escolheu (o padrão). */
     val uiSize: Flow<String?> = ds.data.map { it[uiSizeKey] }

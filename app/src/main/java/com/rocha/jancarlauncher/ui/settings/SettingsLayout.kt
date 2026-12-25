@@ -15,3 +15,23 @@ object SettingsLayout {
         return out
     }
 }
+
+/** Uma aba dos Ajustes: o cabeçalho de grupo (null = cartões antes do primeiro grupo) e os índices dos seus cartões. */
+data class SettingsPage(val headerIndex: Int?, val cardIndices: List<Int>)
+
+/**
+ * Divide a lista em abas, uma por grupo (pedido do dono, 2026-12-25: melhorar o UX dos Ajustes — a lista única ficou longa
+ * demais para rolar na central). Grupo sem cartão não vira aba; cartões antes do 1º grupo formam uma aba sem título.
+ */
+fun SettingsLayout.pages(isGroup: List<Boolean>): List<SettingsPage> {
+    val out = mutableListOf<SettingsPage>()
+    var header: Int? = null
+    var cards = mutableListOf<Int>()
+    fun flush() { if (cards.isNotEmpty()) out.add(SettingsPage(header, cards)); cards = mutableListOf() }
+    isGroup.forEachIndexed { i, g -> if (g) { flush(); header = i } else cards.add(i) }
+    flush()
+    return out
+}
+
+/** Duas colunas só quando há o que pôr nelas: uma aba com um cartão só (ex.: o Monitor) usa a largura toda. */
+fun SettingsLayout.columnsFor(widthDp: Float, cardCount: Int): Int = if (cardCount <= 1) 1 else columns(widthDp)

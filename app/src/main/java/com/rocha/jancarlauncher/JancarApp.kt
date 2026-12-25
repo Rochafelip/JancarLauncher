@@ -100,7 +100,7 @@ class JancarApp : Application() {
     }
 
     // Temperatura, RAM e CPU da central o tempo todo (Ajustes › Sistema › Monitor da central).
-    val systemMonitor: com.rocha.jancarlauncher.system.SystemMonitor by lazy { com.rocha.jancarlauncher.system.SystemMonitor(this, appScope, log) }
+    val systemMonitor: com.rocha.jancarlauncher.system.SystemMonitor by lazy { com.rocha.jancarlauncher.system.SystemMonitor(this, appScope, log) { autoOverlay.foregroundPackage } }
 
     // Faixa do Painel por cima do Android Auto/CarPlay; ligada pelo AppRoot.
     val autoOverlay: AutoOverlay by lazy { AutoOverlay(this) }

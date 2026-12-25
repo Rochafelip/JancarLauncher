@@ -25,3 +25,25 @@ class SettingsLayoutTest {
         assertEquals(listOf(listOf(0)), SettingsLayout.rows(listOf(false), 2))
     }
 }
+
+class SettingsPagesTest {
+    @org.junit.Test fun umaAbaPorGrupo() {
+        val pages = SettingsLayout.pages(listOf(true, false, false, true, false, true, false, false))
+        org.junit.Assert.assertEquals(
+            listOf(SettingsPage(0, listOf(1, 2)), SettingsPage(3, listOf(4)), SettingsPage(5, listOf(6, 7))),
+            pages,
+        )
+    }
+
+    @org.junit.Test fun cartoesAntesDoPrimeiroGrupoViramAbaSemTitulo() {
+        org.junit.Assert.assertEquals(listOf(SettingsPage(null, listOf(0)), SettingsPage(1, listOf(2))), SettingsLayout.pages(listOf(false, true, false)))
+    }
+
+    @org.junit.Test fun grupoVazioNaoViraAba() = org.junit.Assert.assertEquals(listOf(SettingsPage(1, listOf(2))), SettingsLayout.pages(listOf(true, true, false)))
+
+    @org.junit.Test fun umCartaoUsaALarguraToda() {
+        org.junit.Assert.assertEquals(1, SettingsLayout.columnsFor(900f, 1))
+        org.junit.Assert.assertEquals(2, SettingsLayout.columnsFor(900f, 3))
+        org.junit.Assert.assertEquals(1, SettingsLayout.columnsFor(600f, 3))
+    }
+}

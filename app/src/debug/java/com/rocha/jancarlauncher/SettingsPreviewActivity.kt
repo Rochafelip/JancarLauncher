@@ -35,6 +35,8 @@ class SettingsPreviewActivity : ComponentActivity() {
                             SettingsEntry.Card { AndroidSettingsSection(onOpen = {}) },
                             SettingsEntry.Card { UpdateSection() },
                             SettingsEntry.Card { CrashReportSection() },
+                            SettingsEntry.Group("Monitor"),
+                            SettingsEntry.Card { MonitorSection() },
                         ),
                     )
                 }

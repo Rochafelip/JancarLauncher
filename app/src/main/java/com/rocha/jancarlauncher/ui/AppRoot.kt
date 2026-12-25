@@ -64,6 +64,7 @@ fun AppRoot(
 ) {
     val dark by settings.dark.collectAsState(initial = null)
     val uiSizeName by settings.uiSize.collectAsState(initial = null)
+    val wallpaperChoice by settings.wallpaper.collectAsState(initial = null)
     // Tema (arranjo) da Home, escolhido na galeria.
     val homeLayoutName by settings.homeLayout.collectAsState(initial = null)
     // Versões das outras telas (abas da galeria), para todas as telas lerem via LocalScreenStyles.
@@ -298,6 +299,7 @@ fun AppRoot(
             brightnessOpen -> brightnessOpen = false
             screen == Screen.Off -> screen = ScreenOffPolicy.afterWake(Screen.Off)
             screen == Screen.Drawer || screen == Screen.Dash || screen == Screen.Settings -> screen = Screen.Home
+            screen == Screen.Wallpaper -> screen = Screen.Settings
             screen == Screen.Car -> screen = Screen.Dash
             screen == Screen.Obd -> screen = obdReturn
             // Home/Boas-vindas: a tela inicial não "sai" com o botão voltar.
@@ -315,7 +317,7 @@ fun AppRoot(
     }
 
     com.rocha.jancarlauncher.ui.theme.UiScaleProvider(com.rocha.jancarlauncher.ui.theme.UiScale.Size.fromName(uiSizeName)) {
-    androidx.compose.runtime.CompositionLocalProvider(com.rocha.jancarlauncher.profile.LocalActiveProfile provides activeProfile) {
+    androidx.compose.runtime.CompositionLocalProvider(com.rocha.jancarlauncher.profile.LocalActiveProfile provides activeProfile, com.rocha.jancarlauncher.profile.LocalWallpaperChoice provides wallpaperChoice) {
     JancarTheme(isDark) {
     androidx.compose.runtime.CompositionLocalProvider(com.rocha.jancarlauncher.ui.theme.LocalScreenStyles provides screenStyles) {
         val toggleTheme: () -> Unit = { scope.launch { settings.setDark(!isDark) } }
@@ -372,6 +374,11 @@ fun AppRoot(
             Screen.Dash -> DashRoute(onBack = { screen = Screen.Home }, onOpenCar = { screen = Screen.Car })
             Screen.Obd -> com.rocha.jancarlauncher.ui.obd.ObdRoute(onBack = { screen = obdReturn })
             Screen.Car -> CarRoute(onBack = { screen = Screen.Dash })
+            Screen.Wallpaper -> com.rocha.jancarlauncher.ui.wallpaper.WallpaperScreen(
+                current = wallpaperChoice,
+                onChoose = { scope.launch { settings.setWallpaper(it) } },
+                onBack = { screen = Screen.Settings },
+            )
             Screen.Settings -> com.rocha.jancarlauncher.ui.settings.SettingsScreen(
                 onBack = { screen = Screen.Home },
                 sections = listOf(
@@ -381,6 +388,7 @@ fun AppRoot(
                         onOpenThemes = { themesRequest = true; screen = Screen.Home },
                     ) },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.UiSizeSection() },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.WallpaperSection(onOpen = { screen = Screen.Wallpaper }) },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Group("Carro"),
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.ObdSection(onOpen = { obdReturn = Screen.Settings; screen = Screen.Obd }) },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.MusicResumeSection() },
@@ -389,9 +397,10 @@ fun AppRoot(
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.WheelKeysSection() },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Group("Sistema"),
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.AndroidSettingsSection(onOpen = { actions.openSettings(SettingsActions.MAIN) }) },
-                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.MonitorSection() },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.UpdateSection() },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.CrashReportSection() },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Group("Monitor"),
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.MonitorSection() },
                 ),
             )
             Screen.Off -> ScreenOffScreen(onWake = { screen = ScreenOffPolicy.afterWake(Screen.Off) })

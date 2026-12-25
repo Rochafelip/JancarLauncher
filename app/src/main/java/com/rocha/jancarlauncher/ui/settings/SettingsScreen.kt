@@ -32,6 +32,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,35 +56,51 @@ import com.rocha.jancarlauncher.ui.theme.JancarType
  * Ajustes do launcher (aberta pelo chip "Ajustes" da Home): uma coluna de seções em grupos (Aparência, Carro, Sistema). Cada recurso
  * novo entra como uma seção (Relatório de erros, Atualizar, Retomar a música); a versão instalada fica no fim.
  */
+/**
+ * Ajustes do launcher (aberta pelo chip "Ajustes" da Home): **uma aba por grupo** (Aparência, Carro, Sistema, Monitor), como
+ * a tela OBD, em vez de uma lista longa para rolar (pedido do dono, 2026-12-25). A aba escolhida sobrevive a girar/recriar;
+ * a versão instalada fica ao lado do título.
+ */
 @Composable
-fun SettingsScreen(onBack: () -> Unit, sections: List<SettingsEntry>) {
+fun SettingsScreen(onBack: () -> Unit, sections: List<SettingsEntry>, initialTab: Int = 0) {
     val c = JTheme.colors
+    val pages = remember(sections) { SettingsLayout.pages(sections.map { it is SettingsEntry.Group }) }
+    var tab by rememberSaveable { mutableIntStateOf(initialTab) }
+    val page = pages.getOrNull(tab.coerceIn(0, (pages.size - 1).coerceAtLeast(0)))
     Box(Modifier.fillMaxSize().background(c.bg)) {
         PhotoBackdrop(dim = 0.86f)
         OnPhotoSurfaces {
-            Column(Modifier.fillMaxSize().padding(start = 64.dp, end = 64.dp, top = 36.dp)) {
+            Column(Modifier.fillMaxSize().padding(start = 64.dp, end = 64.dp, top = 28.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     JIconButton(JIcons.Back, "Voltar para a tela inicial", onBack, size = 52.dp, iconSize = 22.dp)
-                    BasicText("Ajustes", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
+                    Column {
+                        BasicText("Ajustes", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
+                        BasicText("Versão ${BuildConfig.VERSION_NAME}", style = JancarType.body.copy(color = c.faint, fontSize = 13.sp))
+                    }
+                    Spacer(Modifier.weight(1f))
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        pages.forEachIndexed { i, p ->
+                            val title = (p.headerIndex?.let { sections[it] } as? SettingsEntry.Group)?.title ?: "Geral"
+                            SettingsTab(title, i == tab) { tab = i }
+                        }
+                    }
                 }
-                Column(
-                    Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 20.dp, bottom = 32.dp),
+                if (page != null) Column(
+                    Modifier.fillMaxWidth().verticalScroll(remember(tab) { androidx.compose.foundation.ScrollState(0) }).padding(top = 18.dp, bottom = 32.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    val all = sections + SettingsEntry.Card { SettingsCard("Versão instalada") { BasicText(BuildConfig.VERSION_NAME, style = JancarType.body.copy(color = c.muted)) } }
+                    val cards = page.cardIndices.map { sections[it] as SettingsEntry.Card }
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
-                        val cols = SettingsLayout.columns(maxWidth.value)
+                        val cols = SettingsLayout.columnsFor(maxWidth.value, cards.size)
                         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            SettingsLayout.rows(all.map { it is SettingsEntry.Group }, cols).forEach { row ->
-                                if (row.size == 1 && all[row[0]] is SettingsEntry.Group) {
-                                    SettingsGroup((all[row[0]] as SettingsEntry.Group).title)
-                                } else if (cols == 1) {
-                                    (all[row[0]] as SettingsEntry.Card).content()
+                            SettingsLayout.rows(cards.map { false }, cols).forEach { row ->
+                                if (cols == 1) {
+                                    cards[row[0]].content()
                                 } else {
                                     CompositionLocalProvider(LocalEqualHeight provides true) {
                                         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                                             for (i in 0 until cols) {
-                                                Box(Modifier.weight(1f).fillMaxHeight()) { row.getOrNull(i)?.let { (all[it] as SettingsEntry.Card).content() } }
+                                                Box(Modifier.weight(1f).fillMaxHeight()) { row.getOrNull(i)?.let { cards[it].content() } }
                                             }
                                         }
                                     }
@@ -90,6 +111,23 @@ fun SettingsScreen(onBack: () -> Unit, sections: List<SettingsEntry>) {
                 }
             }
         }
+    }
+}
+
+/** Aba dos Ajustes: mesmo desenho da tela OBD (selecionada = acento a 25%), altura de toque 52 dp. */
+@Composable
+private fun SettingsTab(label: String, selected: Boolean, onClick: () -> Unit) {
+    val c = JTheme.colors
+    Box(
+        Modifier
+            .heightIn(min = 52.dp)
+            .clip(RoundedCornerShape(Dimens.RadiusButton))
+            .background(if (selected) c.accent.copy(alpha = 0.25f) else c.surface)
+            .focusRing().clickable(role = Role.Tab, onClick = onClick)
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        BasicText(label.uppercase(), style = JancarType.chip.copy(color = if (selected) c.fg else c.muted, letterSpacing = 1.sp))
     }
 }
 

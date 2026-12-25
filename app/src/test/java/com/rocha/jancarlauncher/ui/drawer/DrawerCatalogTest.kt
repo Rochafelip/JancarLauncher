@@ -39,6 +39,11 @@ class DrawerCatalogTest {
         assertTrue(DrawerCatalog.isAvailable(entry("nfsu2"), FakeGateway()))
     }
 
+    @Test fun factoryEntry_opensTheOriginalCentralLauncher() {
+        assertEquals("com.android.launcher3", DrawerCatalog.factory.target?.pkg)
+        assertEquals("com.jancar.launcher.act.ActLauncher", DrawerCatalog.factory.target?.activityClass)
+    }
+
     @Test fun idsAreUnique() = assertEquals(14, DrawerCatalog.entries.map { it.id }.toSet().size)
 
     @Test fun videoEntry_opensJancarVideo() = assertEquals(AppTargets.VIDEO, entry("video").target)

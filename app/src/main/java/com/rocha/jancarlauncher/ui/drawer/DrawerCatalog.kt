@@ -5,7 +5,7 @@ import com.rocha.jancarlauncher.launch.AppTargets
 import com.rocha.jancarlauncher.launch.Kind
 import com.rocha.jancarlauncher.launch.PackageGateway
 
-enum class DrawerIcon { Vlc, NewPipe, FDroid, Lightning, Gallery, Video, Folder, BtMusic, Eq, Vehicle, Scrcpy, Obd, Games, Web }
+enum class DrawerIcon { Vlc, NewPipe, FDroid, Lightning, Gallery, Video, Folder, BtMusic, Eq, Vehicle, Scrcpy, Obd, Games, Web, Factory }
 
 /**
  * Um item da gaveta. Exatamente um destes: [target] (app), [settingsAction] (tela de Settings) ou nenhum
@@ -47,6 +47,9 @@ object DrawerCatalog {
         // Site de jogo aberto no navegador (atalho pedido em 2026-12-06).
         DrawerEntry("nfsu2", "NFSU2", Kind.App, DrawerIcon.Web, url = "https://nfsu2.xyz/"),
     )
+
+    /** Botão do cabeçalho da gaveta (pedido do dono, 2026-12-25): abre o launcher de fábrica da central; fora da grade, que não tem altura para uma 3ª fileira. */
+    val factory = DrawerEntry("factory", "Launcher original", Kind.System, DrawerIcon.Factory, AppTargets.FACTORY_LAUNCHER)
 
     /** Pacotes que valem para o item: o principal e os alternativos. */
     private fun packages(entry: DrawerEntry): List<String> = listOfNotNull(entry.target?.pkg) + entry.altPkgs
