@@ -99,6 +99,9 @@ class JancarApp : Application() {
         DtcCatalog(runCatching { assets.open("obd/dtc_pt.json").bufferedReader().use { it.readText() } }.getOrDefault("{}"))
     }
 
+    // Temperatura, RAM e CPU da central o tempo todo (Ajustes › Sistema › Monitor da central).
+    val systemMonitor: com.rocha.jancarlauncher.system.SystemMonitor by lazy { com.rocha.jancarlauncher.system.SystemMonitor(this, appScope, log) }
+
     // Faixa do Painel por cima do Android Auto/CarPlay; ligada pelo AppRoot.
     val autoOverlay: AutoOverlay by lazy { AutoOverlay(this) }
 
@@ -110,6 +113,7 @@ class JancarApp : Application() {
         CrashRestarter.install(this)
         ScreenStateTracker(this, wakeTracker).register()
         speedAlarm.start()
+        systemMonitor.start()
         wheelKeys.register()
         // Antes de qualquer tela: o AppRoot grava o pacote de tema na 1ª abertura e isso já contaria como "instalação antiga".
         runCatching {
