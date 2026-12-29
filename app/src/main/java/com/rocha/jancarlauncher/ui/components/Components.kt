@@ -77,6 +77,7 @@ internal fun Pressable(
 ) {
     val colors = JTheme.colors
     val source = remember { MutableInteractionSource() }
+    val click = withClickSound(onClick)
     val pressed by source.collectIsPressedAsState()
     var focused by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(if (pressed && enabled) 0.98f else 1f, tween(100), label = "press")
@@ -94,7 +95,7 @@ internal fun Pressable(
                 enabled = enabled,
                 role = Role.Button,
                 onLongClick = onLongClick,
-                onClick = onClick,
+                onClick = click,
             ),
         contentAlignment = Alignment.Center,
     ) { content(pressed, focused) }

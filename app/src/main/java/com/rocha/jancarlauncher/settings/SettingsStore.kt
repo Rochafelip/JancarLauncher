@@ -24,6 +24,10 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     private val homeLayoutKey = stringPreferencesKey("home_layout")
     private val uiSizeKey = stringPreferencesKey("ui_size")
     private val wallpaperKey = stringPreferencesKey("wallpaper")
+    private val clickSoundKey = booleanPreferencesKey("click_sound")
+    /** Clique sonoro nos botões (desligado por padrão; segue o "sons de toque" do Android). */
+    val clickSound: Flow<Boolean> = ds.data.map { it[clickSoundKey] ?: false }
+    suspend fun setClickSound(on: Boolean) { ds.edit { it[clickSoundKey] = on } }
 
     /** Papel de parede escolhido (ver `WallpaperChoice`); null = a foto do carro. */
     val wallpaper: Flow<String?> = ds.data.map { it[wallpaperKey] }

@@ -257,3 +257,14 @@ Conferido no emulador (escuro e claro); **não** na central.
 | F1 | A aba dos Ajustes passou para o `AppRoot`: voltar do OBD, do assistente ou do papel de parede cai na mesma aba (testado: Carro › OBD › voltar = Carro) | feito |
 
 Fica para a próxima rodada: A3, o restante de A4 (telas OBD), A10 (seletor de cor, 6 s) e o espaço dos botões do topo da Home.
+
+---
+
+## 13. Status da Fase 2 (2026-12-29, em andamento)
+
+| Item | O que foi feito | Estado |
+| --- | --- | --- |
+| F6 | A galeria de temas aberta por Ajustes › Aparência devolve aos Ajustes ao escolher um pacote ou voltar (testado: voltar cai em Aparência) | feito |
+| A11 | Ajustes › Aparência › **Clique sonoro** (desligado por padrão): toca o clique do Android em todo botão que usa `Pressable`. Segue o "sons de toque" do Android; **não ouvido no emulador nem na central** | feito, não ouvido |
+| F2 | Rótulos na fileira do topo da Home | **aguarda decisão do dono** (não cabe rótulo ao lado de 6 botões; opções: rótulo só no botão tocado/segurado, ou 4 botões maiores) |
+| F4, F5 | Aparência ainda rola um pouco (4 cartões); interruptores da aba Carro não foram reagrupados | pendente |

@@ -54,6 +54,8 @@ fun HomeScreen(
     /** Pedido de fora (Ajustes › Escolher tema) para abrir a galeria; [onThemesRequestHandled] zera o pedido. */
     openThemesRequest: Boolean = false,
     onThemesRequestHandled: () -> Unit = {},
+    /** A galeria fechou (escolheu um pacote ou voltou): o AppRoot leva de volta aos Ajustes se foi de lá que ela foi aberta. */
+    onPickerClosed: () -> Unit = {},
     /** Toque no texto do player: abre o app da fonte do que toca (`null` = não tocável). */
     onOpenSource: (() -> Unit)? = null,
     /** Tema (arranjo) da Home; trocado pela galeria (segurar o botão de tema, ou pelo painel de brilho). */
@@ -62,7 +64,8 @@ fun HomeScreen(
 ) {
     val c = JTheme.colors
     var pickerOpen by remember { mutableStateOf(false) }
-    BackHandler(enabled = pickerOpen) { pickerOpen = false }
+    val closePicker = { pickerOpen = false; onPickerClosed() }
+    BackHandler(enabled = pickerOpen) { closePicker() }
     LaunchedEffect(openThemesRequest) { if (openThemesRequest) { pickerOpen = true; onThemesRequestHandled() } }
     val parts = HomeParts(
         clock, wifi, adbStatus, actions, nowPlaying, onPlay, onPause, onNext, onPrevious,
@@ -108,8 +111,8 @@ fun HomeScreen(
         if (pickerOpen) {
             ThemePicker(
                 current = ThemePreset.of(layout),
-                onPick = { onPresetChange(it); pickerOpen = false },
-                onClose = { pickerOpen = false },
+                onPick = { onPresetChange(it); closePicker() },
+                onClose = { closePicker() },
             )
         }
     }

@@ -65,6 +65,7 @@ fun AppRoot(
     val dark by settings.dark.collectAsState(initial = null)
     val uiSizeName by settings.uiSize.collectAsState(initial = null)
     val wallpaperChoice by settings.wallpaper.collectAsState(initial = null)
+    val clickSound by settings.clickSound.collectAsState(initial = false)
     // Tema (arranjo) da Home, escolhido na galeria.
     val homeLayoutName by settings.homeLayout.collectAsState(initial = null)
     // Versões das outras telas (abas da galeria), para todas as telas lerem via LocalScreenStyles.
@@ -79,6 +80,8 @@ fun AppRoot(
     var settingsTab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }
     // Ajustes › Escolher tema: volta à Home e abre a galeria (consumido pela Home).
     var themesRequest by remember { mutableStateOf(false) }
+    /** A galeria foi aberta pelos Ajustes: ao fechar, volta para eles (F6 da auditoria). */
+    var themesFromSettings by remember { mutableStateOf(false) }
     var setupRequest by remember { mutableStateOf(false) }
     var brightnessPercent by remember { mutableIntStateOf(brightness.currentSystemPercent()) }
     val scope = rememberCoroutineScope()
@@ -319,7 +322,7 @@ fun AppRoot(
     }
 
     com.rocha.jancarlauncher.ui.theme.UiScaleProvider(com.rocha.jancarlauncher.ui.theme.UiScale.Size.fromName(uiSizeName)) {
-    androidx.compose.runtime.CompositionLocalProvider(com.rocha.jancarlauncher.profile.LocalActiveProfile provides activeProfile, com.rocha.jancarlauncher.profile.LocalWallpaperChoice provides wallpaperChoice) {
+    androidx.compose.runtime.CompositionLocalProvider(com.rocha.jancarlauncher.profile.LocalActiveProfile provides activeProfile, com.rocha.jancarlauncher.profile.LocalWallpaperChoice provides wallpaperChoice, com.rocha.jancarlauncher.ui.components.LocalClickSound provides clickSound) {
     JancarTheme(isDark) {
     androidx.compose.runtime.CompositionLocalProvider(com.rocha.jancarlauncher.ui.theme.LocalScreenStyles provides screenStyles) {
         val toggleTheme: () -> Unit = { scope.launch { settings.setDark(!isDark) } }
@@ -369,6 +372,7 @@ fun AppRoot(
                 onOpenSettings = { brightnessOpen = false; screen = Screen.Settings },
                 openThemesRequest = themesRequest,
                 onThemesRequestHandled = { themesRequest = false },
+                onPickerClosed = { if (themesFromSettings) { themesFromSettings = false; screen = Screen.Settings } },
                 onOpenObd = { brightnessOpen = false; obdReturn = Screen.Home; screen = Screen.Obd },
                 layout = com.rocha.jancarlauncher.ui.home.HomeLayout.fromName(homeLayoutName),
                 onPresetChange = { scope.launch { settings.applyPreset(it.layout.name, it.styleMap()) } },
@@ -389,10 +393,11 @@ fun AppRoot(
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Group("Aparência"),
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.ThemeSection(
                         themeLabel = com.rocha.jancarlauncher.ui.home.HomeLayout.fromName(homeLayoutName).let { "${it.letter} · ${it.label}" },
-                        onOpenThemes = { themesRequest = true; screen = Screen.Home },
+                        onOpenThemes = { themesRequest = true; themesFromSettings = true; screen = Screen.Home },
                     ) },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.UiSizeSection() },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.WallpaperSection(onOpen = { screen = Screen.Wallpaper }) },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.ClickSoundSection() },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Group("Carro"),
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.ObdSection(onOpen = { obdReturn = Screen.Settings; screen = Screen.Obd }) },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.MusicResumeSection() },
