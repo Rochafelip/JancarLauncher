@@ -20,7 +20,7 @@ fun ClickSoundSection() {
     val scope = rememberCoroutineScope()
     SettingsCard("Clique sonoro") {
         BasicText(
-            "Um clique a cada toque nos botões, para confirmar sem tirar o olho da estrada. Precisa dos sons de toque ligados no Android.",
+            "Um clique a cada toque. Precisa dos sons de toque do Android ligados.",
             style = JancarType.body.copy(color = c.muted),
         )
         SettingsToggle(on, onChange = { scope.launch { app.settings.setClickSound(it) } })

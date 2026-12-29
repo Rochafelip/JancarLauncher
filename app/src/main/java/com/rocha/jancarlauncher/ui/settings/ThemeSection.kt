@@ -11,7 +11,7 @@ fun ThemeSection(themeLabel: String, onOpenThemes: () -> Unit) {
     val c = JTheme.colors
     SettingsCard("Tema da Home") {
         BasicText(
-            "Cada tema muda a Home, as Boas-vindas, a Gaveta e o Painel de uma vez. Tema atual: $themeLabel.",
+            "Tema atual: $themeLabel",
             style = JancarType.body.copy(color = c.muted),
         )
         SettingsButton("Escolher tema", accent = true, onClick = onOpenThemes)

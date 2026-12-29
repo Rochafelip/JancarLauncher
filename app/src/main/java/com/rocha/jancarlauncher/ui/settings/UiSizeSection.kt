@@ -26,7 +26,7 @@ fun UiSizeSection() {
     val scope = rememberCoroutineScope()
     SettingsCard("Tamanho da interface") {
         BasicText(
-            "Aumenta ou diminui botões, ícones e letras de todas as telas. A tela já se ajusta sozinha ao tamanho da central.",
+            "Botões e letras de todas as telas.",
             style = JancarType.body.copy(color = c.muted),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

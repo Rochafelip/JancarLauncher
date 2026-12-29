@@ -29,6 +29,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -169,25 +172,54 @@ fun HomeParts.StatusLine(showLabel: Boolean = true) {
 @Composable
 fun HomeParts.TopButtons(requested: Dp = Dimens.TopButton, iconSize: Dp = Dimens.TopButtonIcon, vertical: Boolean = false) {
     val size = TopButtonMetrics.clamp(requested.value).dp
+    // Dica ao tocar (F2 da auditoria): o 1º toque mostra o nome do botão por 2 s, o 2º (no mesmo botão) age.
+    var hint by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(hint) { if (hint != null) { kotlinx.coroutines.delay(2000); hint = null } }
     val groups: List<@Composable () -> Unit> = listOf(
-        { JIconButton(JIcons.Wrench, "OBD: conexão do adaptador", onOpenObd, size = size, iconSize = iconSize) },
+        { HintButton(JIcons.Wrench, "OBD", "OBD: conexão do adaptador", onOpenObd, size, iconSize, hint) { hint = it } },
         {
-            JIconButton(
-                JIcons.ThemeToggle, "Alternar tema claro/escuro (segure para escolher o tema da Home)", onToggleTheme,
-                size = size, iconSize = iconSize, onLongClick = onOpenThemes,
-            )
-            JIconButton(JIcons.Sliders, "Ajustar brilho", onToggleBrightness, size = size, iconSize = iconSize)
+            HintButton(JIcons.ThemeToggle, "Tema claro/escuro", "Alternar tema claro/escuro (segure para escolher o tema da Home)", onToggleTheme, size, iconSize, hint, onLongClick = onOpenThemes) { hint = it }
+            HintButton(JIcons.Sliders, "Brilho", "Ajustar brilho", onToggleBrightness, size, iconSize, hint) { hint = it }
         },
         {
-            JIconButton(JIcons.Grid, "Ver todos os apps", onOpenDrawer, size = size, iconSize = iconSize)
-            JIconButton(JIcons.Gauge, "Painel de velocidade", onOpenDash, size = size, iconSize = iconSize)
+            HintButton(JIcons.Grid, "Apps", "Ver todos os apps", onOpenDrawer, size, iconSize, hint) { hint = it }
+            HintButton(JIcons.Gauge, "Painel", "Painel de velocidade", onOpenDash, size, iconSize, hint) { hint = it }
         },
-        { JIconButton(JIcons.Power, "Apagar tela", onScreenOff, size = size, iconSize = iconSize) },
+        { HintButton(JIcons.Power, "Apagar tela", "Apagar tela", onScreenOff, size, iconSize, hint) { hint = it } },
     )
     if (vertical) Column(verticalArrangement = Arrangement.spacedBy(TOP_GROUP_GAP)) {
         groups.forEach { g -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { g() } }
     } else Row(horizontalArrangement = Arrangement.spacedBy(TOP_GROUP_GAP)) {
         groups.forEach { g -> Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) { g() } }
+    }
+}
+
+/** Botão do topo com dica: o 1º toque mostra [label] embaixo; tocar de novo enquanto ela aparece executa [onClick]. */
+@Composable
+private fun HintButton(
+    icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, description: String, onClick: () -> Unit,
+    size: Dp, iconSize: Dp, hint: String?, onLongClick: (() -> Unit)? = null, setHint: (String?) -> Unit,
+) {
+    val c = JTheme.colors
+    Box {
+        JIconButton(
+            icon, description, { if (hint == label) { setHint(null); onClick() } else setHint(label) },
+            size = size, iconSize = iconSize, onLongClick = onLongClick,
+        )
+        if (hint == label) {
+            BasicText(
+                label,
+                style = JancarType.caption.copy(color = c.fg, fontSize = 14.sp),
+                maxLines = 1, softWrap = false,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .wrapContentSize(Alignment.TopCenter, unbounded = true)
+                    .offset(y = size + 6.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(c.surface)
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+            )
+        }
     }
 }
 

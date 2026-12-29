@@ -10,7 +10,7 @@ import com.rocha.jancarlauncher.ui.theme.JancarType
 fun WallpaperSection(onOpen: () -> Unit) {
     val c = JTheme.colors
     SettingsCard("Papel de parede") {
-        BasicText("Troque o fundo de todas as telas: a foto do carro, uma foto sua, um degradê ou um fundo liso.", style = JancarType.body.copy(color = c.muted))
+        BasicText("Foto, degradê ou fundo liso.", style = JancarType.body.copy(color = c.muted))
         SettingsButton("Escolher papel de parede", accent = true, onClick = onOpen)
     }
 }

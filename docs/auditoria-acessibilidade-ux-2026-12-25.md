@@ -219,7 +219,7 @@ Boas-vindas ──toque──▶ HOME ─┬─ Auto / Música / Rádio / Chamad
 | A12 | Média | Toque | Alvos de 44 dp nos Sensores | Pequeno |
 | A13 | Média | Toque | 5–6 dp entre botões/abas adjacentes | Pequeno |
 | A14 | Média | Botões físicos | D-pad não validado na central | Teste |
-| F2 | Média | Fluxo | 6 botões só de ícone na Home | Pequeno |
+| F2 | Fileira do topo da Home: o 1º toque mostra o nome do botão por 2 s (OBD, Tema claro/escuro, Brilho, Apps, Painel, Apagar tela); o 2º toque no mesmo botão executa. Escolha do dono. Atenção: cada ação agora custa 2 toques; segurar o tema continua abrindo a galeria direto | feito (emulador) |
 | F3 | Média | Fluxo | Dois caminhos para o OBD e três "ajustes" | Pequeno |
 | F4 | Média | Fluxo | Aba Aparência passa da tela (papel de parede escondido) | Pequeno |
 | F5 | Média | Fluxo | Aba Carro longa, interruptores em cartões altos | Pequeno |
@@ -267,4 +267,4 @@ Fica para a próxima rodada: A3, o restante de A4 (telas OBD), A10 (seletor de c
 | F6 | A galeria de temas aberta por Ajustes › Aparência devolve aos Ajustes ao escolher um pacote ou voltar (testado: voltar cai em Aparência) | feito |
 | A11 | Ajustes › Aparência › **Clique sonoro** (desligado por padrão): toca o clique do Android em todo botão que usa `Pressable`. Segue o "sons de toque" do Android; **não ouvido no emulador nem na central** | feito, não ouvido |
 | F2 | Rótulos na fileira do topo da Home | **aguarda decisão do dono** (não cabe rótulo ao lado de 6 botões; opções: rótulo só no botão tocado/segurado, ou 4 botões maiores) |
-| F4, F5 | Aparência ainda rola um pouco (4 cartões); interruptores da aba Carro não foram reagrupados | pendente |
+| F4, F5 | Aparência cabe inteira sem rolar (textos curtos, 4 cartões); na aba Carro os atalhos (OBD, Seu carro) vêm primeiro e os dois interruptores ficam lado a lado | feito |
