@@ -278,3 +278,13 @@ Fica para a próxima rodada: A3, o restante de A4 (telas OBD), A10 (seletor de c
 | A8 | **Modo "Dirigindo"** (`system/DrivingMode`, `ui/nav/DrivingLockScreen`): a 8 km/h ou mais (sai abaixo de 3) Ajustes, OBD e Papel de parede mostram "Disponível com o carro parado", com **Voltar à Home** e **Sou passageiro** (libera até o carro parar). Velocidade **só do OBD**: sem adaptador conectado não trava. Testado no emulador com velocidade falsa (`ThemeSetActivity --ef speed 40`); **não testado no carro** | feito |
 | A15 | Abas dos Ajustes, do OBD e das Viagens marcadas como selecionáveis; títulos "Ajustes" e "OBD" como cabeçalho | feito (sem TalkBack) |
 | U2, U5, A6 | Legibilidade do papel de parede, valor ao tocar nos gráficos, glossário do OBD | **pendente** |
+
+---
+
+## 15. Fase 3 concluída (3.1.0, 2026-12-29)
+
+| Item | O que foi feito | Estado |
+| --- | --- | --- |
+| U5 | Tocar ou arrastar nos gráficos de RAM, temperatura e CPU do Monitor marca a leitura e mostra "há 6 s: 18 %" no título (`ui/settings/ChartPick`). Arrasto vertical continua rolando a tela | feito (emulador) |
+| A6 | Bloco recolhível "O que são estes termos?" na aba Sensores do OBD e no Monitor (`ui/components/HelpNote`, `Glossary`) | feito |
+| U2 | Tela Papel de parede avisa "Fundo muito claro: o relógio e os textos podem ficar difíceis de ler" quando o contraste do texto do tema sobre o fundo escolhido (com o véu de 45%) fica abaixo de 4,5:1 (`profile/WallpaperLegibility`). Só avisa; não escurece sozinho. **Aviso não visto na tela**: nenhum fundo embutido é claro o bastante; coberto por teste de unidade | feito |

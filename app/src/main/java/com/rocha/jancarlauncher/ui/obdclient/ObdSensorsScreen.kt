@@ -125,6 +125,7 @@ fun ObdSensorsBody(
     val filter = rawFilter.valid(available, alerts.size)
     var editing by rememberSaveable { mutableStateOf<Int?>(null) }
 
+    com.rocha.jancarlauncher.ui.components.HelpNote(com.rocha.jancarlauncher.ui.components.Glossary.Obd)
     val line = SensorSummary.statusLine(connected, known.size, alerts.size)
     Row(verticalAlignment = Alignment.CenterVertically) {
         val parts = line.split(" · ")

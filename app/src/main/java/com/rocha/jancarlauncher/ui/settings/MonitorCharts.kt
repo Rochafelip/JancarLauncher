@@ -1,6 +1,9 @@
 package com.rocha.jancarlauncher.ui.settings
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
@@ -61,9 +64,22 @@ fun RingGauge(fraction: Float?, level: MonitorLevel, value: String, label: Strin
  * tracejada no limite de alerta ([threshold]). Eixo fixo em [range].
  */
 @Composable
-fun AreaChart(values: List<Float>, range: ClosedFloatingPointRange<Float>, color: Color, modifier: Modifier = Modifier, threshold: Float? = null) {
+fun AreaChart(
+    values: List<Float>, range: ClosedFloatingPointRange<Float>, color: Color, modifier: Modifier = Modifier, threshold: Float? = null,
+    /** Leitura marcada (toque/arraste); `null` = nenhuma. */ selected: Int? = null, onSelect: ((Int?) -> Unit)? = null,
+) {
     val c = JTheme.colors
-    Canvas(modifier) {
+    val pick = if (onSelect == null) Modifier else Modifier.pointerInput(values.size) {
+        awaitEachGesture {
+            val down = awaitFirstDown()
+            onSelect(ChartPick.indexAt(down.position.x, size.width.toFloat(), values.size))
+            do {
+                val ev = awaitPointerEvent()
+                ev.changes.firstOrNull()?.let { ch -> if (ch.pressed) { onSelect(ChartPick.indexAt(ch.position.x, size.width.toFloat(), values.size)); if (kotlin.math.abs(ch.position.x - down.position.x) > kotlin.math.abs(ch.position.y - down.position.y)) ch.consume() } }
+            } while (ev.changes.any { it.pressed })
+        }
+    }
+    Canvas(modifier.then(pick)) {
         val h = size.height
         drawLine(c.surfaceHover, Offset(0f, h - 1f), Offset(size.width, h - 1f), 2f)
         if (threshold != null) {
@@ -81,6 +97,11 @@ fun AreaChart(values: List<Float>, range: ClosedFloatingPointRange<Float>, color
         drawPath(fill, androidx.compose.ui.graphics.Brush.verticalGradient(listOf(color.copy(alpha = 0.40f), color.copy(alpha = 0.02f))))
         drawPath(line, color, style = Stroke(3f, cap = StrokeCap.Round))
         drawCircle(color, 5.dp.toPx(), Offset(size.width, sparkY(values.last(), range, h)))
+        if (selected != null && selected in values.indices) {
+            val sx = size.width * selected / (values.size - 1)
+            drawLine(c.fg.copy(alpha = 0.7f), Offset(sx, 0f), Offset(sx, h), 2f)
+            drawCircle(c.fg, 6.dp.toPx(), Offset(sx, sparkY(values[selected], range, h)))
+        }
     }
 }
 

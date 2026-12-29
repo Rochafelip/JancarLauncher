@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -101,6 +102,7 @@ fun MonitorSection() {
                 style = JancarType.body.copy(color = c.muted),
             )
         }
+        com.rocha.jancarlauncher.ui.components.HelpNote(com.rocha.jancarlauncher.ui.components.Glossary.Monitor)
         BasicText("Mede a cada 2 s o tempo todo (últimos 10 min); alertas vão para Relatório de erros › Registro agora.", style = JancarType.body.copy(color = c.faint))
     }
 }
@@ -142,9 +144,11 @@ private fun Legend(color: Color, text: String) {
 @Composable
 private fun Chart(title: String, detail: String, values: List<Float>, range: ClosedFloatingPointRange<Float>, level: MonitorLevel, threshold: Float, unit: String) {
     val c = JTheme.colors
+    var selected by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Int?>(null) }
+    val sel = selected?.takeIf { it in values.indices }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        ChartTitle(title, detail)
-        AreaChart(values, range, levelColor(level), Modifier.fillMaxWidth().height(64.dp), threshold)
+        ChartTitle(title, if (sel != null) "%s: %.0f %s".format(ChartPick.agoLabel(sel, values.size, SystemMonitor.PERIOD_MS), values[sel], unit) else detail)
+        AreaChart(values, range, levelColor(level), Modifier.fillMaxWidth().height(64.dp), threshold, sel) { selected = it }
         Row(Modifier.fillMaxWidth()) {
             BasicText(ago(values.size), style = JancarType.body.copy(color = c.faint, fontSize = 14.sp))
             androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))

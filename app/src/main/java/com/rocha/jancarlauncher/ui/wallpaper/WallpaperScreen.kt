@@ -81,6 +81,10 @@ fun WallpaperScreen(current: String?, onChoose: (String?) -> Unit, onBack: () ->
                 Row(Modifier.fillMaxWidth().padding(top = 18.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                     Column(Modifier.width(340.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Preview(shown)
+                        if (com.rocha.jancarlauncher.profile.rememberWallpaperWeak(shown)) BasicText(
+                            "Fundo muito claro: o relógio e os textos podem ficar difíceis de ler.",
+                            style = JancarType.body.copy(color = androidx.compose.ui.graphics.Color(0xFFE0A030), fontSize = 14.sp),
+                        )
                         PhotoPickerSheet(
                             profileId = "wallpaper",
                             label = "Escolher uma foto",

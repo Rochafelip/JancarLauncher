@@ -353,3 +353,13 @@ Pedidos do dono em 2026-12-25. **Só conferido no emulador (JancarCentral32); na
 - **Ajustes em abas** (`SettingsScreen`, `SettingsLayout.pages`): Aparência · Carro · Sistema · Monitor, no desenho da tela OBD; cartão único usa a largura toda; a rolagem volta ao topo a cada aba; a versão fica sob o título.
 - **Papel de parede** (`Screen.Wallpaper`, `ui/wallpaper/WallpaperScreen`, `profile/WallpaperChoice`, `SettingsStore.wallpaper`): separado da foto do carro do perfil. Escolhas: foto do carro (padrão, `null`), foto do usuário (`file:wallpaper-<n>.<ext>` em `filesDir/profile/`, pelo seletor ou pela pasta `fotos`), 6 degradês, liso. Vale para Home, Boas-vindas, Painel, Gaveta e Ajustes (todos via `wallpaperPainter()`, que lê `LocalWallpaperChoice`). **Degradê é bitmap de 2×256, nunca `BrushPainter`**: com `ContentScale.Crop` ele derrubava o app. Abre por Ajustes › Aparência.
 - **Launcher original** (`AppTargets.FACTORY_LAUNCHER`, `DrawerCatalog.factory`): botão no cabeçalho da Gaveta que abre `com.android.launcher3/com.jancar.launcher.act.ActLauncher` sem trocar o padrão (o HOME volta ao nosso). Activity vinda do rollback do `docs/INSTALL.md`; **não conferida na central**.
+
+## 3.0.1 e 3.1.0 (2026-12-29): auditoria de acessibilidade e fluxo
+
+Fases 1–3 de `docs/auditoria-acessibilidade-ux-2026-12-25.md` (status de cada item lá). **Só conferido no emulador.**
+
+- **Contraste**: `faint` e acento do tema claro mais escuros; níveis do Monitor por tema. Confirmações (ZERAR, Apagar tudo) armam por 5 s com contagem (`ui/components/ArmCountdown`).
+- **Ajustes**: aba lembrada no `AppRoot` (`settingsTab`); galeria aberta pelos Ajustes volta a eles (`themesFromSettings`); Aparência cabe sem rolar; aba Carro com atalhos primeiro e os 2 interruptores juntos; **clique sonoro** opcional (`SettingsStore.clickSound`, `LocalClickSound`, no `Pressable`).
+- **Home**: botões do topo com **dica ao tocar** (1º toque mostra o nome por 2 s, o 2º executa; decisão do dono). Segurar o tema continua abrindo a galeria.
+- **Modo "Dirigindo"** (`system/DrivingMode`, `ui/nav/DrivingLockScreen`): ≥ 8 km/h (sai < 3) trava Ajustes, OBD e Papel de parede, com "Voltar à Home" e "Sou passageiro". Velocidade só do OBD (sem adaptador, não trava). Debug: `ThemeSetActivity --ef speed N`.
+- **Monitor/OBD**: toque no gráfico mostra o valor do instante; glossário recolhível; Papel de parede avisa fundo claro demais.
