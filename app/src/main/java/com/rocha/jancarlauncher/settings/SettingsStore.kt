@@ -20,6 +20,8 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     private val preNightBrightnessKey = intPreferencesKey("pre_night_brightness")
 
     private val driveModeKey = stringPreferencesKey("drive_mode")
+    private val shiftDailyKey = androidx.datastore.preferences.core.intPreferencesKey("shift_daily")
+    private val shiftSportKey = androidx.datastore.preferences.core.intPreferencesKey("shift_sport")
     private val fuelBlendKey = stringPreferencesKey("fuel_blend")
     private val homeLayoutKey = stringPreferencesKey("home_layout")
     private val uiSizeKey = stringPreferencesKey("ui_size")
@@ -161,6 +163,10 @@ class SettingsStore(private val ds: DataStore<Preferences>) {
     /** Modo do aviso de troca do Painel (nome do `DashModel.DriveMode`); null = nunca escolheu. */
     val driveMode: Flow<String?> = ds.data.map { it[driveModeKey] }
     suspend fun setDriveMode(name: String) { ds.edit { it[driveModeKey] = name } }
+    /** Ponto de troca ajustado no Painel (null = padrão do modo). */
+    val shiftDaily: Flow<Int?> = ds.data.map { it[shiftDailyKey] }
+    val shiftSport: Flow<Int?> = ds.data.map { it[shiftSportKey] }
+    suspend fun setShiftPoint(modeName: String, rpm: Int) { ds.edit { it[if (modeName == "Sport") shiftSportKey else shiftDailyKey] = rpm } }
     /** Brilho (%) escolhido pelo usuário no launcher; null = nunca escolheu (não mexer no brilho da central). */
     val userBrightness: Flow<Int?> = ds.data.map { it[userBrightnessKey] }
     val lastBootCount: Flow<Int?> = ds.data.map { it[bootCountKey] }

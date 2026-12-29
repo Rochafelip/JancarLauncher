@@ -24,9 +24,12 @@ object DashModel {
      * ficavam parecidos).
      * Só o modo bravo mostra a faixa amarela "SHIFT"; o dia a dia avisa só com cor.
      */
-    enum class DriveMode(val label: String, val shiftRpm: Int, val shiftBanner: Boolean) {
+    enum class DriveMode(val label: String, val defaultShiftRpm: Int, val shiftBanner: Boolean) {
         Daily("DIA A DIA", 3000, shiftBanner = false),
         Sport("BRAVO", 3850, shiftBanner = true);
+
+        /** Ponto de troca atual: o padrão acima, ou o que o motorista ajustou no Painel (ver [ShiftPoints]). */
+        val shiftRpm: Int get() = ShiftPoints.of(this)
 
         fun next(): DriveMode = entries[(ordinal + 1) % entries.size]
 

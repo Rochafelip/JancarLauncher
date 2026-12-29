@@ -126,3 +126,47 @@ private fun PanelButton(label: String, accent: Boolean = false, enabled: Boolean
     ) { BasicText(label, style = JancarType.chip.copy(color = if (enabled) c.fg else c.faint, letterSpacing = 1.sp)) }
 }
 
+
+/** Ponto de troca do [mode] (rpm): −/+ de 100 em 100, "Padrão" volta ao valor de fábrica do modo. O aviso âmbar começa 500 rpm antes. */
+@Composable
+fun ShiftPointPanel(mode: DashModel.DriveMode, onChange: (Int) -> Unit, onClose: () -> Unit) {
+    val c = JTheme.colors
+    val rpm = mode.shiftRpm
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.55f))
+            .noFocus().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose),
+        contentAlignment = Alignment.Center,
+    ) {
+        val shape = RoundedCornerShape(Dimens.RadiusPanel)
+        Column(
+            Modifier
+                .width(480.dp)
+                .clip(shape)
+                .background(c.surface.copy(alpha = 1f))
+                .border(1.dp, c.surfaceBorder, shape)
+                .trapFocus()
+                .noFocus().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
+                .padding(horizontal = 28.dp, vertical = 22.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            BasicText("PONTO DE TROCA · ${mode.label}", style = JancarType.caption.copy(color = c.muted))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Step("−", "Diminuir ponto de troca") { onChange(ShiftPoints.step(rpm, -ShiftPoints.STEP_RPM)) }
+                BasicText(
+                    "$rpm rpm",
+                    style = JancarType.panelTitle.copy(color = c.fg, fontWeight = FontWeight.W600, fontSize = 26.sp, textAlign = TextAlign.Center),
+                    modifier = Modifier.width(210.dp),
+                )
+                Step("+", "Aumentar ponto de troca") { onChange(ShiftPoints.step(rpm, +ShiftPoints.STEP_RPM)) }
+            }
+            BasicText("Fica âmbar a partir de ${rpm - DashModel.SHIFT_APPROACH_RPM} rpm.", style = JancarType.body.copy(color = c.muted, fontSize = 16.sp))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                PanelButton("Padrão (${mode.defaultShiftRpm})", enabled = rpm != mode.defaultShiftRpm) { onChange(mode.defaultShiftRpm) }
+                PanelButton("OK", accent = true, initialFocus = true, onClick = onClose)
+            }
+        }
+    }
+}

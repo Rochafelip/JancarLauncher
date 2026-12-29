@@ -15,6 +15,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -190,6 +191,11 @@ fun DashRoute(onBack: () -> Unit, onOpenCar: () -> Unit = {}) {
         state, connected, onBack, canConnected, canDash, canCabin, canLights,
         mode = DashModel.DriveMode.fromName(savedMode),
         onModeChange = { scope.launch { app.settings.setDriveMode(it.name) } },
+        onShiftChange = { rpm ->
+            val m = DashModel.DriveMode.fromName(savedMode)
+            ShiftPoints.set(m, rpm)
+            scope.launch { app.settings.setShiftPoint(m.name, ShiftPoints.of(m)) }
+        },
         onOpenCar = onOpenCar,
         obdLive = obdLive,
         obdTrip = obdTrip,
@@ -216,6 +222,8 @@ fun DashScreen(
     canLights: Lights? = null,
     mode: DashModel.DriveMode = DashModel.DriveMode.Daily,
     onModeChange: (DashModel.DriveMode) -> Unit = {},
+    /** Novo ponto de troca (rpm) do [mode] atual, ajustado pelo painel do botão de modo. */
+    onShiftChange: (Int) -> Unit = {},
     /** Abre a tela do Carro (botão do topo ou toque no desenho das portas). */
     onOpenCar: () -> Unit = {},
     obdLive: ObdClient.Live = ObdClient.Live(),
@@ -234,6 +242,8 @@ fun DashScreen(
     onSpeedLimitChange: (Int?) -> Unit = {},
 ) {
     var limitOpen by remember { mutableStateOf(false) }
+    var shiftOpen by remember { mutableStateOf(false) }
+    BackHandler(enabled = shiftOpen) { shiftOpen = false }
     BackHandler(enabled = limitOpen) { limitOpen = false }
     var diagnostics by remember { mutableStateOf(false) }
     var pricesOpen by remember { mutableStateOf(false) }
@@ -315,7 +325,7 @@ fun DashScreen(
                 Spacer(Modifier.width(12.dp))
                 JIconButton(JIcons.Vehicle, "Carro", onOpenCar)
                 Spacer(Modifier.width(12.dp))
-                ModeButton(mode) { onModeChange(mode.next()) }
+                ModeButton(mode, onLongClick = { shiftOpen = true }) { onModeChange(mode.next()) }
             }
 
             Spacer(Modifier.height(14.dp))
@@ -440,6 +450,7 @@ fun DashScreen(
         }
         }
 
+        if (shiftOpen) ShiftPointPanel(mode, onChange = onShiftChange, onClose = { shiftOpen = false })
         if (limitOpen) {
             SpeedLimitPanel(speedLimit, onChange = onSpeedLimitChange, onClose = { limitOpen = false })
         }
@@ -708,7 +719,7 @@ private fun ShiftBanner(blink: State<Float>?) {
 
 /** Botão do modo de condução (alterna dia a dia ↔ bravo); o nome do modo atual fica escrito nele. */
 @Composable
-internal fun ModeButton(mode: DashModel.DriveMode, onClick: () -> Unit) {
+internal fun ModeButton(mode: DashModel.DriveMode, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
     val c = JTheme.colors
     val accent = if (mode == DashModel.DriveMode.Sport) dash.warn else c.fg
     Row(
@@ -716,13 +727,13 @@ internal fun ModeButton(mode: DashModel.DriveMode, onClick: () -> Unit) {
             .height(Dimens.MinTouch)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(c.surface)
-            .focusRing().clickable(onClickLabel = "Trocar modo de condução", role = Role.Button, onClick = onClick)
+            .focusRing().combinedClickable(onClickLabel = "Trocar modo de condução", role = Role.Button, onLongClickLabel = if (onLongClick != null) "Ajustar o ponto de troca" else null, onLongClick = onLongClick, onClick = onClick)
             .padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         JIcon(JIcons.Gauge, tint = accent, size = 20.dp)
         Spacer(Modifier.width(10.dp))
-        BasicText(mode.label, style = JancarType.chip.copy(color = accent, letterSpacing = 1.sp))
+        BasicText(if (onLongClick != null) "${mode.label} · ${mode.shiftRpm}" else mode.label, style = JancarType.chip.copy(color = accent, letterSpacing = 1.sp))
     }
 }
 

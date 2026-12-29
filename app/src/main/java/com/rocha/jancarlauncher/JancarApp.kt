@@ -20,6 +20,7 @@ import com.rocha.jancarlauncher.power.SharedPrefsScreenOffStore
 import com.rocha.jancarlauncher.power.WakeWelcomeTracker
 import com.rocha.jancarlauncher.settings.SettingsStore
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import com.rocha.jancarlauncher.system.CrashStore
 import com.rocha.jancarlauncher.system.RingLog
 import com.rocha.jancarlauncher.system.SpeedAlarm
@@ -114,6 +115,9 @@ class JancarApp : Application() {
         ScreenStateTracker(this, wakeTracker).register()
         speedAlarm.start()
         systemMonitor.start()
+        // Ponto de troca de cada modo (ajustado no Painel): vale em todo o app, inclusive na faixa sobre o Android Auto.
+        appScope.launch { settings.shiftDaily.collect { com.rocha.jancarlauncher.ui.dash.ShiftPoints.set(com.rocha.jancarlauncher.ui.dash.DashModel.DriveMode.Daily, it ?: com.rocha.jancarlauncher.ui.dash.DashModel.DriveMode.Daily.defaultShiftRpm) } }
+        appScope.launch { settings.shiftSport.collect { com.rocha.jancarlauncher.ui.dash.ShiftPoints.set(com.rocha.jancarlauncher.ui.dash.DashModel.DriveMode.Sport, it ?: com.rocha.jancarlauncher.ui.dash.DashModel.DriveMode.Sport.defaultShiftRpm) } }
         wheelKeys.register()
         // Antes de qualquer tela: o AppRoot grava o pacote de tema na 1ª abertura e isso já contaria como "instalação antiga".
         runCatching {
