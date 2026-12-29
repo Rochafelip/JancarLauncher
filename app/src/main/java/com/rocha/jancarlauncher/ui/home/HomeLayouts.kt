@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -172,7 +173,7 @@ fun HomeParts.StatusLine(showLabel: Boolean = true) {
 @Composable
 fun HomeParts.TopButtons(requested: Dp = Dimens.TopButton, iconSize: Dp = Dimens.TopButtonIcon, vertical: Boolean = false) {
     val size = TopButtonMetrics.clamp(requested.value).dp
-    // Dica ao tocar (F2 da auditoria): o 1º toque mostra o nome do botão por 2 s, o 2º (no mesmo botão) age.
+    // Dica ao segurar (F2 da auditoria; o dono preferiu isso a "tocar duas vezes"): o toque age na hora, segurar mostra o nome por 2 s.
     var hint by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(hint) { if (hint != null) { kotlinx.coroutines.delay(2000); hint = null } }
     val groups: List<@Composable () -> Unit> = listOf(
@@ -194,7 +195,7 @@ fun HomeParts.TopButtons(requested: Dp = Dimens.TopButton, iconSize: Dp = Dimens
     }
 }
 
-/** Botão do topo com dica: o 1º toque mostra [label] embaixo; tocar de novo enquanto ela aparece executa [onClick]. */
+/** Botão do topo: um toque executa; segurar mostra [label] por 2 s (só o botão de tema usa o segurar para abrir a galeria). */
 @Composable
 private fun HintButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, description: String, onClick: () -> Unit,
@@ -203,8 +204,8 @@ private fun HintButton(
     val c = JTheme.colors
     Box {
         JIconButton(
-            icon, description, { if (hint == label) { setHint(null); onClick() } else setHint(label) },
-            size = size, iconSize = iconSize, onLongClick = onLongClick,
+            icon, description, onClick,
+            size = size, iconSize = iconSize, onLongClick = onLongClick ?: { setHint(label) },
         )
         if (hint == label) {
             BasicText(
@@ -213,8 +214,11 @@ private fun HintButton(
                 maxLines = 1, softWrap = false,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
-                    .wrapContentSize(Alignment.TopCenter, unbounded = true)
-                    .offset(y = size + 6.dp)
+                    // Não entra no layout (0×0): a dica não empurra os botões vizinhos.
+                    .layout { m, cons ->
+                        val p = m.measure(cons.copy(minWidth = 0, minHeight = 0, maxWidth = androidx.compose.ui.unit.Constraints.Infinity, maxHeight = androidx.compose.ui.unit.Constraints.Infinity))
+                        layout(0, 0) { p.place(-p.width / 2, -p.height - 4.dp.roundToPx()) }
+                    }
                     .clip(RoundedCornerShape(8.dp))
                     .background(c.surface)
                     .padding(horizontal = 10.dp, vertical = 6.dp),

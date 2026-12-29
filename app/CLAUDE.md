@@ -360,6 +360,6 @@ Fases 1–3 de `docs/auditoria-acessibilidade-ux-2026-12-25.md` (status de cada 
 
 - **Contraste**: `faint` e acento do tema claro mais escuros; níveis do Monitor por tema. Confirmações (ZERAR, Apagar tudo) armam por 5 s com contagem (`ui/components/ArmCountdown`).
 - **Ajustes**: aba lembrada no `AppRoot` (`settingsTab`); galeria aberta pelos Ajustes volta a eles (`themesFromSettings`); Aparência cabe sem rolar; aba Carro com atalhos primeiro e os 2 interruptores juntos; **clique sonoro** opcional (`SettingsStore.clickSound`, `LocalClickSound`, no `Pressable`).
-- **Home**: botões do topo com **dica ao tocar** (1º toque mostra o nome por 2 s, o 2º executa; decisão do dono). Segurar o tema continua abrindo a galeria.
+- **Home**: botões do topo com **dica ao segurar** (o toque age na hora; segurar mostra o nome por 2 s acima do botão, sem mexer no layout; o dono testou "tocar duas vezes" e preferiu isto). Segurar o tema continua abrindo a galeria.
 - **Modo "Dirigindo"** (`system/DrivingMode`, `ui/nav/DrivingLockScreen`): ≥ 8 km/h (sai < 3) trava Ajustes, OBD e Papel de parede, com "Voltar à Home" e "Sou passageiro". Velocidade só do OBD (sem adaptador, não trava). Debug: `ThemeSetActivity --ef speed N`.
 - **Monitor/OBD**: toque no gráfico mostra o valor do instante; glossário recolhível; Papel de parede avisa fundo claro demais.
