@@ -1,6 +1,7 @@
 package com.rocha.jancarlauncher.ui.obd
 
 import com.rocha.jancarlauncher.ui.components.focusRing
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -37,6 +38,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -74,7 +77,7 @@ fun ObdScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     JIconButton(JIcons.Back, "Voltar", onBack, size = 52.dp, iconSize = 22.dp)
                     Spacer(Modifier.width(16.dp))
-                    BasicText("OBD", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
+                    BasicText("OBD", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp), modifier = Modifier.semantics { heading() })
                     Spacer(Modifier.weight(1f))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         ObdTab.entries.forEach { t -> TabChip(t.label, t == tab) { tab = t } }
@@ -104,7 +107,7 @@ private fun TabChip(label: String, selected: Boolean, onClick: () -> Unit) {
             .heightIn(min = 52.dp)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(if (selected) c.accent.copy(alpha = 0.25f) else c.surface)
-            .focusRing().clickable(role = Role.Tab, onClick = onClick)
+            .focusRing().selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center,
     ) {

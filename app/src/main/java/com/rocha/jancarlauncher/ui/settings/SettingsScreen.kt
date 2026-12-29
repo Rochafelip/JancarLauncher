@@ -1,6 +1,7 @@
 package com.rocha.jancarlauncher.ui.settings
 
 import com.rocha.jancarlauncher.ui.components.focusRing
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -40,6 +41,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,7 +76,7 @@ fun SettingsScreen(onBack: () -> Unit, sections: List<SettingsEntry>, tab: Int =
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     JIconButton(JIcons.Back, "Voltar para a tela inicial", onBack, size = 52.dp, iconSize = 22.dp)
                     Column {
-                        BasicText("Ajustes", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
+                        BasicText("Ajustes", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp), modifier = Modifier.semantics { heading() })
                         BasicText("Versão ${BuildConfig.VERSION_NAME}", style = JancarType.body.copy(color = c.faint, fontSize = 14.sp))
                     }
                     Spacer(Modifier.weight(1f))
@@ -122,7 +125,7 @@ private fun SettingsTab(label: String, selected: Boolean, onClick: () -> Unit) {
             .heightIn(min = 52.dp)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(if (selected) c.accent.copy(alpha = 0.25f) else c.surface)
-            .focusRing().clickable(role = Role.Tab, onClick = onClick)
+            .focusRing().selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,
     ) {

@@ -83,6 +83,15 @@ fun AppRoot(
     /** A galeria foi aberta pelos Ajustes: ao fechar, volta para eles (F6 da auditoria). */
     var themesFromSettings by remember { mutableStateOf(false) }
     var setupRequest by remember { mutableStateOf(false) }
+    // Modo "Dirigindo" (A8): andando, Ajustes/OBD/Papel de parede travam; "Sou passageiro" libera até o carro parar.
+    var driving by remember { mutableStateOf(false) }
+    var passenger by remember { mutableStateOf(false) }
+    val drivingApp = androidx.compose.ui.platform.LocalContext.current.applicationContext as com.rocha.jancarlauncher.JancarApp
+    LaunchedEffect(Unit) {
+        val rule = com.rocha.jancarlauncher.system.DrivingMode()
+        drivingApp.obd.live.map { it.speedKmh }.distinctUntilChanged().collect { driving = rule.update(it) }
+    }
+    LaunchedEffect(driving) { if (!driving) passenger = false }
     var brightnessPercent by remember { mutableIntStateOf(brightness.currentSystemPercent()) }
     val scope = rememberCoroutineScope()
     val clock by rememberClock()
@@ -336,7 +345,10 @@ fun AppRoot(
             transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(180)) },
             label = "screen",
         ) { targetScreen ->
-            when (targetScreen) {
+            if (driving && !passenger && com.rocha.jancarlauncher.system.DrivingMode.locks(targetScreen)) com.rocha.jancarlauncher.ui.nav.DrivingLockScreen(
+                onHome = { screen = Screen.Home },
+                onPassenger = { passenger = true },
+            ) else when (targetScreen) {
             Screen.Welcome -> WelcomeScreen(clock) {
                 screen = Screen.Home
                 scope.launch { settings.setLastBootCount(bootCount) }

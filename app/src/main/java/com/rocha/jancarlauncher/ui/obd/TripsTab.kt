@@ -1,5 +1,6 @@
 package com.rocha.jancarlauncher.ui.obd
 
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -228,7 +229,7 @@ private fun PeriodChip(label: String, selected: Boolean, onClick: () -> Unit) {
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(Dimens.RadiusButton))
             .background(if (selected) c.accent.copy(alpha = 0.25f) else c.surfaceHover)
-            .focusRing().clickable(role = Role.Tab, onClick = onClick)
+            .focusRing().selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center,
     ) {

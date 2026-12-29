@@ -10,7 +10,7 @@ import kotlinx.coroutines.runBlocking
  * Só debug: troca o tema sem abrir a galeria (para fotografar os 6 pacotes).
  * `adb shell am start -n com.rocha.jancarlauncher/.ThemeSetActivity --es preset Grade` (nome do HomeLayout: aplica o
  * pacote inteiro, Home + variações). `--es layout Grade` troca só o Home; `--es style drawer=Grade` só uma variação
- * (chaves: welcome, drawer, alert, shift, empty, light_dash). `--es size Normal|Grande|Extra` troca o Tamanho da interface.
+ * `--ef speed 40` finge velocidade do OBD (modo Dirigindo).  * (chaves: welcome, drawer, alert, shift, empty, light_dash). `--es size Normal|Grande|Extra` troca o Tamanho da interface.
  */
 class ThemeSetActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,6 +25,7 @@ class ThemeSetActivity : Activity() {
             intent.getStringExtra("layout")?.let { settings.setHomeLayout(HomeLayout.fromName(it).name) }
             intent.getStringExtra("style")?.split("=", limit = 2)?.takeIf { it.size == 2 }?.let { (k, v) -> settings.setScreenStyle(k, v) }
         }
+        if (intent.hasExtra("speed")) (application as JancarApp).obd.debugSpeed(intent.getFloatExtra("speed", 0f))
         finish()
     }
 }

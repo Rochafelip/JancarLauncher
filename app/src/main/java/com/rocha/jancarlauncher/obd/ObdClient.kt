@@ -75,6 +75,9 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
 
     private val _live = MutableStateFlow(Live())
     val live: StateFlow<Live> = _live
+
+    /** Só para a prévia de debug (`ThemeSetActivity --ef speed N`): finge a velocidade lida pelo OBD. */
+    fun debugSpeed(kmh: Float) { _live.value = _live.value.copy(speedKmh = kmh) }
     private val _trip = MutableStateFlow(Trip())
     val trip: StateFlow<Trip> = _trip
 

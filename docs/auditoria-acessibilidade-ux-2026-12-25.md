@@ -268,3 +268,13 @@ Fica para a próxima rodada: A3, o restante de A4 (telas OBD), A10 (seletor de c
 | A11 | Ajustes › Aparência › **Clique sonoro** (desligado por padrão): toca o clique do Android em todo botão que usa `Pressable`. Segue o "sons de toque" do Android; **não ouvido no emulador nem na central** | feito, não ouvido |
 | F2 | Rótulos na fileira do topo da Home | **aguarda decisão do dono** (não cabe rótulo ao lado de 6 botões; opções: rótulo só no botão tocado/segurado, ou 4 botões maiores) |
 | F4, F5 | Aparência cabe inteira sem rolar (textos curtos, 4 cartões); na aba Carro os atalhos (OBD, Seu carro) vêm primeiro e os dois interruptores ficam lado a lado | feito |
+
+---
+
+## 14. Status da Fase 3 (2026-12-29, parcial)
+
+| Item | O que foi feito | Estado |
+| --- | --- | --- |
+| A8 | **Modo "Dirigindo"** (`system/DrivingMode`, `ui/nav/DrivingLockScreen`): a 8 km/h ou mais (sai abaixo de 3) Ajustes, OBD e Papel de parede mostram "Disponível com o carro parado", com **Voltar à Home** e **Sou passageiro** (libera até o carro parar). Velocidade **só do OBD**: sem adaptador conectado não trava. Testado no emulador com velocidade falsa (`ThemeSetActivity --ef speed 40`); **não testado no carro** | feito |
+| A15 | Abas dos Ajustes, do OBD e das Viagens marcadas como selecionáveis; títulos "Ajustes" e "OBD" como cabeçalho | feito (sem TalkBack) |
+| U2, U5, A6 | Legibilidade do papel de parede, valor ao tocar nos gráficos, glossário do OBD | **pendente** |
