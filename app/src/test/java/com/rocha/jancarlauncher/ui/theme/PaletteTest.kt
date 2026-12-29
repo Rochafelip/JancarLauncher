@@ -12,7 +12,7 @@ class PaletteTest {
         assertEquals(Color(0xFF0A0B0F), DarkColors.bg)
         assertEquals(Color(0xFFEEF0F2), DarkColors.fg)
         assertEquals(Color(0xFF888D94), DarkColors.muted)
-        assertEquals(Color(0xFF53565C), DarkColors.faint)
+        assertEquals(Color(0xFF7C8188), DarkColors.faint)
         assertEquals(Color(0xFF15161B), DarkColors.surface)
         assertEquals(Color(0xFF1C1E24), DarkColors.surfaceHover)
         assertEquals(Color(0xFFC9CDD3), DarkColors.icon)
@@ -23,7 +23,7 @@ class PaletteTest {
         assertEquals(Color(0xFFF1F2F4), LightColors.bg)
         assertEquals(Color(0xFF16181C), LightColors.fg)
         assertEquals(Color(0xFF696D73), LightColors.muted)
-        assertEquals(Color(0xFF9A9DA3), LightColors.faint)
+        assertEquals(Color(0xFF6B6F75), LightColors.faint)
         assertEquals(Color(0xFFFBFBFC), LightColors.surface)
         assertEquals(Color(0xFFE9EAED), LightColors.surfaceHover)
         assertEquals(Color(0xFF3B3E44), LightColors.icon)
@@ -32,7 +32,7 @@ class PaletteTest {
     @Test
     fun accent_isSteelBlueInBothThemes() {
         assertEquals(Color(0xFF6FA3D8), DarkColors.accent)
-        assertEquals(Color(0xFF6FA3D8), LightColors.accent)
+        assertEquals(Color(0xFF2F6BA8), LightColors.accent)
     }
 
     @Test

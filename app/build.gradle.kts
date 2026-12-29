@@ -13,8 +13,8 @@ android {
         applicationId = "com.rocha.jancarlauncher"
         minSdk = 27
         targetSdk = 36
-        versionCode = 56
-        versionName = "3.0.0"
+        versionCode = 57
+        versionName = "3.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

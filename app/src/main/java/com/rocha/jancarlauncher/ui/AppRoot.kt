@@ -75,6 +75,8 @@ fun AppRoot(
     var brightnessOpen by rememberSaveable { mutableStateOf(false) }
     // Para onde voltam as telas do OBD: Ajustes (de onde abrem) ou a Home (atalho do topo).
     var obdReturn by remember { mutableStateOf<Screen>(Screen.Settings) }
+    // Aba aberta nos Ajustes: fica aqui (não dentro da tela) para voltar do OBD/assistente/papel de parede cair na mesma aba.
+    var settingsTab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }
     // Ajustes › Escolher tema: volta à Home e abre a galeria (consumido pela Home).
     var themesRequest by remember { mutableStateOf(false) }
     var setupRequest by remember { mutableStateOf(false) }
@@ -381,6 +383,8 @@ fun AppRoot(
             )
             Screen.Settings -> com.rocha.jancarlauncher.ui.settings.SettingsScreen(
                 onBack = { screen = Screen.Home },
+                tab = settingsTab,
+                onTabChange = { settingsTab = it },
                 sections = listOf(
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Group("Aparência"),
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.ThemeSection(

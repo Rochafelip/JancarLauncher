@@ -75,7 +75,7 @@ fun WallpaperScreen(current: String?, onChoose: (String?) -> Unit, onBack: () ->
                     JIconButton(JIcons.Back, "Voltar", onBack, size = 52.dp, iconSize = 22.dp)
                     Column {
                         BasicText("Papel de parede", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
-                        BasicText("Atual: $label", style = JancarType.body.copy(color = c.faint, fontSize = 13.sp))
+                        BasicText("Atual: $label", style = JancarType.body.copy(color = c.faint, fontSize = 14.sp))
                     }
                 }
                 Row(Modifier.fillMaxWidth().padding(top = 18.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {

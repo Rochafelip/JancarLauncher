@@ -20,14 +20,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.rocha.jancarlauncher.ui.components.sparkY
 import com.rocha.jancarlauncher.ui.theme.JTheme
+import com.rocha.jancarlauncher.ui.theme.isLight
 import com.rocha.jancarlauncher.ui.theme.JancarType
 
 @Composable
-internal fun levelColor(l: MonitorLevel): Color = when (l) {
-    MonitorLevel.Ok -> Color(0xFF4CAF7A)
-    MonitorLevel.Warn -> Color(0xFFE0A030)
-    MonitorLevel.Bad -> Color(0xFFE05050)
-    MonitorLevel.None -> JTheme.colors.faint
+internal fun levelColor(l: MonitorLevel): Color {
+    val light = JTheme.colors.isLight
+    return when (l) {
+        // Tema claro: versões escuras (contraste ≥ 4,9:1 com o cartão; o âmbar e o verde de antes davam 2,2 e 2,6).
+        MonitorLevel.Ok -> if (light) Color(0xFF1E7A4C) else Color(0xFF4CAF7A)
+        MonitorLevel.Warn -> if (light) Color(0xFF9A6200) else Color(0xFFE0A030)
+        MonitorLevel.Bad -> if (light) Color(0xFFC0392B) else Color(0xFFE05050)
+        MonitorLevel.None -> JTheme.colors.faint
+    }
 }
 
 /** Medidor em arco (270°): [fraction] 0..1 (null = sem dado, arco vazio), valor grande no meio e o nome embaixo. */

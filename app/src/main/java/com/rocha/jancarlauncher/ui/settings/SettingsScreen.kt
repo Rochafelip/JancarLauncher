@@ -62,10 +62,9 @@ import com.rocha.jancarlauncher.ui.theme.JancarType
  * a versão instalada fica ao lado do título.
  */
 @Composable
-fun SettingsScreen(onBack: () -> Unit, sections: List<SettingsEntry>, initialTab: Int = 0) {
+fun SettingsScreen(onBack: () -> Unit, sections: List<SettingsEntry>, tab: Int = 0, onTabChange: (Int) -> Unit = {}) {
     val c = JTheme.colors
     val pages = remember(sections) { SettingsLayout.pages(sections.map { it is SettingsEntry.Group }) }
-    var tab by rememberSaveable { mutableIntStateOf(initialTab) }
     val page = pages.getOrNull(tab.coerceIn(0, (pages.size - 1).coerceAtLeast(0)))
     Box(Modifier.fillMaxSize().background(c.bg)) {
         PhotoBackdrop(dim = 0.86f)
@@ -75,13 +74,13 @@ fun SettingsScreen(onBack: () -> Unit, sections: List<SettingsEntry>, initialTab
                     JIconButton(JIcons.Back, "Voltar para a tela inicial", onBack, size = 52.dp, iconSize = 22.dp)
                     Column {
                         BasicText("Ajustes", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
-                        BasicText("Versão ${BuildConfig.VERSION_NAME}", style = JancarType.body.copy(color = c.faint, fontSize = 13.sp))
+                        BasicText("Versão ${BuildConfig.VERSION_NAME}", style = JancarType.body.copy(color = c.faint, fontSize = 14.sp))
                     }
                     Spacer(Modifier.weight(1f))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         pages.forEachIndexed { i, p ->
                             val title = (p.headerIndex?.let { sections[it] } as? SettingsEntry.Group)?.title ?: "Geral"
-                            SettingsTab(title, i == tab) { tab = i }
+                            SettingsTab(title, i == tab) { onTabChange(i) }
                         }
                     }
                 }

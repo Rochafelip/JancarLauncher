@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -133,18 +134,20 @@ private fun Caption(text: String) {
     BasicText(text, style = JancarType.caption.copy(color = JTheme.colors.faint, fontSize = 13.sp))
 }
 
-/** ZERAR com confirmação: o 1º toque arma ("ZERAR?" em âmbar por 3 s), o 2º zera — um toque sem querer não apaga a viagem. */
+/** ZERAR com confirmação: o 1º toque arma ("ZERAR? 5" em âmbar, com contagem, por 5 s), o 2º zera — um toque sem querer não apaga a viagem. */
 @Composable
 private fun ResetButton(onReset: () -> Unit) {
     val c = JTheme.colors
     var armed by remember { mutableStateOf(false) }
-    LaunchedEffect(armed) { if (armed) { delay(3_000); armed = false } }
+    val armLeft = com.rocha.jancarlauncher.ui.components.armSecondsLeft(armed) { armed = false }
     val shape = RoundedCornerShape(Dimens.RadiusButton)
     BasicText(
-        if (armed) "ZERAR?" else "ZERAR",
+        if (armed) "ZERAR? $armLeft" else "ZERAR",
         maxLines = 1, softWrap = false,
         style = JancarType.chip.copy(color = if (armed) dash.warn else c.fg, fontSize = 14.sp, letterSpacing = 1.sp),
         modifier = Modifier
+            // Armado, o rótulo ganha a contagem e pode passar da largura que sobra no Extra: deixa transbordar em vez de cortar o número.
+            .wrapContentWidth(Alignment.Start, unbounded = true)
             .clip(shape)
             .background(c.surface)
             .border(1.dp, if (armed) dash.warn else c.surfaceHover, shape)

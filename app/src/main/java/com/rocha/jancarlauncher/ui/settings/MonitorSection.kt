@@ -113,7 +113,7 @@ private fun ChartTitle(title: String, detail: String) {
     val c = JTheme.colors
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         BasicText(title, style = JancarType.chip.copy(color = c.fg))
-        if (detail.isNotEmpty()) BasicText(detail, style = JancarType.body.copy(color = c.muted, fontSize = 15.sp))
+        if (detail.isNotEmpty()) BasicText(detail, style = JancarType.body.copy(color = c.muted, fontSize = 16.sp))
     }
 }
 
@@ -123,9 +123,9 @@ private fun TimeAxis(points: Int) {
     val span = (points * SystemMonitor.PERIOD_MS / 1000).toInt()
     val left = ago(points)
     Row(Modifier.fillMaxWidth()) {
-        BasicText(left, style = JancarType.body.copy(color = c.faint, fontSize = 13.sp))
+        BasicText(left, style = JancarType.body.copy(color = c.faint, fontSize = 14.sp))
         androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
-        BasicText("agora", style = JancarType.body.copy(color = c.faint, fontSize = 13.sp))
+        BasicText("agora", style = JancarType.body.copy(color = c.faint, fontSize = 14.sp))
     }
 }
 
@@ -146,11 +146,11 @@ private fun Chart(title: String, detail: String, values: List<Float>, range: Clo
         ChartTitle(title, detail)
         AreaChart(values, range, levelColor(level), Modifier.fillMaxWidth().height(64.dp), threshold)
         Row(Modifier.fillMaxWidth()) {
-            BasicText(ago(values.size), style = JancarType.body.copy(color = c.faint, fontSize = 13.sp))
+            BasicText(ago(values.size), style = JancarType.body.copy(color = c.faint, fontSize = 14.sp))
             androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
             if (values.isNotEmpty()) BasicText(
                 "mín %.0f  ·  média %.0f  ·  máx %.0f %s  ·  alerta em %.0f".format(values.min(), values.average(), values.max(), unit, threshold),
-                style = JancarType.body.copy(color = c.muted, fontSize = 13.sp),
+                style = JancarType.body.copy(color = c.muted, fontSize = 14.sp),
             )
         }
     }
@@ -179,6 +179,6 @@ private fun PhoneBlock(projection: String?) {
             if (phones.isNotEmpty()) "Bluetooth: ${phones.joinToString()}" else "Bluetooth: nenhum celular conectado")
         Legend(if (usb) levelColor(MonitorLevel.Ok) else c.faint, if (usb) "Cabo USB: aparelho ligado" else "Cabo USB: nada ligado")
         Legend(if (projection != null) c.accent else c.faint, if (projection != null) "$projection na frente agora" else "Android Auto/CarPlay: não está na frente")
-        BasicText("O Android só informa o nome do celular; bateria e sinal dele não chegam à central.", style = JancarType.body.copy(color = c.faint, fontSize = 13.sp))
+        BasicText("O Android só informa o nome do celular; bateria e sinal dele não chegam à central.", style = JancarType.body.copy(color = c.faint, fontSize = 14.sp))
     }
 }

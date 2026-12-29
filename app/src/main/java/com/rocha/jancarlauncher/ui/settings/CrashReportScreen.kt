@@ -50,7 +50,7 @@ fun CrashReportSection() {
     val crashes = remember(version) { app.crashes.list() }
     var open by remember { mutableStateOf<String?>(null) }
     var armed by remember { mutableStateOf(false) }
-    LaunchedEffect(armed) { if (armed) { delay(3_000); armed = false } }
+    val armLeft = com.rocha.jancarlauncher.ui.components.armSecondsLeft(armed) { armed = false }
 
     SettingsCard("Relatório de erros") {
         if (crashes.isEmpty()) {
@@ -61,7 +61,7 @@ fun CrashReportSection() {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             SettingsButton("Registro agora", { open = app.log.lines().joinToString("\n").ifEmpty { "Registro vazio." } })
             if (crashes.isNotEmpty()) {
-                SettingsButton(if (armed) "APAGAR?" else "Apagar tudo", {
+                SettingsButton(if (armed) "APAGAR? $armLeft" else "Apagar tudo", {
                     if (armed) { app.crashes.clear(); armed = false; open = null; version++ } else armed = true
                 })
             }

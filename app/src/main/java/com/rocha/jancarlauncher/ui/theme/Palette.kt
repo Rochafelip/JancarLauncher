@@ -20,11 +20,14 @@ data class JancarColors(
 
 private val Accent = Color(0xFF6FA3D8)
 
+/** Azul-aço escurecido para o tema claro (contraste 4,9:1 com o fundo; o `Accent` original dava 2,4:1; auditoria 2026-12-25, A2). */
+private val AccentOnLight = Color(0xFF2F6BA8)
+
 val DarkColors = JancarColors(
     bg = Color(0xFF0A0B0F),
     fg = Color(0xFFEEF0F2),
     muted = Color(0xFF888D94),
-    faint = Color(0xFF53565C),
+    faint = Color(0xFF7C8188),
     surface = Color(0xFF15161B),
     surfaceHover = Color(0xFF1C1E24),
     surfaceBorder = Color(1f, 1f, 1f, 0.07f),
@@ -37,13 +40,13 @@ val LightColors = JancarColors(
     bg = Color(0xFFF1F2F4),
     fg = Color(0xFF16181C),
     muted = Color(0xFF696D73),
-    faint = Color(0xFF9A9DA3),
+    faint = Color(0xFF6B6F75),
     surface = Color(0xFFFBFBFC),
     surfaceHover = Color(0xFFE9EAED),
     surfaceBorder = Color(16 / 255f, 18 / 255f, 22 / 255f, 0.08f),
     surfaceHoverBorder = Color(16 / 255f, 18 / 255f, 22 / 255f, 0.14f),
     icon = Color(0xFF3B3E44),
-    accent = Accent,
+    accent = AccentOnLight,
 )
 
 val LocalJancarColors = staticCompositionLocalOf { DarkColors }

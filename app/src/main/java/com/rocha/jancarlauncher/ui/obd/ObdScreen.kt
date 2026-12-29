@@ -76,7 +76,7 @@ fun ObdScreen(
                     Spacer(Modifier.width(16.dp))
                     BasicText("OBD", style = JancarType.h1.copy(color = c.fg, fontSize = 26.sp))
                     Spacer(Modifier.weight(1f))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         ObdTab.entries.forEach { t -> TabChip(t.label, t == tab) { tab = t } }
                     }
                 }

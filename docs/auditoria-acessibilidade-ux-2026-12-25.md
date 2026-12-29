@@ -239,3 +239,21 @@ Boas-vindas ──toque──▶ HOME ─┬─ Auto / Música / Rádio / Chamad
 
 ## 11. Declaração de limites
 Esta auditoria é uma revisão de especialista sobre código e emulador. **Não substitui** teste com motoristas na central. Os achados A14 e A15 e todos os critérios da tabela de validação dependem de teste real. Os números de contraste são cálculos exatos sobre os tokens do tema; os de fonte e foco vêm de busca no código e podem conter usos que não são texto de leitura (por exemplo, rótulos decorativos).
+
+---
+
+## 12. Status da Fase 1 (aplicada em 3.0.1, 2026-12-29)
+
+Conferido no emulador (escuro e claro); **não** na central.
+
+| Item | O que foi feito | Estado |
+| --- | --- | --- |
+| A1 | `faint` passou a `#7C8188` (escuro, 4,6:1 no cartão) e `#6B6F75` (claro, ~4,5:1); teste de paleta atualizado | feito |
+| A2 | Acento do tema claro escurecido para `#2F6BA8` (4,9:1); níveis do Monitor com versões escuras no claro (verde 5,2 · âmbar 4,9 · vermelho 5,3) | feito |
+| A3 | Estado do Monitor só por cor | **pendente** (Fase 2) |
+| A4 | Monitor, Papel de parede e versão dos Ajustes subiram para ≥ 14 sp (legendas) e 16 sp (detalhes). **As telas OBD (Viagens, Sensores, Falhas, Conexão) ainda têm fontes < 14 sp** | parcial |
+| A9 | Confirmações ("ZERAR?", "APAGAR?") agora armam por 5 s e mostram a contagem no botão; no Painel o rótulo transborda em vez de cortar o número no Extra | feito |
+| A13 | 8 dp entre as abas dos Ajustes e do OBD. Os botões do topo da Home **não** mudaram (a soma das larguras é apertada) | parcial |
+| F1 | A aba dos Ajustes passou para o `AppRoot`: voltar do OBD, do assistente ou do papel de parede cai na mesma aba (testado: Carro › OBD › voltar = Carro) | feito |
+
+Fica para a próxima rodada: A3, o restante de A4 (telas OBD), A10 (seletor de cor, 6 s) e o espaço dos botões do topo da Home.
