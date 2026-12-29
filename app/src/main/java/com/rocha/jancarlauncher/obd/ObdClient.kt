@@ -44,6 +44,8 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
         val ethanolPercent: Float? = null,
         /** Temperatura da água do motor (PID 05), °C; `null` = o carro não informa ou ainda não leu. */
         val coolantC: Float? = null,
+        /** Temperatura do óleo (PID 5C), °C; `null` = o carro não informa ou ainda não leu. */
+        val oilC: Float? = null,
         /** Tensão da bateria pelo `ATRV` (pino 16 do conector), V; `null` = sem leitura. */
         val batteryV: Float? = null,
         /** Giro do motor (PID 0C), rpm; `null` = o carro não informa ou ainda não leu. */
@@ -227,6 +229,7 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
         val useMap = !useMaf && listOf(ElmProtocol.MAP, ElmProtocol.IAT, ElmProtocol.RPM).all { it in supported }
         val hasEthanol = ElmProtocol.ETHANOL in supported
         val hasCoolant = ElmProtocol.COOLANT in supported
+        val hasOil = ElmProtocol.OIL in supported
 
         val hasRpm = ElmProtocol.RPM in supported
         val throttlePid = listOf(ElmProtocol.PEDAL, ElmProtocol.THROTTLE).firstOrNull { it in supported }
@@ -239,6 +242,8 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
         var ethanol: Float? = null
         var coolant: Float? = null
         var lastCoolantRead = 0L
+        var oil: Float? = null
+        var lastOilRead = 0L
         var battery: Float? = null
         var lastBatteryRead = 0L
         var rpm: Float? = null
@@ -271,6 +276,10 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
                     if (hasCoolant && now - lastCoolantRead > 2_000) {
                         coolant = read(ElmProtocol.COOLANT, 1)?.let(ElmProtocol::coolantTemp) ?: coolant
                         lastCoolantRead = now
+                    }
+                    if (hasOil && now - lastOilRead > 3_000) {
+                        oil = read(ElmProtocol.OIL, 1)?.let(ElmProtocol::oilTemp) ?: oil
+                        lastOilRead = now
                     }
                     // Giro: no MAP já vem a cada ciclo; senão, a cada 1 s (aviso de bateria precisa saber se o motor roda).
                     if (!useMap && hasRpm && now - lastRpmRead > 1_000) {
@@ -306,6 +315,7 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
                         kmPerLiter = if (lph != null && speed != null) FuelModel.kmPerLiter(speed, lph) else null,
                         ethanolPercent = ethanol,
                         coolantC = coolant,
+                        oilC = oil,
                         batteryV = battery,
                         rpm = rpm,
                         throttlePct = throttle,

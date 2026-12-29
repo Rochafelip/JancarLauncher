@@ -37,6 +37,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
 import com.rocha.jancarlauncher.JancarApp
 import com.rocha.jancarlauncher.obd.ObdClient
 import com.rocha.jancarlauncher.obd.Trip
@@ -170,16 +172,18 @@ private fun CarScreenContent(
     val gear = rememberGear(r.rpm, r.speed)
     val gearHint = GearModel.hintText(GearModel.suggest(gear, r.rpm, r.speed, mode))
 
-    // O painel é uma composição fixa (relógios + foto + visor, desenhada para 1024×534 dp). Com "Tamanho da interface"
-    // Grande/Extra a área útil encolhe em dp e a foto passava por cima dos relógios; aqui a tela se ajusta sozinha
-    // à área (nunca cresce além do desenho): o fator cancela o aumento do tamanho da interface só nesta tela.
+    // O painel é uma composição fixa (desenhada para 1024×534 dp). Com "Tamanho da interface" Grande/Extra a área útil
+    // encolhe em dp; aqui a tela se ajusta sozinha à área (nunca cresce além do desenho).
+    val engineOn = (r.rpm ?: 0f) > 400f
+    val oilKnown = obdLive.oilC != null || com.rocha.jancarlauncher.obd.ElmProtocol.OIL in obdLive.supported
+    val openDoors = CarPhoto.openDoors(r.doors)
     BoxWithConstraints(Modifier.fillMaxSize().background(ClusterBg)) {
         val fit = minOf(1f, maxWidth.value / DESIGN_W, maxHeight.value / DESIGN_H)
         val base = LocalDensity.current
         CompositionLocalProvider(LocalDensity provides Density(base.density * fit, base.fontScale)) {
         Box(Modifier.fillMaxSize()) {
         // Área útil da central ~534dp de altura (a barra da Jancar ocupa o topo).
-        Column(Modifier.fillMaxSize().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 12.dp)) {
+        Column(Modifier.fillMaxSize().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 JIconButton(JIcons.Back, "Voltar", onBack)
                 Spacer(Modifier.width(16.dp))
@@ -191,28 +195,9 @@ private fun CarScreenContent(
                 ModeButton(mode) { onModeChange(mode.next()) }
             }
 
-            Box(Modifier.fillMaxWidth().weight(1f)) {
-                val atShift = DashModel.shiftStage(r.rpm, mode) == DashModel.ShiftStage.Shift
-                AnalogGauge(
-                    GaugeKind.Tach, r.rpm, FoxCluster.coolantFraction(obdLive), lamp = r.anyHeadlight, lampHigh = r.highBeamOn == true,
-                    size = GAUGE, modifier = Modifier.align(Alignment.CenterStart),
-                    shiftMode = mode,
-                    shiftBlink = if (atShift) shiftBlink() else null,
-                    battery = health.batteryV?.let { health.battery != null },
-                    scale = if (generic) (profile?.cluster ?: ClusterScale.FOX) else ClusterScale.FOX,
-                )
-                AnalogGauge(
-                    GaugeKind.Speed, r.speed, FoxCluster.fuelFraction(r.fuelLiters), lamp = null,
-                    size = GAUGE, modifier = Modifier.align(Alignment.CenterEnd),
-                    scale = if (generic) (profile?.cluster ?: ClusterScale.FOX) else ClusterScale.FOX,
-                )
-                // Foto maior (pedido do dono, 2026-11-15: "aumentar o tamanho do carro"): a coluna sobe para o topo,
-                // onde os relógios redondos se afastam do meio, e a foto passa por cima do espaço entre eles.
-                Column(
-                    Modifier.align(Alignment.TopCenter).padding(top = PHOTO_TOP).width(PHOTO_W),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
+            Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                // Esquerda: a foto do carro (portas abertas em balões, farol e setas acendem nela) e as setas dos lados.
+                Column(Modifier.width(PHOTO_W), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Box(Modifier.size(width = PHOTO_W, height = PHOTO_H), contentAlignment = Alignment.Center) {
                         when (val ph = photo) {
                             is PhotoLoad.Ready -> {
@@ -249,13 +234,63 @@ private fun CarScreenContent(
                             PhotoLoad.Loading -> {}
                         }
                     }
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         ClusterArrow(left = true, on = left && lit)
-                        ClusterLcd(r.outsideTempC, r.odoKm, trip, gear = gear, hint = gearHint)
+                        LightChips(r)
                         ClusterArrow(left = false, on = right && lit)
                     }
-                    // Portas abertas: balão com o nome em cima de cada uma, na própria foto (CarPhotoView).
                 }
+                // Direita: aviso de porta, velocidade grande e o conta-giros pequeno (com a água e o shift light).
+                Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    DoorBanner(openDoors, r.speed)
+                    Row(Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                        Column(verticalArrangement = Arrangement.Center) {
+                            BasicText(
+                                r.speed?.let { it.toInt().toString() } ?: "—",
+                                style = androidx.compose.ui.text.TextStyle(fontFamily = com.rocha.jancarlauncher.ui.theme.Inter, fontWeight = FontWeight.W600, fontSize = 128.sp, lineHeight = 128.sp, color = if (r.speed == null) c.faint else Color(0xFFEEF0F2)),
+                                maxLines = 1, softWrap = false,
+                            )
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                                BasicText("km/h", style = JancarType.panelTitle.copy(color = c.muted, fontSize = 22.sp))
+                                if (gear != null || !gearHint.isNullOrEmpty()) BasicText(
+                                    "${gear ?: ""} ${gearHint ?: ""}".trim(),
+                                    style = JancarType.panelTitle.copy(color = DoorAmber, fontSize = 26.sp, fontWeight = FontWeight.W700),
+                                )
+                            }
+                        }
+                        val atShift = DashModel.shiftStage(r.rpm, mode) == DashModel.ShiftStage.Shift
+                        AnalogGauge(
+                            GaugeKind.Tach, r.rpm, FoxCluster.coolantFraction(obdLive), lamp = r.anyHeadlight, lampHigh = r.highBeamOn == true,
+                            size = GAUGE, modifier = Modifier,
+                            shiftMode = mode,
+                            shiftBlink = if (atShift) shiftBlink() else null,
+                            battery = health.batteryV?.let { health.battery != null },
+                            scale = if (generic) (profile?.cluster ?: ClusterScale.FOX) else ClusterScale.FOX,
+                        )
+                    }
+                }
+            }
+
+            // Fileira de sensores: o que o condutor vigia numa viagem. Cada um muda de cor e escreve a palavra.
+            Row(Modifier.fillMaxWidth().height(CARDS_H), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                val waterLevel = CarSensors.water(obdLive.coolantC, health.overheat)
+                SensorCard("Água", obdLive.coolantC?.let { "%.0f °C".format(it) } ?: "—", waterLevel, Modifier.weight(1f), word = CarSensors.word(waterLevel))
+                if (oilKnown) {
+                    val oilLevel = CarSensors.oil(obdLive.oilC)
+                    SensorCard("Óleo", obdLive.oilC?.let { "%.0f °C".format(it) } ?: "—", oilLevel, Modifier.weight(1f), word = CarSensors.word(oilLevel))
+                }
+                val batV = health.batteryV ?: obdLive.batteryV
+                val batLevel = CarSensors.battery(batV, engineOn)
+                SensorCard("Bateria", batV?.let { "%.1f V".format(it).replace('.', ',') } ?: "—", batLevel, Modifier.weight(1f), word = CarSensors.word(batLevel), note = if (batV != null && engineOn) "carregando" else null)
+                val fuelLevel = CarSensors.fuel(r.fuelLiters)
+                SensorCard("Combustível", r.fuelLiters?.let { "%.0f L".format(it) } ?: "—", fuelLevel, Modifier.weight(1f), word = CarSensors.word(fuelLevel, reserve = true))
+                SensorCard(
+                    "Consumo",
+                    obdLive.kmPerLiter?.let { "%.1f km/L".format(it).replace('.', ',') } ?: obdLive.litersPerHour?.let { "%.1f L/h".format(it).replace('.', ',') } ?: "—",
+                    CarSensors.Level.None, Modifier.weight(1f),
+                    note = "viagem ${FoxCluster.lcdConsumption(trip)} km/L",
+                )
+                SensorCard("Externa", FoxCluster.lcdTemp(r.outsideTempC), CarSensors.Level.None, Modifier.weight(1f))
             }
         }
         if (picking) {
@@ -270,10 +305,45 @@ private fun CarScreenContent(
     }
 }
 
+/** Aviso de porta aberta (andando fica vermelho e piscante no Painel; aqui sempre visível quando há alguma aberta). */
+@Composable
+private fun DoorBanner(open: Set<CarPhoto.Door>, speed: Float?) {
+    val moving = (speed ?: 0f) >= DashModel.DOOR_ALERT_KMH
+    Box(Modifier.fillMaxWidth().height(44.dp), contentAlignment = Alignment.CenterStart) {
+        if (open.isNotEmpty()) {
+            val bg = if (moving) Color(0xFFE05050) else DoorAmber
+            Row(
+                Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp)).background(bg).padding(horizontal = 14.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically,
+            ) {
+                BasicText("PORTA ABERTA", style = JancarType.chip.copy(color = Color(0xFF17130B), fontWeight = FontWeight.W800, letterSpacing = 1.sp))
+                BasicText(CarPhoto.Door.entries.filter { it in open }.joinToString(", ") { it.label.lowercase().replaceFirstChar { c -> c.uppercase() } }, style = JancarType.body.copy(color = Color(0xFF17130B), fontSize = 16.sp))
+            }
+        }
+    }
+}
+
+/** Luzes acesas: farol, farol alto e milha (o fio do chicote não separa baixo de lanterna; ver CLAUDE.md). */
+@Composable
+private fun LightChips(r: DashModel.Reading) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (r.anyHeadlight) Chip(if (r.highBeamOn == true) "FAROL ALTO" else "FAROL", if (r.highBeamOn == true) Color(0xFF6FA3D8) else Color(0xFF4CAF7A))
+        if (r.fogOn == true) Chip("MILHA", Color(0xFF4CAF7A))
+    }
+}
+
+@Composable
+private fun Chip(text: String, color: Color) {
+    Box(Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(50)).background(color.copy(alpha = 0.18f)).padding(horizontal = 12.dp, vertical = 6.dp)) {
+        BasicText(text, style = JancarType.chip.copy(color = color, fontSize = 15.sp, fontWeight = FontWeight.W700, letterSpacing = 0.5.sp))
+    }
+}
+
 /** Área para a qual o painel foi desenhado (a central 1024×600 menos a barra da Jancar). */
 private const val DESIGN_W = 1024f
 private const val DESIGN_H = 534f
-private val GAUGE = 330.dp
+private val GAUGE = 230.dp
+private val CARDS_H = 96.dp
 /** Caixa da foto do carro (a foto tem proporção ~1,78:1). Antes 290×156; maior que isso encosta nos relógios. */
 private val PHOTO_W = 372.dp
 private val PHOTO_H = 210.dp

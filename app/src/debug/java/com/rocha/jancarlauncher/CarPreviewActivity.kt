@@ -100,7 +100,8 @@ class CarPreviewActivity : ComponentActivity() {
                     reading, canConnected = true, onBack = { finish() },
                     obdLive = if (obd) ObdClient.Live(
                         ObdClient.Status.Connected, speedKmh = reading.speed,
-                        litersPerHour = 4.4f, kmPerLiter = if ((reading.speed ?: 0f) > 3f) 14.1f else null, coolantC = 90f,
+                        litersPerHour = 4.4f, kmPerLiter = if ((reading.speed ?: 0f) > 3f) 14.1f else null, coolantC = intent.getFloatExtra("water", 90f), oilC = intent.getFloatExtra("oil", 104f), batteryV = 14.1f,
+                        supported = setOf(0x5C),
                     ) else ObdClient.Live(),
                     trip = if (obd) Trip(liters = 10.3, km = 133.2) else Trip(),
                     mode = mode, onModeChange = { mode = it },
