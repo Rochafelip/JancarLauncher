@@ -133,7 +133,7 @@ internal fun Card(title: String, content: @Composable () -> Unit) {
         Modifier.fillMaxWidth().clip(RoundedCornerShape(Dimens.RadiusButton)).background(c.surface).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        BasicText(title, style = JancarType.caption.copy(color = c.faint, fontSize = 13.sp))
+        BasicText(title, style = JancarType.caption.copy(color = c.faint, fontSize = 14.sp))
         content()
     }
 }
@@ -222,7 +222,7 @@ private fun DeviceRow(f: Found, chosen: Boolean, label: String?, onClick: () -> 
 @Composable
 private fun Tag(text: String, color: Color) {
     BasicText(
-        text, style = JancarType.appTag.copy(color = color, fontSize = 12.sp), maxLines = 1,
+        text, style = JancarType.appTag.copy(color = color, fontSize = 14.sp), maxLines = 1,
         modifier = Modifier.clip(RoundedCornerShape(50)).background(color.copy(alpha = 0.16f)).padding(horizontal = 12.dp, vertical = 5.dp),
     )
 }

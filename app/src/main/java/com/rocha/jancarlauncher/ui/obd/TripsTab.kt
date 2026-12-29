@@ -133,7 +133,7 @@ fun TripsTab(
 private fun Stat(label: String, value: String, unit: String? = null, color: Color = JTheme.colors.fg, note: String? = null, noteColor: Color = JTheme.colors.muted, size: Int = 34, modifier: Modifier = Modifier) {
     val c = JTheme.colors
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        BasicText(label, style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+        BasicText(label, style = JancarType.appTag.copy(color = c.faint, fontSize = 14.sp))
         Row(verticalAlignment = Alignment.Bottom) {
             BasicText(value, style = JancarType.clockLarge.copy(color = color, fontSize = size.sp, lineHeight = (size + 2).sp, fontWeight = FontWeight.W500, letterSpacing = 0.sp, fontFeatureSettings = "tnum"), maxLines = 1, softWrap = false)
             if (unit != null) {
@@ -141,7 +141,7 @@ private fun Stat(label: String, value: String, unit: String? = null, color: Colo
                 BasicText(unit, style = JancarType.tileLabel.copy(color = c.muted, fontSize = 15.sp), maxLines = 1, softWrap = false, modifier = Modifier.padding(bottom = 4.dp))
             }
         }
-        if (note != null) BasicText(note, style = JancarType.appTag.copy(color = noteColor, fontSize = 13.sp), maxLines = 1, softWrap = false)
+        if (note != null) BasicText(note, style = JancarType.appTag.copy(color = noteColor, fontSize = 14.sp), maxLines = 1, softWrap = false)
     }
 }
 
@@ -206,7 +206,7 @@ private fun abs(d: Double) = if (d < 0) -d else d
 private fun BarChart(bars: List<TripRecord>, all: List<TripRecord>, avg: Double?, modifier: Modifier) {
     val c = JTheme.colors
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        BasicText("ÚLTIMAS VIAGENS · km/L", style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+        BasicText("ÚLTIMAS VIAGENS · km/L", style = JancarType.appTag.copy(color = c.faint, fontSize = 14.sp))
         Row(Modifier.fillMaxWidth().height(56.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.Bottom) {
             bars.forEachIndexed { i, r ->
                 val lv = TripVisual.level(r.kmPerLiter, avg)
@@ -258,7 +258,7 @@ private fun ChipRow(items: List<String>, color: Color = JTheme.colors.muted) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items.forEach {
             BasicText(
-                it, style = JancarType.appTag.copy(color = color, fontSize = 13.sp), maxLines = 1,
+                it, style = JancarType.appTag.copy(color = color, fontSize = 14.sp), maxLines = 1,
                 modifier = Modifier.clip(RoundedCornerShape(50)).background(c.surfaceHover).padding(horizontal = 12.dp, vertical = 6.dp),
             )
         }
@@ -310,7 +310,7 @@ private fun TripCard(
     CardBox(highlight = false, modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                BasicText(TripText.whenText(r, now).uppercase(), style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+                BasicText(TripText.whenText(r, now).uppercase(), style = JancarType.appTag.copy(color = c.faint, fontSize = 14.sp))
                 BasicText(
                     listOfNotNull(String.format(ptBr, "%.1f km", r.km), TripText.duration(r.movingS), cost).joinToString("  ·  "),
                     style = JancarType.panelTitle.copy(color = c.fg, fontWeight = FontWeight.W500, fontSize = 20.sp),
@@ -334,7 +334,7 @@ private fun TripCard(
             extra.forEach { BasicText(it, style = JancarType.body.copy(color = c.muted, fontSize = 15.sp)) }
             if (hints.isNotEmpty()) BasicText(hints.joinToString(" · "), style = JancarType.body.copy(color = c.accent, fontSize = 15.sp))
         } else if (hints.isNotEmpty()) {
-            BasicText(hints.first(), style = JancarType.appTag.copy(color = c.accent, fontSize = 13.sp))
+            BasicText(hints.first(), style = JancarType.appTag.copy(color = c.accent, fontSize = 14.sp))
         }
     }
 }
@@ -360,9 +360,9 @@ private fun BudgetCard(all: List<TripRecord>, gasCents: Int?, ethCents: Int?, go
     val col = when (st?.level) { BudgetLevel.Over -> Bad; BudgetLevel.Warn -> Warn; BudgetLevel.Ok -> Good; else -> c.accent }
     CardBox(highlight = false, modifier = if (st != null) Modifier.focusRing().clickable(role = Role.Button) { editing = !editing } else Modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            BasicText("META DO MÊS", style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+            BasicText("META DO MÊS", style = JancarType.appTag.copy(color = c.faint, fontSize = 14.sp))
             Spacer(Modifier.weight(1f))
-            if (st != null) BasicText(if (st.daysLeft == 1) "resta 1 dia" else "restam ${st.daysLeft} dias", style = JancarType.appTag.copy(color = c.muted, fontSize = 13.sp))
+            if (st != null) BasicText(if (st.daysLeft == 1) "resta 1 dia" else "restam ${st.daysLeft} dias", style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp))
         }
         if (st == null) {
             BasicText("Defina o preço do litro no Painel para acompanhar o gasto do mês.", style = JancarType.body.copy(color = c.muted, fontSize = 15.sp))
@@ -409,7 +409,7 @@ private fun TipsCard(tips: List<String>) {
     val c = JTheme.colors
     if (tips.isEmpty()) return
     CardBox(highlight = false) {
-        BasicText("COMO ECONOMIZAR", style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+        BasicText("COMO ECONOMIZAR", style = JancarType.appTag.copy(color = c.faint, fontSize = 14.sp))
         tips.forEach {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 BasicText("•", style = JancarType.body.copy(color = c.accent, fontSize = 16.sp))

@@ -288,3 +288,14 @@ Fica para a próxima rodada: A3, o restante de A4 (telas OBD), A10 (seletor de c
 | U5 | Tocar ou arrastar nos gráficos de RAM, temperatura e CPU do Monitor marca a leitura e mostra "há 6 s: 18 %" no título (`ui/settings/ChartPick`). Arrasto vertical continua rolando a tela | feito (emulador) |
 | A6 | Bloco recolhível "O que são estes termos?" na aba Sensores do OBD e no Monitor (`ui/components/HelpNote`, `Glossary`) | feito |
 | U2 | Tela Papel de parede avisa "Fundo muito claro: o relógio e os textos podem ficar difíceis de ler" quando o contraste do texto do tema sobre o fundo escolhido (com o véu de 45%) fica abaixo de 4,5:1 (`profile/WallpaperLegibility`). Só avisa; não escurece sozinho. **Aviso não visto na tela**: nenhum fundo embutido é claro o bastante; coberto por teste de unidade | feito |
+
+---
+
+## 16. Fase 4 – sobras (2026-12-29)
+
+| Item | O que foi feito | Estado |
+| --- | --- | --- |
+| A4 | Todos os textos de 11–13 sp das telas OBD (Viagens, Sensores, Falhas, Conexão) subiram para 14 sp; conferido em Viagens, Sensores e Falhas no tamanho Extra, sem cortes | feito |
+| A3 | Monitor: os anéis mostram "atenção"/"crítico" sob o nome quando fora do normal, e o veredito começa com "Atenção:"/"Crítico:" | feito |
+| A10 | Seletor de cor do carro some em 12 s (antes 6 s) | feito |
+| A13 | Espaço entre os botões do topo da Home **mantido**: a fileira de 6 botões mede 385 dp na coluna do tema Grade (420 dp); aumentar o espaço empurraria o último botão para fora. A dica ao tocar (Fase 2) reduz o erro de toque | decidido não mudar |

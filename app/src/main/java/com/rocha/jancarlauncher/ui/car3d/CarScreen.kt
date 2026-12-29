@@ -148,7 +148,7 @@ private fun CarScreenContent(
     // Fileira de cores: abre tocando na foto e some 6 s depois do último toque.
     var picking by remember { mutableStateOf(false) }
     var touchedAt by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(picking, touchedAt) { if (picking) { delay(6_000); picking = false } }
+    LaunchedEffect(picking, touchedAt) { if (picking) { delay(12_000); picking = false } }
     val r = reading
 
     // Setas: mesmo pisca do Painel (o CAN manda a alavanca fixa em 1); seta do painel e da foto piscam juntas.

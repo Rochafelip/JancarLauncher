@@ -65,7 +65,10 @@ fun MonitorSection() {
     SettingsCard("Monitor da central") {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Dot(levelColor(MonitorVerdict.level(h)))
-            BasicText(MonitorVerdict.of(h), style = JancarType.body.copy(color = c.fg))
+            BasicText(
+                when (MonitorVerdict.level(h)) { MonitorLevel.Bad -> "Crítico: "; MonitorLevel.Warn -> "Atenção: "; else -> "" } + MonitorVerdict.of(h),
+                style = JancarType.body.copy(color = c.fg),
+            )
         }
         if (s != null) {
             val lag15 = h.takeLast(15).maxOf { it.lagMs }

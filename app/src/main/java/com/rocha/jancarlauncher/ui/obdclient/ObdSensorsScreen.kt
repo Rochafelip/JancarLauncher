@@ -177,7 +177,7 @@ fun ObdSensorsBody(
             if (other.isNotEmpty() && filter == SensorFilter.All) {
                 BasicText(
                     "Também informados, sem leitura numérica aqui: " + other.joinToString(", ") { "%02X".format(it) },
-                    style = JancarType.appTag.copy(color = c.faint, fontSize = 13.sp),
+                    style = JancarType.appTag.copy(color = c.faint, fontSize = 14.sp),
                     modifier = Modifier.padding(top = 6.dp),
                 )
             }
@@ -201,7 +201,7 @@ private fun ChecklistLine(live: ObdClient.Live, connected: Boolean) {
             .horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
-        BasicText("O que o app usa", style = JancarType.appTag.copy(color = c.faint, fontSize = 13.sp))
+        BasicText("O que o app usa", style = JancarType.appTag.copy(color = c.faint, fontSize = 14.sp))
         rows.forEach { r ->
             val (sym, col) = when (r.mark) { Mark.Yes -> "✓" to OkGreen; Mark.No -> "✗" to AlertRed; Mark.Unknown -> "—" to c.faint }
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -209,7 +209,7 @@ private fun ChecklistLine(live: ObdClient.Live, connected: Boolean) {
                 BasicText(sym, style = JancarType.body.copy(color = col, fontSize = 14.sp))
             }
         }
-        BasicText(if (open) "ocultar" else "detalhes", style = JancarType.appTag.copy(color = c.accent, fontSize = 13.sp))
+        BasicText(if (open) "ocultar" else "detalhes", style = JancarType.appTag.copy(color = c.accent, fontSize = 14.sp))
     }
     if (open) SensorsCard(live, connected)
 }
@@ -240,7 +240,7 @@ private fun FilterPill(label: String, selected: Boolean, tint: Color?, onClick: 
 @Composable
 private fun Section(title: String, color: Color? = null) {
     val c = JTheme.colors
-    BasicText(title.uppercase(), style = JancarType.appTag.copy(color = color ?: c.faint, fontSize = 13.sp), modifier = Modifier.padding(top = 4.dp))
+    BasicText(title.uppercase(), style = JancarType.appTag.copy(color = color ?: c.faint, fontSize = 14.sp), modifier = Modifier.padding(top = 4.dp))
 }
 
 /**
@@ -326,10 +326,10 @@ private fun SensorCell(
         }
         if (range != null && !big) Sparkline(samples, c.accent, Modifier.fillMaxWidth().height(20.dp), range)
         if (!big && ring != null && SensorDisplay.showMinMax(ring.min, ring.max, info.unit) && graph) {
-            BasicText("mín ${info.format(ring.min)} · máx ${info.format(ring.max)}", style = JancarType.appTag.copy(color = c.muted, fontSize = 12.sp))
+            BasicText("mín ${info.format(ring.min)} · máx ${info.format(ring.max)}", style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp))
         }
         if (editing) {
-            BasicText("PID %02X · %s".format(info.pid, info.name), style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+            BasicText("PID %02X · %s".format(info.pid, info.name), style = JancarType.appTag.copy(color = c.faint, fontSize = 14.sp))
             val step = if (info.unit == "V" || info.unit == "g/s") 0.5f else 1f
             val base = value ?: 0f
             LimitRow("Alerta abaixo de", limit?.min, step, base) { onLimit(Limit(it, limit?.max)) }

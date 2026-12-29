@@ -56,6 +56,11 @@ fun RingGauge(fraction: Float?, level: MonitorLevel, value: String, label: Strin
             BasicText(value, style = JancarType.panelTitle.copy(color = c.fg, fontSize = 20.sp, textAlign = TextAlign.Center))
         }
         BasicText(label, style = JancarType.chip.copy(color = c.muted, fontSize = 14.sp))
+        // A3: o estado não depende só da cor.
+        if (level == MonitorLevel.Warn || level == MonitorLevel.Bad) BasicText(
+            if (level == MonitorLevel.Bad) "crítico" else "atenção",
+            style = JancarType.chip.copy(color = color, fontSize = 14.sp),
+        )
     }
 }
 

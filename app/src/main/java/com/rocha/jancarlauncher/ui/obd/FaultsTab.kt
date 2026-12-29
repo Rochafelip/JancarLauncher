@@ -141,7 +141,7 @@ fun FaultsTab(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 BasicText(ClearText.confirmBody(result.confirmed.size, result.pending.size, result.permanent?.size ?: 0), style = JancarType.body.copy(color = c.fg, fontSize = 15.sp))
-                BasicText("O modo de apagar limpa todos os códigos de uma vez; não dá para apagar só um.", style = JancarType.appTag.copy(color = c.muted, fontSize = 13.sp))
+                BasicText("O modo de apagar limpa todos os códigos de uma vez; não dá para apagar só um.", style = JancarType.appTag.copy(color = c.muted, fontSize = 14.sp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     ActionButton("CANCELAR", true) { confirming = false }
                     ActionButton("APAGAR", true, danger = true) { confirming = false; onClear() }
@@ -233,7 +233,7 @@ private fun Card(content: @Composable ColumnScope.() -> Unit) {
 private fun Kpi(label: String, n: Int, color: Color, modifier: Modifier) {
     val c = JTheme.colors
     Column(modifier.clip(RoundedCornerShape(Dimens.RadiusButton)).background(c.surfaceHover).padding(horizontal = 14.dp, vertical = 8.dp)) {
-        BasicText(label, style = JancarType.appTag.copy(color = c.faint, fontSize = 12.sp))
+        BasicText(label, style = JancarType.appTag.copy(color = c.faint, fontSize = 14.sp))
         BasicText(n.toString(), style = JancarType.clockLarge.copy(color = color, fontSize = 30.sp, lineHeight = 32.sp, fontWeight = FontWeight.W500, letterSpacing = 0.sp))
     }
 }
@@ -272,7 +272,7 @@ private fun CodeCard(
 @Composable
 private fun Chip(text: String, color: Color) {
     BasicText(
-        text, style = JancarType.appTag.copy(color = color, fontSize = 11.sp), maxLines = 1,
+        text, style = JancarType.appTag.copy(color = color, fontSize = 14.sp), maxLines = 1,
         modifier = Modifier.clip(RoundedCornerShape(50)).background(color.copy(alpha = 0.14f)).padding(horizontal = 10.dp, vertical = 4.dp),
     )
 }
@@ -293,7 +293,7 @@ private fun LogRow(
             Box(Modifier.size(10.dp).clip(CircleShape).background(dot))
             BasicText(title, style = JancarType.body.copy(color = c.fg, fontSize = 16.sp), modifier = Modifier.weight(1f), maxLines = 1)
             if (tag != null) Chip(tag.uppercase(), tagColor)
-            BasicText(time, style = JancarType.appTag.copy(color = c.faint, fontSize = 13.sp))
+            BasicText(time, style = JancarType.appTag.copy(color = c.faint, fontSize = 14.sp))
             if (expandable) BasicText("›", style = JancarType.panelTitle.copy(color = c.faint, fontSize = 24.sp), modifier = Modifier.graphicsLayer { rotationZ = if (open) 90f else 0f })
         }
         if (open) Column(Modifier.padding(start = 22.dp), verticalArrangement = Arrangement.spacedBy(4.dp), content = details)
