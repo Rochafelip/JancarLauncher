@@ -38,6 +38,11 @@ class JancarApp : Application() {
     val crashes: CrashStore by lazy { CrashStore(File(filesDir, "crash")) }
 
     val settings: SettingsStore by lazy { SettingsStore(settingsDataStore) }
+
+    /** Gravações de diagnóstico (volante, CAN, OBD) em `Android/data/<pacote>/files/logs`, lidas pelo adb. */
+    val diag: com.rocha.jancarlauncher.system.DiagLog by lazy {
+        com.rocha.jancarlauncher.system.DiagLog({ File(getExternalFilesDir(null) ?: filesDir, "logs") }, getSharedPreferences("diag_log", MODE_PRIVATE))
+    }
     val launchController: LaunchController by lazy { LaunchController.create(this) }
 
     val wakeTracker: WakeWelcomeTracker by lazy {
@@ -58,7 +63,7 @@ class JancarApp : Application() {
 
     // Leitor OBD-II (ELM327 Bluetooth): consumo para o Painel; ligado pelo AppRoot o tempo todo.
     val obd: ObdClient by lazy {
-        ObdClient(this, settings, log).also { c -> c.onTripFinished = { tripStore.add(it) } }
+        ObdClient(this, settings, log).also { c -> c.diag = diag; c.onTripFinished = { tripStore.add(it) } }
     }
 
     /** Escopo do app (vida do processo) para monitores que não pertencem a uma tela. */
@@ -107,7 +112,7 @@ class JancarApp : Application() {
     val autoOverlay: AutoOverlay by lazy { AutoOverlay(this) }
 
     // Teclas do volante (aviso da central), só leitura; Ajustes › Teclas do volante.
-    val wheelKeys: com.rocha.jancarlauncher.wheel.WheelKeyMonitor by lazy { com.rocha.jancarlauncher.wheel.WheelKeyMonitor(this, log) }
+    val wheelKeys: com.rocha.jancarlauncher.wheel.WheelKeyMonitor by lazy { com.rocha.jancarlauncher.wheel.WheelKeyMonitor(this, log, diag) }
 
     override fun onCreate() {
         super.onCreate()
@@ -119,6 +124,7 @@ class JancarApp : Application() {
         appScope.launch { settings.shiftDaily.collect { com.rocha.jancarlauncher.ui.dash.ShiftPoints.set(com.rocha.jancarlauncher.ui.dash.DashModel.DriveMode.Daily, it ?: com.rocha.jancarlauncher.ui.dash.DashModel.DriveMode.Daily.defaultShiftRpm) } }
         appScope.launch { settings.shiftSport.collect { com.rocha.jancarlauncher.ui.dash.ShiftPoints.set(com.rocha.jancarlauncher.ui.dash.DashModel.DriveMode.Sport, it ?: com.rocha.jancarlauncher.ui.dash.DashModel.DriveMode.Sport.defaultShiftRpm) } }
         wheelKeys.register()
+        com.rocha.jancarlauncher.system.DiagRecorder(this, appScope).start()
         // Antes de qualquer tela: o AppRoot grava o pacote de tema na 1ª abertura e isso já contaria como "instalação antiga".
         runCatching {
             kotlinx.coroutines.runBlocking {

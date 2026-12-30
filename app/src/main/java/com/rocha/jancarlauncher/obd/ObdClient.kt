@@ -32,6 +32,10 @@ import kotlin.coroutines.coroutineContext
  * isso, outro app de OBD não consegue usar o adaptador (o ELM327 aceita uma conexão só).
  */
 class ObdClient(context: Context, private val settings: SettingsStore, private val log: RingLog? = null) {
+    /** Gravação das mensagens cruas do ELM327 (liga pelo interruptor OBD em Ajustes › Carro › Gravação de logs). */
+    var diag: com.rocha.jancarlauncher.system.DiagLog? = null
+    val trace = ObdTrace({ diag?.log(com.rocha.jancarlauncher.system.DiagKind.Obd, it) }, { diag?.isOn(com.rocha.jancarlauncher.system.DiagKind.Obd) == true })
+
     enum class Status { Off, NoAdapter, Connecting, Connected, NoFuelData }
 
     data class Live(
@@ -212,7 +216,8 @@ class ObdClient(context: Context, private val settings: SettingsStore, private v
         @Suppress("DEPRECATION")
         runCatching { BluetoothAdapter.getDefaultAdapter()?.cancelDiscovery() }
         ConnectGuard.run(onTimeout = { runCatching { s.close() } }) { s.connect() }
-        val io = ElmIo(s.inputStream, s.outputStream)
+        trace.reset()
+        val io = trace.wrap(ElmIo(s.inputStream, s.outputStream))
         for (cmd in ElmProtocol.INIT) io.send(cmd, if (cmd == "ATZ") 2_500 else 1_200)
 
         // Só usa o que o carro diz que tem (0100 / 0120 / 0140).

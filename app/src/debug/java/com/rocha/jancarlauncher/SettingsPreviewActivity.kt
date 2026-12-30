@@ -35,6 +35,7 @@ class SettingsPreviewActivity : ComponentActivity() {
                             SettingsEntry.Card { AaSafeModeSection() },
                             SettingsEntry.Card { SetupSection(onOpen = {}) },
                             SettingsEntry.Card { WheelKeysSection() },
+                            SettingsEntry.Card { DiagLogSection() },
                             SettingsEntry.Group("Sistema"),
                             SettingsEntry.Card { AndroidSettingsSection(onOpen = {}) },
                             SettingsEntry.Card { UpdateSection() },

@@ -416,6 +416,7 @@ fun AppRoot(
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.MusicResumeSection() },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.AaSafeModeSection() },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.WheelKeysSection() },
+                    com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.DiagLogSection() },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Group("Sistema"),
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.AndroidSettingsSection(onOpen = { actions.openSettings(SettingsActions.MAIN) }) },
                     com.rocha.jancarlauncher.ui.settings.SettingsEntry.Card { com.rocha.jancarlauncher.ui.settings.UpdateSection() },

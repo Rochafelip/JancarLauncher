@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * mexe nas teclas nem as consome. Registrado no `Application`, então continua ouvindo com o Android Auto na frente.
  * Guarda os últimos [CAPACITY] avisos (mais novo primeiro) para a tela de teste em Ajustes › Teclas do volante.
  */
-class WheelKeyMonitor(private val context: Context, private val log: RingLog) {
+class WheelKeyMonitor(private val context: Context, private val log: RingLog, private val diag: com.rocha.jancarlauncher.system.DiagLog? = null) {
     private val _events = MutableStateFlow<List<WheelEvent>>(emptyList())
     val events: StateFlow<List<WheelEvent>> = _events.asStateFlow()
 
@@ -23,6 +23,7 @@ class WheelKeyMonitor(private val context: Context, private val log: RingLog) {
         override fun onReceive(c: Context?, intent: Intent?) {
             val i = intent ?: return
             val id = i.getIntExtra(WheelKeys.EXTRA_ID, -1)
+            diag?.log(com.rocha.jancarlauncher.system.DiagKind.Volante, "broadcast crua: " + (i.extras?.keySet()?.joinToString(", ") { k -> "$k=${i.extras?.get(k)}" } ?: "sem extras"))
             if (id < 0) return
             record(WheelEvent(id, i.getIntExtra(WheelKeys.EXTRA_TYPE, -1), System.currentTimeMillis()))
         }
@@ -39,6 +40,7 @@ class WheelKeyMonitor(private val context: Context, private val log: RingLog) {
     internal fun record(e: WheelEvent) {
         _events.value = (listOf(e) + _events.value).take(CAPACITY)
         log.add("volante", "tecla ${e.id} (${e.name}) ${e.typeLabel}")
+        diag?.log(com.rocha.jancarlauncher.system.DiagKind.Volante, "tecla ${e.id} (${e.name}) ${e.typeLabel} tipo=${e.type}")
     }
 
     fun clear() { _events.value = emptyList() }

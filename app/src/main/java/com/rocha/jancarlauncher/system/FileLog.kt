@@ -6,8 +6,8 @@ import java.io.File
  * Registro em arquivo com rotação: `log-0.txt` é o atual, `log-1.txt`… os mais velhos (no máximo [files] arquivos de
  * [maxFileBytes] cada). Sobrevive ao reinício do app. Nunca lança: o log não pode derrubar o app.
  */
-class FileLog(private val dir: File, private val maxFileBytes: Long = 256 * 1024, private val files: Int = 3) {
-    private fun file(i: Int) = File(dir, "log-$i.txt")
+class FileLog(private val dir: File, private val maxFileBytes: Long = 256 * 1024, private val files: Int = 3, private val prefix: String = "log") {
+    private fun file(i: Int) = File(dir, "$prefix-$i.txt")
 
     @Synchronized
     fun append(line: String) {

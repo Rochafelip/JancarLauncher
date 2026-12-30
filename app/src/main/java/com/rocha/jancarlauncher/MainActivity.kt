@@ -18,6 +18,12 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 class MainActivity : ComponentActivity() {
     private val events = MutableSharedFlow<Screen>(extraBufferCapacity = 1)
 
+    /** Teclas que chegam ao launcher (D-pad, botão giratório, mídia…): vão para a gravação do volante se ela estiver ligada. */
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+        (application as? JancarApp)?.diag?.log(com.rocha.jancarlauncher.system.DiagKind.Volante, "tecla Android: ${android.view.KeyEvent.keyCodeToString(event.keyCode)} (${event.keyCode}) ${if (event.action == android.view.KeyEvent.ACTION_DOWN) "baixo" else "cima"} origem=${event.source} disp=${event.deviceId}")
+        return super.dispatchKeyEvent(event)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val app = application as JancarApp
