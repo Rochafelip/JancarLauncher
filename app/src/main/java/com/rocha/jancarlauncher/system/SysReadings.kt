@@ -18,6 +18,13 @@ object SysReadings {
         return c.takeIf { it in -40f..150f }
     }
 
+    /** Zona que representa a CPU/SoC: entre as de nome conhecido (cpu, soc, tsens, mtktscpu…) vale a mais quente; sem nenhuma, a mais quente que não seja bateria/carregador/pele. */
+    fun pickZone(zones: List<Pair<String, Float>>): Pair<String, Float>? {
+        val cpu = zones.filter { (n, _) -> n.lowercase().let { l -> listOf("cpu", "soc", "tsens", "cluster", "core").any { it in l } } }
+        val pool = cpu.ifEmpty { zones.filter { (n, _) -> n.lowercase().let { l -> listOf("batt", "charg", "skin", "pmic", "usb", "xo", "wifi", "modem").none { it in l } } } }
+        return pool.maxByOrNull { it.second }
+    }
+
     /** Carga média de 1 minuto do /proc/loadavg ("1.52 1.10 0.80 2/345 6789"). */
     fun load1(text: String): Float? = text.trim().substringBefore(' ').toFloatOrNull()
 

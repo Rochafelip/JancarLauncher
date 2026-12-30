@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.rocha.jancarlauncher.JancarApp
+import kotlinx.coroutines.launch
 import com.rocha.jancarlauncher.system.SysSample
 import com.rocha.jancarlauncher.system.SystemMonitor
 import com.rocha.jancarlauncher.ui.theme.JTheme
@@ -79,6 +80,7 @@ fun MonitorSection() {
                 RingGauge((lag15 / 2000f), MonitorLevel.lag(lag15.toFloat()), "${lag15}ms", "Atraso (30 s)")
             }
             Chart("RAM usada", "livre ${s.ramAvailMb} de ${s.ramTotalMb} MB", h.map { it.ramUsedPct }, 0f..100f, MonitorLevel.ram(s.ramUsedPct), threshold = 90f, unit = "%")
+            RamCleanRow(app, s.ramAvailMb)
             if (h.any { it.tempC != null }) {
                 Chart("Temperatura" + (s.tempZone?.let { " ($it)" } ?: ""), s.cpuMhz?.let { "CPU a $it MHz" } ?: "", h.mapNotNull { it.tempC }, 20f..95f, MonitorLevel.temp(s.tempC), threshold = SystemMonitor.HOT_C, unit = "°C")
             }
@@ -187,5 +189,33 @@ private fun PhoneBlock(projection: String?) {
         Legend(if (usb) levelColor(MonitorLevel.Ok) else c.faint, if (usb) "Cabo USB: aparelho ligado" else "Cabo USB: nada ligado")
         Legend(if (projection != null) c.accent else c.faint, if (projection != null) "$projection na frente agora" else "Android Auto/CarPlay: não está na frente")
         BasicText("O Android só informa o nome do celular; bateria e sinal dele não chegam à central.", style = JancarType.body.copy(color = c.faint, fontSize = 14.sp))
+    }
+}
+
+/** Botão "Limpar RAM": encerra apps em segundo plano (só os instalados, ver [com.rocha.jancarlauncher.system.RamCleaner]). */
+@Composable
+private fun RamCleanRow(app: JancarApp, availMb: Int) {
+    val c = JTheme.colors
+    val ctx = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var busy by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var result by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<com.rocha.jancarlauncher.system.CleanResult?>(null) }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        com.rocha.jancarlauncher.ui.settings.SettingsButton(
+            if (busy) "Limpando…" else "Limpar RAM", enabled = !busy, accent = true,
+            onClick = {
+                busy = true
+                scope.launch {
+                    result = com.rocha.jancarlauncher.system.RamCleaner.clean(ctx, app.autoOverlay.foregroundPackage)
+                    busy = false
+                }
+            },
+        )
+        BasicText(
+            result?.let { if (it.apps == 0) "Nada para encerrar em segundo plano." else "${it.apps} apps encerrados · ${it.freedMb} MB liberados" }
+                ?: "Encerra apps em segundo plano. Música, Rádio, Android Auto e o app da frente não são tocados.",
+            style = JancarType.body.copy(color = c.muted),
+            modifier = Modifier.weight(1f),
+        )
     }
 }

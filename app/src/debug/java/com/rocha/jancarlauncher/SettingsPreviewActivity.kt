@@ -1,5 +1,7 @@
 package com.rocha.jancarlauncher
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -19,7 +21,9 @@ class SettingsPreviewActivity : ComponentActivity() {
         setContent {
             UiScaleProvider(UiScale.Size.fromName(intent.getStringExtra("size"))) {
                 JancarTheme(dark = !light) {
+                    var tab by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(intent.getIntExtra("tab", 0)) }
                     SettingsScreen(
+                        tab = tab, onTabChange = { tab = it },
                         onBack = { finish() },
                         sections = listOf(
                             SettingsEntry.Group("Aparência"),

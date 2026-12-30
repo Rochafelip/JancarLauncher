@@ -109,14 +109,14 @@ class SystemMonitor(
         )
     }
 
-    /** Maior temperatura entre as zonas térmicas legíveis (a quente é a que manda no "esquenta e trava"). */
+    /** Temperatura da CPU/SoC (ver [SysReadings.pickZone]); o nome da zona aparece no título do gráfico. */
     private fun temperature(): Pair<Float?, String?> {
-        var best: Pair<Float, String>? = null
+        val zones = mutableListOf<Pair<String, Float>>()
         File("/sys/class/thermal").listFiles { f -> f.name.startsWith("thermal_zone") }?.forEach { z ->
             val t = read(File(z, "temp").path)?.let { SysReadings.thermalC(it) } ?: return@forEach
-            if (best == null || t > best!!.first) best = t to (read(File(z, "type").path)?.trim() ?: z.name)
+            zones += (read(File(z, "type").path)?.trim() ?: z.name) to t
         }
-        return best?.let { it.first to it.second } ?: (null to null)
+        return SysReadings.pickZone(zones)?.let { it.second to it.first } ?: (null to null)
     }
 
     /** Maior frequência atual entre os núcleos; cair para o mínimo com a carga alta = a central está se protegendo do calor. */
