@@ -2,12 +2,14 @@ package com.rocha.jancarlauncher.ui
 
 import android.content.Context
 import android.widget.Toast
+import com.rocha.jancarlauncher.launch.AndroidPackageGateway
 import com.rocha.jancarlauncher.launch.AppTarget
 import com.rocha.jancarlauncher.launch.Kind
 import com.rocha.jancarlauncher.launch.LaunchController
 import com.rocha.jancarlauncher.launch.LaunchResult
 import com.rocha.jancarlauncher.launch.SystemSettingsOpener
 import com.rocha.jancarlauncher.launch.userMessage
+import com.rocha.jancarlauncher.ui.drawer.DrawerCatalog
 import com.rocha.jancarlauncher.ui.drawer.DrawerEntry
 
 /** Tudo que a UI dispara para fora do app. Toda falha vira toast curto; nada propaga exceção. */
@@ -26,6 +28,8 @@ class UiActions(
     fun openUrl(url: String, name: String) {
         if (controller.openUrl(url) !is LaunchResult.Started) toast("Não foi possível abrir $name")
     }
+
+    fun openYouTube() = openDrawerEntry(DrawerCatalog.resolved(DrawerCatalog.youtube, AndroidPackageGateway(context.packageManager)))
 
     fun openSettings(action: String) {
         if (!settings.open(action)) toast("Não foi possível abrir os ajustes")

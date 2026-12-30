@@ -59,6 +59,7 @@ private fun DrawerIcon.vector(): ImageVector = when (this) {
     DrawerIcon.Games -> JIcons.Games
     DrawerIcon.Web -> JIcons.Lightning
     DrawerIcon.Factory -> JIcons.Home
+    DrawerIcon.Phone -> JIcons.Phone
 }
 
 /** Um app da gaveta pronto para desenhar: ícone, nome, etiqueta e se está instalado. */

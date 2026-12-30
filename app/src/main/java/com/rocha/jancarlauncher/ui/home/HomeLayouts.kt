@@ -94,8 +94,8 @@ class HomeParts(
         HomeItem("auto", JIcons.Auto, "Auto") { actions.openAuto() },
         HomeItem("music", JIcons.Music, "Música") { actions.open(AppTargets.MUSIC) },
         HomeItem("radio", JIcons.Radio, "Rádio") { actions.open(AppTargets.RADIO) },
-        // Chamadas no lugar do Vídeo (pedido do usuário, 2026-11-15); o Vídeo foi para a gaveta.
-        HomeItem("calls", JIcons.Phone, "Chamadas") { actions.open(AppTargets.CALLS) },
+        // YouTube no lugar de Chamadas (pedido do usuário, 2026-12-30); Chamadas e Vídeo estão na gaveta.
+        HomeItem("youtube", JIcons.Video, "YouTube") { actions.openYouTube() },
     )
     val shortcuts = listOf(
         HomeItem("wifi", JIcons.Wifi, "Wi-Fi") { actions.openSettings(SettingsActions.WIFI) },

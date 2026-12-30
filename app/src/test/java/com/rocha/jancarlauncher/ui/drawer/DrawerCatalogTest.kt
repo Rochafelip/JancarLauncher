@@ -19,17 +19,17 @@ class DrawerCatalogTest {
 
     private fun entry(id: String) = DrawerCatalog.entries.first { it.id == id }
 
-    @Test fun hasFourteenEntries_inPreviewOrder() {
-        // Vídeo veio da Home (o bloco virou Chamadas) e fica ao lado da Galeria.
+    @Test fun hasFifteenEntries_inPreviewOrder() {
+        // Vídeo e Chamadas vieram da Home; o bloco deles hoje é o YouTube.
         assertEquals(
-            listOf("VLC", "NewPipe", "F-Droid", "Lightning", "Galeria", "Vídeo", "Arquivos", "Música BT", "EQ", "Veículo", "Scrcpy", "OBD-II", "Jogos", "NFSU2"),
+            listOf("VLC", "YouTube", "F-Droid", "Lightning", "Galeria", "Vídeo", "Arquivos", "Música BT", "Telefone", "EQ", "Veículo", "Scrcpy", "OBD-II", "Jogos", "NFSU2"),
             DrawerCatalog.entries.map { it.name },
         )
     }
 
     @Test fun tags_matchPreview() {
-        val apps = listOf("vlc", "newpipe", "fdroid", "lightning", "scrcpy", "obd", "retroarch")
-        val system = listOf("gallery", "video", "files", "bt_music", "eq", "vehicle")
+        val apps = listOf("vlc", "youtube", "fdroid", "lightning", "scrcpy", "obd", "retroarch")
+        val system = listOf("gallery", "video", "files", "bt_music", "calls", "eq", "vehicle")
         assertTrue(apps.all { entry(it).tag == Kind.App })
         assertTrue(system.all { entry(it).tag == Kind.System })
     }
@@ -39,18 +39,39 @@ class DrawerCatalogTest {
         assertTrue(DrawerCatalog.isAvailable(entry("nfsu2"), FakeGateway()))
     }
 
+    @Test fun youtube_withoutNewPipe_opensTheMobileSite() {
+        val e = entry("youtube")
+        assertTrue(DrawerCatalog.isAvailable(e, FakeGateway()))
+        assertEquals("https://m.youtube.com/", DrawerCatalog.resolved(e, FakeGateway()).url)
+        // O navegador não conta como app instalado.
+        assertEquals(0, DrawerCatalog.installedCount(FakeGateway()))
+    }
+
+    @Test fun youtube_disabledNewPipe_opensTheMobileSite() {
+        val gateway = FakeGateway(installed = setOf("org.schabi.newpipe"), disabled = setOf("org.schabi.newpipe"))
+        assertEquals("https://m.youtube.com/", DrawerCatalog.resolved(entry("youtube"), gateway).url)
+    }
+
+    @Test fun youtube_withNewPipe_opensTheApp() {
+        val resolved = DrawerCatalog.resolved(entry("youtube"), FakeGateway(installed = setOf("org.schabi.newpipe")))
+        assertEquals("org.schabi.newpipe", resolved.target?.pkg)
+        assertEquals(null, resolved.url)
+    }
+
     @Test fun factoryEntry_opensTheOriginalCentralLauncher() {
         assertEquals("com.android.launcher3", DrawerCatalog.factory.target?.pkg)
         assertEquals("com.jancar.launcher.act.ActLauncher", DrawerCatalog.factory.target?.activityClass)
     }
 
-    @Test fun idsAreUnique() = assertEquals(14, DrawerCatalog.entries.map { it.id }.toSet().size)
+    @Test fun idsAreUnique() = assertEquals(15, DrawerCatalog.entries.map { it.id }.toSet().size)
 
     @Test fun videoEntry_opensJancarVideo() = assertEquals(AppTargets.VIDEO, entry("video").target)
 
+    @Test fun callsEntry_opensTheBluetoothPhone() = assertEquals(AppTargets.CALLS, entry("calls").target)
+
     @Test fun knownPackages_areConfigured() {
         assertEquals("org.videolan.vlc", entry("vlc").target?.pkg)
-        assertEquals("org.schabi.newpipe", entry("newpipe").target?.pkg)
+        assertEquals("org.schabi.newpipe", entry("youtube").target?.pkg)
         assertEquals("org.fdroid.fdroid", entry("fdroid").target?.pkg)
         assertEquals("acr.browser.lightning", entry("lightning").target?.pkg)
     }
