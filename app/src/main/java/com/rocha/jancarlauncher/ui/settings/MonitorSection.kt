@@ -3,6 +3,7 @@ package com.rocha.jancarlauncher.ui.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -101,6 +102,7 @@ fun MonitorSection() {
                     Legend(levelColor(MonitorLevel.Ok).copy(alpha = 0.55f), "livre ${s.ramAvailMb} MB")
                 }
             }
+            SystemSensorsBlock()
             PhoneBlock(com.rocha.jancarlauncher.system.projectionLabel(app.autoOverlay.foregroundPackage))
             BasicText(
                 "Este app: ${"%.0f".format(s.appCpuPct)} % de CPU  ·  Swap: ${s.swapUsedMb?.let { "$it MB" } ?: "—"}  ·  Armazenamento livre: ${s.storageFreeMb} MB",
@@ -217,5 +219,46 @@ private fun RamCleanRow(app: JancarApp, availMb: Int) {
             style = JancarType.body.copy(color = c.muted),
             modifier = Modifier.weight(1f),
         )
+    }
+}
+
+/** Diagnóstico: o que o aparelho realmente expõe (zonas térmicas, núcleos da CPU, sensores do Android). */
+@Composable
+private fun SystemSensorsBlock() {
+    val ctx = LocalContext.current
+    val c = JTheme.colors
+    var snap by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<com.rocha.jancarlauncher.system.SensorsSnapshot?>(null) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        while (true) {
+            snap = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.rocha.jancarlauncher.system.SystemSensors.read(ctx) }
+            kotlinx.coroutines.delay(2_000)
+        }
+    }
+    val s = snap ?: return
+    @Composable fun line(name: String, value: String, color: Color = c.fg) = Row(Modifier.fillMaxWidth()) {
+        BasicText(name, style = JancarType.body.copy(color = c.muted), modifier = Modifier.weight(1f))
+        BasicText(value, style = JancarType.body.copy(color = color))
+    }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        BasicText("Sensores do sistema", style = JancarType.panelTitle.copy(color = c.fg))
+        BasicText("Tudo o que este aparelho deixa o app ler (atualiza a cada 2 s).", style = JancarType.body.copy(color = c.faint))
+        Spacer(Modifier.height(4.dp))
+        BasicText("Temperatura (${s.zones.size} zonas)", style = JancarType.body.copy(color = c.fg, fontSize = 16.sp))
+        if (s.zones.isEmpty()) line("Nenhuma zona térmica legível", "—")
+        s.zones.forEach { (n, t) -> line(n, "%.1f °C".format(t), levelColor(MonitorLevel.temp(t))) }
+        Spacer(Modifier.height(6.dp))
+        BasicText(
+            "CPU: " + (s.cpuPct?.let { "%.0f %% de uso".format(it) } ?: if (s.procStatReadable) "medindo…" else "uso bloqueado pelo Android; abaixo, frequência de cada núcleo"),
+            style = JancarType.body.copy(color = c.fg, fontSize = 16.sp),
+        )
+        s.cores.forEach { k ->
+            line(
+                "Núcleo ${k.index}",
+                if (!k.online) "desligado" else listOfNotNull(k.curMhz?.let { "$it MHz" }, k.freqPct?.let { "$it % da máx." }).joinToString(" · ").ifEmpty { "—" },
+            )
+        }
+        Spacer(Modifier.height(6.dp))
+        BasicText("Sensores do Android (${s.androidSensors.size})", style = JancarType.body.copy(color = c.fg, fontSize = 16.sp))
+        BasicText(if (s.androidSensors.isEmpty()) "Nenhum (a central não tem acelerômetro, luz etc.)" else s.androidSensors.joinToString(" · "), style = JancarType.body.copy(color = c.muted))
     }
 }
