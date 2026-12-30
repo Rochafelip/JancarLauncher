@@ -26,16 +26,20 @@ class DiagRecorder(private val app: JancarApp, private val scope: CoroutineScope
                     coroutineScope {
                         val can = app.canBus
                         fun l(s: String) = diag.log(DiagKind.Can, s)
+                        can.rawSink = { l(it) }
+                        app.carService.rawSink = { l(it) }
                         launch { can.connected.collect { l("conexão CAN: ${if (it) "conectado" else "desconectado"}") } }
                         launch { can.dashboard.sample(1_000).distinctUntilChanged().collect { it?.let { d -> l("painel $d") } } }
                         launch { can.cabin.collect { it?.let { d -> l("cabine $d") } } }
                         launch { can.lights.collect { it?.let { d -> l("luzes $d") } } }
                         launch { can.steering.collect { it?.let { d -> l("volante-can $d") } } }
                         launch { can.radar.sample(1_000).distinctUntilChanged().collect { it?.let { d -> l("radar $d") } } }
-                        launch { app.carService.state.sample(500).distinctUntilChanged().collect { l("icar $it") } }
+                        launch { app.carService.state.sample(500).distinctUntilChanged().collect { l("icar luzes=[${DiagFormat.lights(it.lightMask)}] fio-farol=${it.headlightOn} ré=${it.reverseOn} portas=[${DiagFormat.doors(it.doorMask)}] $it") } }
                         awaitCancellation()
                     }
                 } finally {
+                    app.canBus.rawSink = null
+                    app.carService.rawSink = null
                     app.canBus.disconnect()
                 }
             }

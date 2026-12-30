@@ -96,6 +96,9 @@ class CanBusClient(context: Context, private val log: com.rocha.jancarlauncher.s
      */
     private var users = 0
 
+    /** Diagnóstico: recebe os avisos do CAN que o launcher não interpreta (código e bytes crus). */
+    @Volatile var rawSink: ((String) -> Unit)? = null
+
     private val listener = object : Binder() {
         init { attachInterface(null, LISTENER) }
 
@@ -115,7 +118,10 @@ class CanBusClient(context: Context, private val log: com.rocha.jancarlauncher.s
                     reply?.writeNoException()
                     return true
                 }
-                in 1..L_LAST -> if (DEBUG && seenOtherCodes.add(code)) Log.d(TAG, "aviso nao lido: codigo $code")
+                in 1..L_LAST -> {
+                    rawSink?.invoke("aviso CAN não lido: código $code bytes=${com.rocha.jancarlauncher.system.DiagFormat.hex(runCatching { data.marshall() }.getOrDefault(ByteArray(0)))}")
+                    if (DEBUG && seenOtherCodes.add(code)) Log.d(TAG, "aviso nao lido: codigo $code")
+                }
             }
             return super.onTransact(code, data, reply, flags)
         }

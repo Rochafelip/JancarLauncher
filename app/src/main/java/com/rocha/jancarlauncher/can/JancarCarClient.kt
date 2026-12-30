@@ -77,6 +77,7 @@ class JancarCarClient(context: Context, private val log: com.rocha.jancarlaunche
             when (code) {
                 CB_REALTIME -> {                       // onRealTimeInfoChanged(int id, float value)
                     val id = data.readInt(); val v = data.readFloat()
+                    trace("tempo-real id=$id", v.toString())
                     _state.update {
                         when (id) {
                             RT_SPEED -> it.copy(speed = v.known())
@@ -87,6 +88,7 @@ class JancarCarClient(context: Context, private val log: com.rocha.jancarlaunche
                 }
                 CB_EXTRA -> {                          // onExtraStateChanged(int id, float value)
                     val id = data.readInt(); val v = data.readFloat()
+                    trace("extra id=$id", v.toString())
                     _state.update {
                         when (id) {
                             EX_BATTERY -> it.copy(batteryVoltage = v.known())
@@ -98,11 +100,20 @@ class JancarCarClient(context: Context, private val log: com.rocha.jancarlaunche
                 }
                 CB_ACC, CB_HANDBRAKE, CB_DOOR, CB_LIGHT, CB_HEADLIGHT, CB_OUTSIDE_TEMP, CB_POWER, CB_CCD ->
                     bg.post { refreshSnapshot() }
-                else -> Unit
+                else -> trace("aviso código=$code", "bytes=" + com.rocha.jancarlauncher.system.DiagFormat.hex(runCatching { data.marshall() }.getOrDefault(ByteArray(0))))
             }
             reply?.writeNoException()
             return true
         }
+    }
+
+    /** Diagnóstico: todo aviso do serviço ICar, inclusive ids e códigos que o launcher não usa (só quando muda). */
+    @Volatile var rawSink: ((String) -> Unit)? = null
+    private val lastTrace = HashMap<String, String>()
+    private fun trace(key: String, value: String) {
+        val sink = rawSink ?: return
+        synchronized(lastTrace) { if (lastTrace.put(key, value) == value) return }
+        sink("ICar $key $value")
     }
 
     private val pollTick = object : Runnable {
